@@ -131,6 +131,10 @@ class ManifestToolTests(unittest.TestCase):
                                   # Real images 0 and 4 exist in both sources.
                                   "source_member": f"x/{'shared' if i in (0, 4) else name}{i}_{label}.JPEG"}
                         lines.append(json.dumps(record))
+                        # Image 1 of "b" has the same bytes as image 1 of "a" under
+                        # another name (ImageNet contains such duplicates).
+                        owner = "a" if i == 1 else name
+                        (root / name / record["path"]).write_bytes(f"{owner}{i}_{label}".encode())
                 (root / name / "samples.jsonl").write_text("\n".join(lines) + "\n")
             counts = subset(root / "a" / "samples.jsonl", 2, root / "a" / "small.jsonl")
             self.assertEqual(counts, {0: 2, 1: 2})
@@ -138,10 +142,13 @@ class ManifestToolTests(unittest.TestCase):
             self.assertEqual(len(small), 8)  # 2+2 train, 2+2 validation
             counts = merge(root / "joint.jsonl", [f"{root / n / 'samples.jsonl'}:4:2" for n in ("a", "b")])
             self.assertEqual(counts["skipped_duplicate_real"], 2)
+            self.assertEqual(counts["skipped_duplicate_content"], 2)
             merged = [json.loads(l) for l in (root / "joint.jsonl").read_text().splitlines()]
             self.assertTrue(all(Path(r["path"]).is_absolute() for r in merged))
             real = [Path(r["source_member"]).name for r in merged if r["label"] == 0]
             self.assertEqual(len(real), len(set(real)))
+            contents = [Path(r["path"]).read_bytes() for r in merged]
+            self.assertEqual(len(contents), len(set(contents)))
 
 
 if __name__ == "__main__":

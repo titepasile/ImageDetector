@@ -12,6 +12,7 @@ python -m scripts.experiments merge data/joint/samples.jsonl data/genimage_adm_1
 
 import argparse
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 
@@ -45,9 +46,10 @@ def merge(output, sources):
     """sources: manifest:train_per_class:val_per_class. Paths become absolute.
 
     Real images are deduplicated by their original file name across all sources,
-    so the same ImageNet photo cannot appear twice (or in two splits).
+    and every image by its content (ImageNet has the same photo under different
+    names), so no image can appear twice or in two splits.
     """
-    seen, merged, counts = set(), [], Counter()
+    seen, contents, merged, counts = set(), set(), [], Counter()
     for source in sources:
         manifest, train_count, val_count = source.rsplit(":", 2)
         limits = {"train": int(train_count), "val_id": int(val_count)}
@@ -63,8 +65,15 @@ def merge(output, sources):
                 if original in seen:
                     counts["skipped_duplicate_real"] += 1
                     continue
+            path = (base / record["path"]).resolve()
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            if digest in contents:
+                counts["skipped_duplicate_content"] += 1
+                continue
+            contents.add(digest)
+            if record["label"] == 0:
                 seen.add(original)
-            record["path"] = str((base / record["path"]).resolve())
+            record["path"] = str(path)
             local[split, record["label"]] += 1
             counts[f"{Path(manifest).parent.name}:{split}:{record['label']}"] += 1
             merged.append(json.dumps(record))

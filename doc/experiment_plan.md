@@ -1,6 +1,6 @@
 # Experiment plan
 
-Status: started 2026-11-19 on the `test` branch (CPU only, 16 cores); interrupted 2026-11-20 during experiment 6, see the status table in the results.
+Status: run 2026-11-19 to 2026-11-23 on the `test` branch (CPU only, 16 cores); all experiments finished except 19 and 20 (blocked on data).
 Runner: [`scripts/run_experiment_plan.sh`](../scripts/run_experiment_plan.sh).
 Results are collected in [`experiment_results.md`](experiment_results.md) once runs finish.
 
