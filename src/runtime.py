@@ -142,6 +142,19 @@ def flatten_parameters(value, prefix=""):
     return parameters
 
 
+def local_artifact_location(uri):
+    """Artifacts of a local SQLite store go next to the database file.
+
+    Without this MLflow falls back to ./mlruns in the working directory, which
+    leaves orphaned artifacts behind for temporary databases (tests, smoke runs).
+    Remote servers decide artifact placement themselves (None).
+    """
+    prefix = "sqlite:///"
+    if not uri.startswith(prefix):
+        return None
+    return (Path(uri[len(prefix):]).resolve().parent / "artifacts").as_uri()
+
+
 @contextmanager
 def tracked_run(config, directory, kind):
     directory = Path(directory)
@@ -154,12 +167,9 @@ def tracked_run(config, directory, kind):
     tracking_root.mkdir(parents=True, exist_ok=True)
     uri = config.tracking.uri or f"sqlite:///{tracking_root / 'mlflow.db'}"
     mlflow.set_tracking_uri(uri)
+    artifact_location = local_artifact_location(uri)
     experiment = mlflow.get_experiment_by_name(config.tracking.experiment)
     if experiment is None:
-        # Leave artifact placement to a remote server. Local default is self-contained.
-        artifact_location = (
-            (tracking_root / "artifacts").as_uri() if not config.tracking.uri else None
-        )
         experiment_id = mlflow.create_experiment(
             config.tracking.experiment, artifact_location=artifact_location
         )

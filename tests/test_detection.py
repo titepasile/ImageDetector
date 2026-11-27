@@ -238,6 +238,9 @@ class ExperimentTests(unittest.TestCase):
         self.assertIn(
             "source.zip", [a.path for a in client.list_artifacts(run.info.run_id)]
         )
+        # Artifacts stay next to the temporary database, not in ./mlruns.
+        artifacts = (self.root.resolve() / "artifacts").as_uri()
+        self.assertTrue(run.info.artifact_uri.startswith(artifacts), run.info.artifact_uri)
         self.assertIn(
             "training/best.pt",
             [a.path for a in client.list_artifacts(run.info.run_id, "training")],
