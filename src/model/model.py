@@ -86,6 +86,14 @@ class DualResolutionDetector(nn.Module):
         return self
 
     def forward(self, batch):
+        return self.heads(*self.branch_features(batch))
+
+    def branch_features(self, batch):
+        """Projected branch features, the two inputs of the fusion head.
+
+        Returns (global_features, local_features, local_valid). Kept separate from
+        heads() so analyses can ablate or patch one branch (src/interpret.py).
+        """
         global_features = self.global_projection(self.global_encoder(batch["global"]))
         mask = batch["local_mask"]
         valid = mask.any(dim=1)
@@ -103,6 +111,9 @@ class DualResolutionDetector(nn.Module):
         local_features = local_features.sum(dim=1) / mask.sum(
             dim=1, keepdim=True
         ).clamp_min(1)
+        return global_features, local_features, valid
+
+    def heads(self, global_features, local_features, valid):
         global_logits = self.global_head(global_features)
         local_logits = self.local_head(local_features)
         fused_logits = self.fusion_head(

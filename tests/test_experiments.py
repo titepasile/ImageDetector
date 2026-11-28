@@ -10,7 +10,10 @@ import torch
 
 from scripts.experiments import merge, subset
 from src.data.dataset import augment_image
-from src.data.perturb import apply_operation, perturb_manifest
+from src.data.perturb import MEAN_RGB, apply_operation, perturb_manifest
+from src.data.views import ImageViews
+from src.interpret import analyse, corrupt, select
+from src.interpret_layers import analyse_layers
 from src.suite import bootstrap, calibrated_summary, threshold_at_fpr, threshold_balanced
 from src.training import detection_loss, learning_rate
 from tests.test_detection import configuration
@@ -149,6 +152,103 @@ class ManifestToolTests(unittest.TestCase):
             self.assertEqual(len(real), len(set(real)))
             contents = [Path(r["path"]).read_bytes() for r in merged]
             self.assertEqual(len(contents), len(set(contents)))
+
+
+class InterpretTests(unittest.TestCase):
+    def setUp(self):
+        torch.manual_seed(0)
+        self.cfg = configuration("model=dual_resolution")
+        self.model = build_model(self.cfg).eval()
+        self.views = ImageViews(32, 32, 1, 17)
+
+    def test_forward_equals_heads_of_branch_features(self):
+        items = [self.views(noise_image(48, seed=s), str(s)) for s in range(3)]
+        batch = {k: torch.stack([item[k] for item in items]) for k in items[0]}
+        with torch.no_grad():
+            direct = self.model(batch)
+            split = self.model.heads(*self.model.branch_features(batch))
+        for key in ("logits", "global_logits", "local_logits"):
+            torch.testing.assert_close(direct[key], split[key], rtol=0, atol=0)
+
+    def test_region_corruptions(self):
+        image = noise_image(64)
+        original = np.asarray(image)
+        inside = np.zeros((64, 64), dtype=bool)
+        inside[16:48, 16:48] = True  # centre 32 px crop of a 64 px image
+        for region, changed_where in (("centre", inside), ("outside", ~inside)):
+            result = np.asarray(corrupt(image, f"blur:2@{region}", self.views, "x"))
+            changed = (result != original).any(axis=2)
+            self.assertFalse(changed[~changed_where].any(), region)
+            self.assertTrue(changed[changed_where].mean() > 0.9, region)
+        gray = np.asarray(corrupt(image, "gray@centre", self.views, "x"))
+        self.assertTrue((gray[inside] == MEAN_RGB).all())
+        with self.assertRaises(ValueError):
+            corrupt(image, "blur:1@corner", self.views, "x")
+
+    def test_analyse_patching_identities(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            lines = []
+            for index in range(8):
+                label = index % 2
+                noise_image(48, seed=index).save(root / f"{index}.png")
+                record = {"path": f"{index}.png", "label": label, "split": "test_id",
+                          "group_id": f"g{index}", "source_domain": "d"}
+                if label:
+                    record["generator_family"] = "toy"
+                lines.append(json.dumps(record))
+            (root / "samples.jsonl").write_text("\n".join(lines) + "\n")
+            records = select(root / "samples.jsonl", "test_id")
+            result = analyse(self.model, self.cfg, records, ["blur:1", "blur:1@outside"],
+                             batch_size=4, workers=0)
+        self.assertEqual(result["images"], {"real": 4, "ai": 4})
+        self.assertEqual(set(result["ablation"]), {
+            "full", "global_head_only", "local_head_only",
+            "zero_global", "zero_local", "mean_global", "mean_local"})
+        self.assertEqual(result["swap"]["pairs"], 4)
+        outside = result["patching"]["blur:1@outside"]
+        # The local crop is untouched, so only the global branch can change ...
+        self.assertEqual(outside["feature_change"]["local"], 0.0)
+        self.assertGreater(outside["feature_change"]["global"], 0.0)
+        # ... and patching the global branch restores the clean run exactly.
+        for label in ("real", "ai"):
+            self.assertAlmostEqual(outside["recovery"]["global"][label], 1.0, places=4)
+            self.assertAlmostEqual(outside["recovery"]["local"][label], 0.0, places=4)
+            self.assertAlmostEqual(outside["damage"]["global"][label], 1.0, places=4)
+        full = result["patching"]["blur:1"]
+        self.assertGreater(full["feature_change"]["local"], 0.0)
+        self.assertEqual(full["metrics"]["clean"], result["patching"]["blur:1@outside"]["metrics"]["clean"])
+
+    def test_layer_patching_identities(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            lines = []
+            for index in range(8):
+                label = index % 2
+                noise_image(48, seed=index).save(root / f"{index}.png")
+                record = {"path": f"{index}.png", "label": label, "split": "test_id",
+                          "group_id": f"g{index}", "source_domain": "d"}
+                if label:
+                    record["generator_family"] = "toy"
+                lines.append(json.dumps(record))
+            (root / "samples.jsonl").write_text("\n".join(lines) + "\n")
+            records = select(root / "samples.jsonl", "test_id")
+            result = analyse_layers(self.model, self.cfg, records, "blur:2", grid=2,
+                                    top_k=(1, 16), batch_size=4, workers=0)
+        patches = result["patches"]
+        # Restoring a whole layer restores the whole local branch, at every depth.
+        for layer in ("stem", "block1", "block2", "block3", "final"):
+            self.assertAlmostEqual(patches[f"full/{layer}"]["pooled"], 1.0, places=4, msg=layer)
+        self.assertEqual(sum(k.startswith("channel/stem/") for k in patches), 16)
+        self.assertEqual(sum(k.startswith("cell/block2/") for k in patches), 4)
+        self.assertIn("path/block3/skip", patches)
+        self.assertNotIn("channel/final/0", patches)
+        # All 16 channels of the 16-channel stem = the whole layer.
+        self.assertAlmostEqual(result["top_k"]["top/stem/16"]["pooled"], 1.0, places=4)
+        self.assertEqual(sorted(result["channel_ranking"]["stem"]), list(range(16)))
+        for branch in ("local", "global"):
+            self.assertGreater(result["divergence"][branch]["stem"]["relative_change"], 0.0)
+        self.assertEqual(len(result["divergence"]["local"]["block3"]["per_channel"]), 64)
 
 
 if __name__ == "__main__":

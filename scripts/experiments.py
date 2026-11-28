@@ -6,6 +6,8 @@ python -m scripts.experiments evaluate outputs/analysis outputs/e3-dual-s17/best
 python -m scripts.experiments summarise outputs/analysis
 python -m scripts.experiments spectra outputs/analysis/spectra adm=data/genimage_adm/samples.jsonl:test_id
 python -m scripts.experiments occlusion outputs/adm-dual/best.pt data/genimage_adm/samples.jsonl test_id outputs/analysis/occlusion/adm-dual
+python -m scripts.experiments branches outputs/e3-dual-s17/best.pt data/genimage_adm_224/samples.jsonl test_id \
+    outputs/analysis/branches/e3-dual-s17/adm224.json --corrupt blur:1 --corrupt blur:1@outside
 python -m scripts.experiments subset data/genimage_adm_20k/samples.jsonl 2000 data/genimage_adm_20k/samples_2k.jsonl
 python -m scripts.experiments merge data/joint/samples.jsonl data/genimage_adm_128/samples.jsonl:2000:500 ...
 """
@@ -117,6 +119,25 @@ def main():
     command.add_argument("--per-class", type=int, default=100)
     command.add_argument("--threads", type=int, default=12)
 
+    command = commands.add_parser("branches", help="Branch ablation and activation patching (dual model)")
+    command.add_argument("checkpoint")
+    command.add_argument("manifest")
+    command.add_argument("split")
+    command.add_argument("output", help="JSON file")
+    command.add_argument("--corrupt", action="append", default=[], help="operation[@centre|@outside]")
+    command.add_argument("--per-class", type=int, default=None, help="Default: all images")
+    command.add_argument("--threads", type=int, default=12)
+
+    command = commands.add_parser("layers", help="Layer-wise patching inside the local encoder (dual model)")
+    command.add_argument("checkpoint")
+    command.add_argument("manifest")
+    command.add_argument("split")
+    command.add_argument("output", help="JSON file")
+    command.add_argument("--corrupt", default="blur:1", help="operation[@centre|@outside]")
+    command.add_argument("--per-class", type=int, default=150)
+    command.add_argument("--grid", type=int, default=4)
+    command.add_argument("--threads", type=int, default=12)
+
     command = commands.add_parser("subset")
     command.add_argument("manifest")
     command.add_argument("per_class", type=int)
@@ -158,6 +179,24 @@ def main():
         torch.set_num_threads(args.threads)
         stats = occlusion(args.checkpoint, args.manifest, args.split, args.output_dir, args.per_class)
         print({k: round(v["border_over_interior_abs"], 3) for k, v in stats.items()})
+    elif args.command == "branches":
+        from src.interpret import analyse_checkpoint
+
+        torch.set_num_threads(args.threads)
+        result = analyse_checkpoint(
+            args.checkpoint, args.manifest, args.split, args.output, args.corrupt, args.per_class
+        )
+        print(json.dumps({k: round(v["auroc"], 4) for k, v in result["ablation"].items()}))
+    elif args.command == "layers":
+        from src.interpret_layers import analyse_layers_checkpoint
+
+        torch.set_num_threads(args.threads)
+        result = analyse_layers_checkpoint(
+            args.checkpoint, args.manifest, args.split, args.output, args.corrupt,
+            args.per_class, grid=args.grid,
+        )
+        full = {k.split("/", 1)[1]: round(v["pooled"], 3) for k, v in result["patches"].items() if k.startswith(("full/", "path/"))}
+        print(json.dumps({"auroc": result["auroc"], "full_and_paths": full}))
     elif args.command == "subset":
         print(subset(args.manifest, args.per_class, args.output))
     elif args.command == "merge":
