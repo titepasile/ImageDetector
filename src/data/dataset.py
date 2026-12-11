@@ -14,7 +14,8 @@ import numpy as np
 from PIL import Image
 from torch.utils.data import Dataset
 
-from .views import ImageViews, canonical_image
+from .views import ImageViews, canonical_image, view_policy
+from .jpeg import image_codec, resolution_stratum
 
 
 def file_digest(path):
@@ -130,8 +131,14 @@ class DetectionDataset(Dataset):
                     240  # Deliberate toy signal, not simulated forensic evidence.
                 )
             image = Image.fromarray(pixels)
+            codec = {
+                "codec": "synthetic",
+                "jpeg_quality": "not_jpeg",
+                "jpeg_subsampling": "not_jpeg",
+            }
         else:
             with Image.open(record["path"]) as original:
+                codec = image_codec(original)
                 image = canonical_image(original)
         batch = self.views(image, record["sample_id"])
         batch.update(
@@ -141,6 +148,10 @@ class DetectionDataset(Dataset):
             group_id=record["group_id"],
             source_domain=record["source_domain"],
             generator_family=record.get("generator_family") or "real",
+            **codec,
+            native_resolution=resolution_stratum(*image.size),
+            jpeg_history=record.get("jpeg_history", "unknown_prior"),
+            added_jpeg_passes=str(record.get("added_jpeg_passes", "0")),
         )
         return batch
 
@@ -202,6 +213,7 @@ def build_datasets(config, real_only=False, evaluation_split=None):
             config.views.patches,
             config.seed,
             split == config.data.train_split and evaluation_split is None,
+            **view_policy(config.views),
         )
         datasets[split] = DetectionDataset(
             selected,

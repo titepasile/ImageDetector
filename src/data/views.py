@@ -1,4 +1,4 @@
-"""Whole-image context and native-pixel patches, shared by training and inference."""
+"""Shared square context and native-pixel patches for training and inference."""
 
 import hashlib
 import random
@@ -25,8 +25,25 @@ def image_tensor(image):
     )
 
 
+def view_policy(settings):
+    """Missing settings retain the preprocessing of historical checkpoints."""
+    return {
+        "geometry": settings.get("geometry", "letterbox"),
+        "border_trim": settings.get("border_trim", 0),
+    }
+
+
 class ImageViews:
-    def __init__(self, global_size, local_size, patches, seed, training=False):
+    def __init__(
+        self,
+        global_size,
+        local_size,
+        patches,
+        seed,
+        training=False,
+        geometry="letterbox",
+        border_trim=0,
+    ):
         if min(global_size, local_size) < 32 or patches not in (1, 4):
             raise ValueError("View sizes must be >= 32; patches must be 1 or 4")
         self.global_size = global_size
@@ -34,17 +51,51 @@ class ImageViews:
         self.patches = patches
         self.seed = seed
         self.training = training
+        if geometry not in ("letterbox", "shared_square"):
+            raise ValueError("Unknown view geometry")
+        if type(border_trim) is not int or border_trim < 0:
+            raise ValueError("border_trim must be a nonnegative integer")
+        if geometry == "letterbox" and border_trim:
+            raise ValueError("Legacy letterboxing requires border_trim=0")
+        self.geometry = geometry
+        self.border_trim = border_trim
         self.epoch = 0
 
     def __call__(self, image, sample_id):
+        seed_text = f"{self.seed}:{self.epoch}:{sample_id}".encode()
+        rng = random.Random(int.from_bytes(hashlib.sha256(seed_text).digest()[:8]))
         width, height = image.size
-        scale = self.global_size / max(width, height)
-        size = (max(1, round(width * scale)), max(1, round(height * scale)))
-        resized = image.resize(size, Image.Resampling.BILINEAR)
-        mean = torch.tensor([0.485, 0.456, 0.406])[:, None, None]
-        global_view = mean.expand(3, self.global_size, self.global_size).clone()
-        x, y = (self.global_size - size[0]) // 2, (self.global_size - size[1]) // 2
-        global_view[:, y : y + size[1], x : x + size[0]] = image_tensor(resized)
+        offset_x = offset_y = 0
+        if self.geometry == "shared_square":
+            # Never remove the last native local patch, notably on 128px BigGAN.
+            margin = (
+                self.border_trim
+                if min(width, height) >= self.local_size + 2 * self.border_trim
+                else 0
+            )
+            width, height = width - 2 * margin, height - 2 * margin
+            side = min(width, height)
+            max_x, max_y = width - side, height - side
+            if self.training:
+                offset_x, offset_y = rng.randint(0, max_x), rng.randint(0, max_y)
+            else:
+                offset_x, offset_y = max_x // 2, max_y // 2
+            offset_x, offset_y = offset_x + margin, offset_y + margin
+            image = image.crop((offset_x, offset_y, offset_x + side, offset_y + side))
+            width = height = side
+            global_view = image_tensor(
+                image.resize(
+                    (self.global_size, self.global_size), Image.Resampling.BILINEAR
+                )
+            )
+        else:
+            scale = self.global_size / max(width, height)
+            size = (max(1, round(width * scale)), max(1, round(height * scale)))
+            resized = image.resize(size, Image.Resampling.BILINEAR)
+            mean = torch.tensor([0.485, 0.456, 0.406])[:, None, None]
+            global_view = mean.expand(3, self.global_size, self.global_size).clone()
+            x, y = (self.global_size - size[0]) // 2, (self.global_size - size[1]) // 2
+            global_view[:, y : y + size[1], x : x + size[0]] = image_tensor(resized)
 
         local_views = torch.zeros(self.patches, 3, self.local_size, self.local_size)
         mask = torch.zeros(self.patches, dtype=torch.bool)
@@ -52,10 +103,6 @@ class ImageViews:
         if width >= self.local_size and height >= self.local_size:
             max_x, max_y = width - self.local_size, height - self.local_size
             if self.training:
-                seed_text = f"{self.seed}:{self.epoch}:{sample_id}".encode()
-                rng = random.Random(
-                    int.from_bytes(hashlib.sha256(seed_text).digest()[:8])
-                )
                 count = (max_x + 1) * (max_y + 1)
                 positions = rng.sample(range(count), min(self.patches, count))
                 coordinates = [(p % (max_x + 1), p // (max_x + 1)) for p in positions]
@@ -69,10 +116,13 @@ class ImageViews:
                 patch = image.crop((x, y, x + self.local_size, y + self.local_size))
                 local_views[index] = image_tensor(patch)
                 mask[index] = True
-                boxes[index] = torch.tensor([x, y, self.local_size, self.local_size])
+                boxes[index] = torch.tensor(
+                    [x + offset_x, y + offset_y, self.local_size, self.local_size]
+                )
         return {
             "global": global_view,
             "local": local_views,
             "local_mask": mask,
             "crop_boxes": boxes,
+            "source_crop_box": torch.tensor([offset_x, offset_y, width, height]),
         }

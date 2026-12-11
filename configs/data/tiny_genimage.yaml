@@ -1,0 +1,4 @@
+defaults:
+  - manifest
+
+manifest: data/tiny-genimage/samples.jsonl

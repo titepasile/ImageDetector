@@ -19,9 +19,11 @@ eval_split: null
 eval_manifest: null
 
 views:
-  global_size: 224
-  local_size: 256
+  global_size: 128
+  local_size: 128
   patches: 1
+  geometry: shared_square
+  border_trim: 2
 
 loader:
   batch_size: 16

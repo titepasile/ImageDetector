@@ -284,9 +284,13 @@ class ExperimentTests(unittest.TestCase):
         path = run_training(cfg, self.root / "manifest-run")
         model, saved, _ = load_detector(path, torch.device("cpu"))
         datasets, _ = build_datasets(saved, evaluation_split="test_id")
-        _, predictions = evaluate(
+        metrics, predictions = evaluate(
             model, make_loader(datasets["test_id"], saved), torch.device("cpu")
         )
+        self.assertEqual(metrics["strata/codec/PNG/samples"], 4)
+        self.assertEqual(metrics["strata/jpeg_history/unknown_prior/samples"], 4)
+        self.assertEqual(metrics["generator/toy/samples"], 4)
+        self.assertEqual(predictions[0]["jpeg_quality"], "not_jpeg")
         prediction = predict_image(
             model, self.root / "8.png", saved, torch.device("cpu")
         )

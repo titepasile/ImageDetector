@@ -9,7 +9,7 @@ from PIL import Image
 import torch
 
 from .data.dataset import build_datasets, file_digest
-from .data.views import ImageViews, canonical_image
+from .data.views import ImageViews, canonical_image, view_policy
 from .evaluation import evaluate
 from .model.model import build_model
 from .runtime import (
@@ -45,6 +45,7 @@ def predict_image(model, path, config, device):
         config.views.local_size,
         config.views.patches,
         config.seed,
+        **view_policy(config.views),
     )
     batch = {
         key: value.unsqueeze(0).to(device)
@@ -60,6 +61,7 @@ def predict_image(model, path, config, device):
         "label": "generated" if score >= 0.5 else "real",
         "threshold": 0.5,
         "calibrated": False,
+        "source_crop_box": batch["source_crop_box"][0].cpu().tolist(),
         "route": "fused" if valid else "global_only",
         "valid_patches": (
             int(batch["local_mask"].sum()) if "local_valid" in output else 0

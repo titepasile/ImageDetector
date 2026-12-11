@@ -1,0 +1,4 @@
+# Optional dependencies for downloading and preparing Tiny-GenImage.
+-r requirements.txt
+huggingface-hub==2.7.0
+pyarrow==26.0.1

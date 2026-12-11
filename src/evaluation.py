@@ -7,6 +7,15 @@ from torch.nn import functional as F
 
 from .runtime import move_batch
 
+STRATA = (
+    "codec",
+    "jpeg_quality",
+    "jpeg_subsampling",
+    "jpeg_history",
+    "added_jpeg_passes",
+    "native_resolution",
+)
+
 
 def classification_metrics(records):
     targets = np.array([r["target"] for r in records])
@@ -66,6 +75,7 @@ def evaluate(model, loader, device):
                     "target": int(batch["target"][i]),
                     "score": score,
                     "route": "fused" if bool(valid[i]) else "global_only",
+                    **{key: batch[key][i] for key in STRATA},
                 }
             )
     if not records:
@@ -82,6 +92,27 @@ def evaluate(model, loader, device):
                 {
                     f"{route}/{key}": value
                     for key, value in classification_metrics(subset).items()
+                }
+            )
+    # Single-class strata retain FPR/TPR, but AUROC stays undefined (None).
+    # Generator comparisons include all real images as the shared negative class.
+    for family in sorted({r["generator_family"] for r in records if r["target"]}):
+        subset = [
+            r for r in records if r["target"] == 0 or r["generator_family"] == family
+        ]
+        metrics.update(
+            {
+                f"generator/{family}/{key}": value
+                for key, value in classification_metrics(subset).items()
+            }
+        )
+    for field in STRATA:
+        for value in sorted({r[field] for r in records}):
+            subset = [r for r in records if r[field] == value]
+            metrics.update(
+                {
+                    f"strata/{field}/{value}/{key}": score
+                    for key, score in classification_metrics(subset).items()
                 }
             )
     return metrics, records

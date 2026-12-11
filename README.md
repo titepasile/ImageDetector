@@ -1,7 +1,7 @@
 # ImageDetector
 
 Erkennung vollständig KI-generierter Bilder mit einer CNN-Referenz und einem
-Dual-Resolution-Detektor. Der zweite Ansatz kombiniert das gesamte Bild mit
+Dual-Resolution-Detektor. Der zweite Ansatz kombiniert einen großen quadratischen Bildausschnitt mit
 unskalierten lokalen Ausschnitten. Optionale lokale Referenzmodelle lernen auf
 realen Bildern spektrale Rekonstruktion oder Conditional Flow Matching.
 
@@ -75,9 +75,62 @@ PYTHONPATH=.
 
 ### 7. Daten bereitstellen
 
-Datensätze liegen **nicht** im Repository. Lege sie lokal im Ordner `data/` ab.
-Der Datensatz ist aktuell nicht enthalten. Die unten beschriebenen synthetischen
-Fixtures prüfen die Pipeline; ihre Ergebnisse messen keine reale Erkennungsleistung.
+Datensätze liegen **nicht** im Repository. Tiny-GenImage wird lokal unter
+`data/tiny-genimage/` bereitgestellt:
+
+```bash
+pip install -r requirements-data.txt
+python -m scripts.prepare_tiny_genimage
+```
+
+Der Import lädt die festgelegte Revision von
+[TheKernel01/Tiny-GenImage](https://huggingface.co/datasets/TheKernel01/Tiny-GenImage)
+herunter (35.000 Quellzeilen, ca. 8,36 GB). Parquet-Dateien und extrahierte Bilder
+benötigen zusammen etwa 17 GB. Ein Hugging-Face-Token ist nicht erforderlich.
+`--offline` bereitet bereits heruntergeladene Dateien erneut auf;
+`--download-only` lädt nur die Quelldateien. Wiederholte Downloads verwenden den
+lokalen Downloadstatus. Die Quelldateien werden vor dem Import per SHA-256 geprüft.
+
+Der Import erhält die ursprünglichen JPEG/PNG-Bytes und Auflösungen. Er schreibt
+`samples.jsonl`, `import-report.json` und `excluded.jsonl`. Identische RGB-Pixel
+nach EXIF-Ausrichtung und Transparenzbehandlung werden dedupliziert, auch bei
+abweichender Dateikodierung. Validierungsbilder haben dabei Vorrang vor
+Trainingsbildern; Ausschlüsse bleiben nachvollziehbar. Nicht lesbare Bilder
+werden protokolliert und ausgeschlossen, widersprüchliche Labels führen zum Abbruch.
+Near-Duplicates und semantisch verwandte Bildgruppen sind damit noch nicht geprüft.
+
+Für neue Tiny-GenImage-Experimente die separate JPEG-abgeglichene Variante erstellen:
+
+```bash
+python -m scripts.prepare_compression_matched
+python -m scripts.train data=tiny_genimage_jpeg96 model=baseline
+python -m scripts.train data=tiny_genimage_jpeg96 model=dual_resolution
+python -m scripts.pretrain data=tiny_genimage_jpeg96 spectral=flow
+```
+
+Der zweite Schritt verwendet ausschließlich die lokalen Originale. Reale JPEGs mit
+Q96-Quantisierungstabellen und 4:4:4-Subsampling bleiben unverändert; ausgewählte
+generierte PNGs werden einmal bei nativer Auflösung mit denselben Tabellen kodiert.
+Klassen und Generatorfamilien werden innerhalb der ursprünglichen Splits balanciert:
+18.368 Trainings- und 5.740 Validierungsbilder. Die Variante liegt unter
+`data/tiny-genimage-jpeg96/`; reale Dateien werden aus dem Originalordner referenziert.
+Beide Ordner werden benötigt. `data=tiny_genimage` wählt weiterhin die Originale.
+Das [Protokoll mit Literaturreferenz](doc/shortcut_mitigation.md) beschreibt Auswahl,
+Bildgeometrie, Reproduzierbarkeit und verbleibende Grenzen der JPEG-Historie.
+
+`validation` wird auf `val_id` abgebildet. Tiny-GenImage enthält keinen Testsplit;
+vor einer abschließenden Evaluation muss dieser separat festgelegt werden.
+Der lokale [Kompatibilitätsbericht](doc/tiny_genimage_compatibility.md) dokumentiert
+die geprüften Trainingspfade, Duplikate und Auflösungsgrenzen. Die 128×128 großen
+BigGAN-Bilder liefern mit der aktuellen Patchgröße einen gültigen lokalen Ausschnitt.
+Der ursprüngliche [Shortcut-Audit](doc/tiny_genimage_shortcut_audit.md) zeigt starke Störsignale:
+Letterboxing allein erreicht 97,81 % Balanced Accuracy auf der Validierung;
+hinzu kommen ADM-Ränder sowie Kompressions- und Auflösungsunterschiede. Diese
+Effekte werden mit der neuen Geometrie und dem separaten JPEG-Datensatz kontrolliert.
+Die [erneuten Messungen](doc/shortcut_mitigation.md#validation) dokumentieren auch
+verbleibende Signale; die Änderungen beweisen keine vollständige Shortcut-Freiheit.
+Die unten beschriebenen synthetischen Fixtures prüfen die Pipeline; ihre
+Ergebnisse messen keine reale Erkennungsleistung.
 
 ## Projektstruktur
 
@@ -124,7 +177,7 @@ legt einen bekannten Ausgabeort fest; beim nächsten Lauf einen neuen Namen verw
 
 | Einstellung | Verhalten |
 | --- | --- |
-| `model=baseline` | Drei einfache Conv/BatchNorm/ReLU-Stufen, Average Pooling und Klassifikationskopf; nur das gesamte Bild. |
+| `model=baseline` | Drei einfache Conv/BatchNorm/ReLU-Stufen, Average Pooling und Klassifikationskopf; nur der globale View. |
 | `model=dual_resolution` | Zwei unabhängige Encoder auf Basis der vorhandenen ResNet-Implementierung, lokale Mittelwertbildung, Feature-Konkatenation und Klassifikationsköpfe. Beide Encoder starten ohne Vortraining. |
 | `model=dual_imagenet` | Gleiche Fusion, aber globaler torchvision ResNet-18 mit ImageNet-Gewichten; dieser Encoder bleibt zunächst eingefroren. Erstmaliges Training kann Gewichte herunterladen. |
 | `spectral=none` | Rein überwachter Detektor ohne spektrales Referenzmodell. |
@@ -132,12 +185,23 @@ legt einen bekannten Ausgabeort fest; beim nächsten Lauf einen neuen Namen verw
 | `spectral=flow` | Zusätzliche Fehlermerkmale eines separat vortrainierten Conditional-Flow-Matching-Modells. |
 
 Die Encoder verwenden explizite `nn.Module`-Klassen und den vorhandenen
-Residualblock. Der globale View erhält ein Letterboxing auf 224×224; lokale
-256×256-Patches werden ohne Skalierung ausgeschnitten. `views.patches=4` aktiviert
-vier Patches. Training verwendet reproduzierbare Zufallspositionen, Evaluation
-das Zentrum beziehungsweise die vier Ecken. Doppelte Positionen werden maskiert.
+Residualblock. `views.geometry=shared_square` wählt zuerst einen nativen quadratischen
+Ausschnitt, aus dem beide Arme lesen. `views.border_trim=2` entfernt vorher zwei
+Pixel je Rand, sofern danach noch ein nativer 128×128-Patch passt. Die Regel hängt
+nur von der Bildgröße ab und gilt für beide Klassen. Der globale Arm verkleinert
+den gemeinsamen Ausschnitt auf 128×128; der lokale Arm schneidet daraus native
+128×128-Patches ohne Skalierung aus. Es gibt kein Letterboxing und keine Streckung
+rechteckiger Bilder. Dafür entfällt Kontext außerhalb des Quadrats.
+Training wählt Quadrat und lokale Positionen reproduzierbar zufällig, Evaluation
+ein zentriertes Quadrat und lokale Patches im Zentrum beziehungsweise an den vier
+Ecken (`views.patches=4`). Doppelte Positionen werden maskiert.
 Ist ein Bild zu klein, verwendet der Detektor den mittrainierten globalen Kopf.
 Die lokalen Encoder reduzieren die Auflösung nicht schon in der ersten Faltung.
+Checkpoints speichern die Geometrie; ältere Checkpoints ohne diese Felder behalten
+das bisherige Letterboxing. Spektrale Referenzen mit abweichender Crop-Geometrie
+werden beim Laden abgelehnt und müssen neu vortrainiert werden. Die Evaluation
+liefert zusätzlich Metriken je Generator, Codec, JPEG-Tabellenqualität, Subsampling,
+bekannter zusätzlicher JPEG-Kodierung und nativer Größenklasse.
 
 ### Spektrale Referenzen vortrainieren
 
@@ -202,8 +266,9 @@ python -m scripts.train model=dual_resolution data.manifest=/data/samples.jsonl 
 ```
 
 Die Bilder werden direkt in ihrer vorhandenen Auflösung gelesen, EXIF-orientiert
-und nach RGB konvertiert; Transparenz wird auf Weiß gelegt. Bereits auf 128×128
-verkleinerte Daten liefern keine nativen 256×256-Patches. Der ältere Tar-Konverter
+und nach RGB konvertiert; Transparenz wird auf Weiß gelegt. Die lokalen 128×128-Patches
+werden direkt aus diesen Bildern ausgeschnitten; Bilder mit einer kleineren
+Seitenlänge verwenden den globalen Zweig. Der ältere Tar-Konverter
 unten bleibt für bestehende Anwendungen verfügbar; die neue Trainingspipeline
 verwendet native Bilddateien und das explizite Manifest.
 

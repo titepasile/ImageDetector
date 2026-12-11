@@ -12,6 +12,7 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
 from .data.dataset import build_datasets
+from .data.views import view_policy
 from .evaluation import evaluate
 from .model.model import build_model
 from .model.spectral import build_reference
@@ -140,9 +141,10 @@ def load_reference(model, config, fingerprint):
     if (
         state["config"]["spectral"] != expected
         or state["config"]["views"]["local_size"] != config.views.local_size
+        or view_policy(state["config"]["views"]) != view_policy(config.views)
     ):
         raise ValueError(
-            "Reference objective, spectral settings, or patch size do not match"
+            "Reference objective, spectral settings, patch size, or view preprocessing do not match"
         )
     model.reference.load_state_dict(state["model"])
     mlflow.set_tag("reference_run_id", state["run_id"])
