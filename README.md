@@ -203,6 +203,28 @@ werden beim Laden abgelehnt und müssen neu vortrainiert werden. Die Evaluation
 liefert zusätzlich Metriken je Generator, Codec, JPEG-Tabellenqualität, Subsampling,
 bekannter zusätzlicher JPEG-Kodierung und nativer Größenklasse.
 
+GPU-Durchsatz mit dem kompressionsangepassten Datensatz messen:
+
+```bash
+python -m scripts.benchmark_training --output outputs/gpu-benchmark --batch-sizes 16 32 64 --workers 0 2 4
+```
+
+Der Benchmark verwendet die produktive Trainingsschleife mit FP32 und
+deterministischen Algorithmen, echten JPEG96-Bildern, `shared_square` und zwei
+Pixeln Randbeschnitt. Er speichert Durchsatz, GPU-Auslastung, Spitzenbedarf an
+GPU-Speicher und einen Quellcode-Snapshot. `resident` wiederholt einen echten
+Batch auf der GPU als Vergleich für den Rechendurchsatz. Mit `--pretrain` werden
+reale Bilder für spektrales Vortraining verwendet; Hydra-Overrides folgen nach
+`--`, zum Beispiel `-- spectral=flow` oder `-- model=baseline`.
+Es werden zufällige Gewichte ohne Downloads verwendet und keine Modelle gespeichert.
+Die Ergebnisse sind kein Genauigkeitsbenchmark. Messungen und Einschränkungen:
+[GPU-Benchmark](doc/gpu_benchmark.md).
+
+Standardmäßig laden zwei Worker die Bilder parallel. CUDA verwendet gepinnten
+Host-Speicher; `loader.workers=0` deaktiviert die Worker, `loader.pin_memory=false`
+das Pinning. `loader.prefetch_factor=2` gilt nur mit Workern. Worker werden je
+Epoche neu erzeugt, damit die epochabhängigen Crop-Seeds korrekt bleiben.
+
 ### Spektrale Referenzen vortrainieren
 
 Die Referenzen werden ausschließlich mit den realen Bildern des Trainingssplits

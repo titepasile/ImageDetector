@@ -62,8 +62,13 @@ def evaluate(model, loader, device):
         logits = output["logits"]
         loss_sum += F.cross_entropy(logits, batch["target"], reduction="sum").item()
         scores = logits.softmax(dim=1)[:, 1].cpu().tolist()
-        valid = output.get(
-            "local_valid", torch.zeros(len(scores), dtype=torch.bool, device=device)
+        targets = batch["target"].cpu().tolist()
+        valid = (
+            output.get(
+                "local_valid", torch.zeros(len(scores), dtype=torch.bool, device=device)
+            )
+            .cpu()
+            .tolist()
         )
         for i, score in enumerate(scores):
             records.append(
@@ -72,9 +77,9 @@ def evaluate(model, loader, device):
                     "group_id": batch["group_id"][i],
                     "source_domain": batch["source_domain"][i],
                     "generator_family": batch["generator_family"][i],
-                    "target": int(batch["target"][i]),
+                    "target": targets[i],
                     "score": score,
-                    "route": "fused" if bool(valid[i]) else "global_only",
+                    "route": "fused" if valid[i] else "global_only",
                     **{key: batch[key][i] for key in STRATA},
                 }
             )

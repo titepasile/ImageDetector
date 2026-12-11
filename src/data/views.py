@@ -10,7 +10,13 @@ import torch
 
 def canonical_image(image):
     image.seek(0)
-    oriented = ImageOps.exif_transpose(image).convert("RGBA")
+    oriented = ImageOps.exif_transpose(image)
+    # Opaque RGB is already canonical. Avoid three full-resolution allocations
+    # and alpha compositing on every JPEG, while retaining transparency handling
+    # (including RGB PNGs with a tRNS key) for all other inputs.
+    if oriented.mode == "RGB" and "transparency" not in oriented.info:
+        return oriented
+    oriented = oriented.convert("RGBA")
     background = Image.new("RGBA", oriented.size, "white")
     background.alpha_composite(oriented)
     return background.convert("RGB")

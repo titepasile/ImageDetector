@@ -27,7 +27,9 @@ views:
 
 loader:
   batch_size: 16
-  workers: 0
+  workers: 2
+  pin_memory: true  # Used only on CUDA; allows asynchronous host-to-device copies.
+  prefetch_factor: 2
 
 optimizer:
   lr: 0.001

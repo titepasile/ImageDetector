@@ -35,6 +35,9 @@ from .runtime import (
 def make_loader(dataset, config, epoch=0, training=False):
     dataset.set_epoch(epoch)
     generator = torch.Generator().manual_seed(config.seed + epoch)
+    options = {}
+    if config.loader.workers:
+        options["prefetch_factor"] = config.loader.get("prefetch_factor", 2)
     return DataLoader(
         dataset,
         batch_size=config.loader.batch_size,
@@ -42,8 +45,12 @@ def make_loader(dataset, config, epoch=0, training=False):
         num_workers=config.loader.workers,
         worker_init_fn=seed_worker,
         generator=generator,
+        pin_memory=config.loader.get("pin_memory", False)
+        and get_device(config.device).type == "cuda",
+        # Workers are recreated so each receives the new deterministic crop epoch.
         persistent_workers=False,
         drop_last=False,
+        **options,
     )
 
 

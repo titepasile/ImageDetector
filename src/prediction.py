@@ -143,7 +143,7 @@ def run_prediction(config, directory, inference=False):
             datasets, fingerprint = build_datasets(saved_config, evaluation_split=split)
             if split not in datasets:
                 raise ValueError(f"Evaluation split {split!r} is not available")
-            loader = make_loader(datasets[split], saved_config)
+            loader = make_loader(datasets[split], effective_config)
             metrics, records = evaluate(model, loader, device)
             log_metrics(metrics)
             mlflow.set_tags(
