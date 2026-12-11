@@ -158,6 +158,14 @@ Die Scripts bleiben schlank, die eigentliche Logik liegt in `src/`.
 
 ## Training und Experimente
 
+Die vorbereitete [Midjourney/COCO-Experimentreihe](doc/holdout_experiments.md)
+reserviert Midjourney vollständig als Generator-Holdout sowie 1.000 COCO-Bilder
+als externe reale Testbilder. Vier Detektorvarianten mit je drei Seeds werden
+auf denselben Splits verglichen; Kalibrierung und vier Testsuiten bleiben getrennt.
+`python -m scripts.run_holdout` schreibt den vollständigen Ausführungsplan;
+`python -m scripts.run_holdout --execute` führt ihn aus. Datenvorbereitung,
+exakte Bestände, Prüfungen und Grenzen stehen im verlinkten Protokoll.
+
 Alle Befehle im Projektordner und mit aktivierter `.venv` ausführen:
 
 ```bash

@@ -80,6 +80,11 @@ Migration must reconvert from the original assets into a new directory. Never up
 
 ### Splits and leakage prevention
 
+The executable [Midjourney/COCO pilot](holdout_experiments.md) now implements
+separate generator/source holdouts, calibration and a four-suite evaluation.
+It uses one held-out family and a 1,000-image external real cohort; it is an
+exploratory first experiment, not the broader two-family final claim below.
+
 Create and freeze split assignments before crops, augmentation, detector training, or any project-specific self-supervised pretraining. Exact byte hashes, canonical pixel hashes, and known derivation relationships must not cross splits. Use a 64-bit perceptual hash with Hamming distance at most 4 as an initial near-duplicate candidate search; review candidates before merging groups, and version the resulting grouping decisions. A perceptual hash alone is not a guarantee against leakage.
 
 Maintain these split roles:

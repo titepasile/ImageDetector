@@ -1,0 +1,4 @@
+defaults:
+  - manifest
+
+manifest: data/holdout-midjourney-coco/development.jsonl

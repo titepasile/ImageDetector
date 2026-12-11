@@ -1,0 +1,19 @@
+# @package _global_
+# Fixed before opening the new test suites. Model and spectral groups are chosen
+# by scripts.run_holdout; all four detector variants use this common recipe.
+epochs: 10
+loader:
+  batch_size: 16
+  workers: 2
+views:
+  global_size: 128
+  local_size: 128
+  patches: 1
+  geometry: shared_square
+  border_trim: 2
+selection:
+  metric: macro_generator_auroc
+  mode: max
+  patience: 3
+tracking:
+  experiment: holdout-midjourney-coco
