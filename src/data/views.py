@@ -39,6 +39,13 @@ def view_policy(settings):
     }
 
 
+def required_views(config):
+    """Execution-only selection; geometry and checkpoint preprocessing stay fixed."""
+    if config.task == "pretrain":
+        return "local"
+    return "global" if config.model.name == "baseline" else "both"
+
+
 class ImageViews:
     def __init__(
         self,
@@ -49,6 +56,7 @@ class ImageViews:
         training=False,
         geometry="letterbox",
         border_trim=0,
+        view_mode="both",
     ):
         if min(global_size, local_size) < 32 or patches not in (1, 4):
             raise ValueError("View sizes must be >= 32; patches must be 1 or 4")
@@ -65,6 +73,9 @@ class ImageViews:
             raise ValueError("Legacy letterboxing requires border_trim=0")
         self.geometry = geometry
         self.border_trim = border_trim
+        if view_mode not in ("both", "global", "local"):
+            raise ValueError("view_mode must be both, global, or local")
+        self.view_mode = view_mode
         self.epoch = 0
 
     def __call__(self, image, sample_id):
@@ -87,14 +98,18 @@ class ImageViews:
             else:
                 offset_x, offset_y = max_x // 2, max_y // 2
             offset_x, offset_y = offset_x + margin, offset_y + margin
-            image = image.crop((offset_x, offset_y, offset_x + side, offset_y + side))
-            width = height = side
-            global_view = image_tensor(
-                image.resize(
-                    (self.global_size, self.global_size), Image.Resampling.BILINEAR
+            if self.view_mode != "local":
+                image = image.crop(
+                    (offset_x, offset_y, offset_x + side, offset_y + side)
                 )
-            )
-        else:
+            width = height = side
+            if self.view_mode != "local":
+                global_view = image_tensor(
+                    image.resize(
+                        (self.global_size, self.global_size), Image.Resampling.BILINEAR
+                    )
+                )
+        elif self.view_mode != "local":
             scale = self.global_size / max(width, height)
             size = (max(1, round(width * scale)), max(1, round(height * scale)))
             resized = image.resize(size, Image.Resampling.BILINEAR)
@@ -102,6 +117,12 @@ class ImageViews:
             global_view = mean.expand(3, self.global_size, self.global_size).clone()
             x, y = (self.global_size - size[0]) // 2, (self.global_size - size[1]) // 2
             global_view[:, y : y + size[1], x : x + size[0]] = image_tensor(resized)
+
+        result = {"source_crop_box": torch.tensor([offset_x, offset_y, width, height])}
+        if self.view_mode != "local":
+            result["global"] = global_view
+        if self.view_mode == "global":
+            return result
 
         local_views = torch.zeros(self.patches, 3, self.local_size, self.local_size)
         mask = torch.zeros(self.patches, dtype=torch.bool)
@@ -119,16 +140,15 @@ class ImageViews:
                     dict.fromkeys([(0, 0), (max_x, 0), (0, max_y), (max_x, max_y)])
                 )
             for index, (x, y) in enumerate(coordinates):
-                patch = image.crop((x, y, x + self.local_size, y + self.local_size))
+                # Local-only execution crops directly from the canonical source,
+                # avoiding a full-size square copy and an unused global resize.
+                ix = x + (offset_x if self.view_mode == "local" else 0)
+                iy = y + (offset_y if self.view_mode == "local" else 0)
+                patch = image.crop((ix, iy, ix + self.local_size, iy + self.local_size))
                 local_views[index] = image_tensor(patch)
                 mask[index] = True
                 boxes[index] = torch.tensor(
                     [x + offset_x, y + offset_y, self.local_size, self.local_size]
                 )
-        return {
-            "global": global_view,
-            "local": local_views,
-            "local_mask": mask,
-            "crop_boxes": boxes,
-            "source_crop_box": torch.tensor([offset_x, offset_y, width, height]),
-        }
+        result.update(local=local_views, local_mask=mask, crop_boxes=boxes)
+        return result

@@ -1,5 +1,8 @@
 # GPU throughput with shortcut mitigation
 
+This records the initial optimization in commit `5bcc293`. See the
+[performance follow-up](performance_followup.md) for subsequent measurements and changes.
+
 Measured locally on 2026-12-11 on a Quadro T2000 with Max-Q Design (4 GiB,
 35 W power limit), an i7-10750H (6 cores / 12 threads), PyTorch 2.14.1+cu126,
 CUDA runtime 12.6, NVIDIA driver 595.112.07.

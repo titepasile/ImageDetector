@@ -156,7 +156,7 @@ class DetectionDataset(Dataset):
         return batch
 
 
-def build_datasets(config, real_only=False, evaluation_split=None):
+def build_datasets(config, real_only=False, evaluation_split=None, view_mode="both"):
     split_names = (
         config.data.train_split,
         config.data.val_split,
@@ -213,6 +213,7 @@ def build_datasets(config, real_only=False, evaluation_split=None):
             config.views.patches,
             config.seed,
             split == config.data.train_split and evaluation_split is None,
+            view_mode=view_mode,
             **view_policy(config.views),
         )
         datasets[split] = DetectionDataset(

@@ -11,8 +11,9 @@ from torch import nn
 from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
+from .data.batches import local_patch_indices
 from .data.dataset import build_datasets
-from .data.views import view_policy
+from .data.views import required_views, view_policy
 from .evaluation import evaluate
 from .model.model import build_model
 from .model.spectral import build_reference
@@ -99,15 +100,17 @@ def train_detector_epoch(model, loader, optimizer, config, device):
 def spectral_epoch(model, loader, optimizer, config, device):
     training = optimizer is not None
     model.train(training)
-    total_loss, total_patches = 0.0, 0
+    total_loss = torch.zeros((), device=device, dtype=torch.float64)
+    total_patches = 0
     with torch.set_grad_enabled(training):
         for batch in loader:
-            batch = move_batch(batch, device)
             if (batch["target"] != 0).any():
                 raise ValueError(
                     "The spectral reference must be trained on real images only"
                 )
-            patches = batch["local"][batch["local_mask"]]
+            batch = move_batch(batch, device)
+            indices = local_patch_indices(batch)
+            patches = batch["local"].flatten(0, 1).index_select(0, indices)
             if not len(patches):
                 continue
             if training:
@@ -121,12 +124,12 @@ def spectral_epoch(model, loader, optimizer, config, device):
             else:
                 # Fixed probes give reproducible selection without consuming training RNG.
                 loss = model.evidence(patches).mean()
-            total_loss += loss.item() * len(patches)
+            total_loss += loss.detach().double() * len(patches)
             total_patches += len(patches)
     if not total_patches:
         raise ValueError("No real images in this split have a valid native patch")
     return {
-        "loss" if training else "probe_error": total_loss / total_patches,
+        "loss" if training else "probe_error": total_loss.item() / total_patches,
         "patches": total_patches,
     }
 
@@ -181,7 +184,9 @@ def run_training(config, directory):
     directory = Path(directory)
     with tracked_run(config, directory, config.task) as run:
         pretraining = config.task == "pretrain"
-        datasets, fingerprint = build_datasets(config, real_only=pretraining)
+        datasets, fingerprint = build_datasets(
+            config, real_only=pretraining, view_mode=required_views(config)
+        )
         mlflow.set_tag("data_fingerprint", fingerprint)
         inventory = {split: dataset.records for split, dataset in datasets.items()}
         (directory / "inventory.json").write_text(json.dumps(inventory, indent=2))

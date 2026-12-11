@@ -3,6 +3,7 @@
 import torch
 from torch import nn
 
+from ..data.batches import local_patch_indices
 from .encoders import build_encoder
 from .spectral import build_reference
 
@@ -92,14 +93,17 @@ class DualResolutionDetector(nn.Module):
         local_features = global_features.new_zeros(
             (*mask.shape, global_features.shape[1])
         )
-        if mask.any():
-            patches = batch["local"][mask]
+        indices = local_patch_indices(batch)
+        if indices.numel():
+            patches = batch["local"].flatten(0, 1).index_select(0, indices)
             encoded = self.local_encoder(patches)
             if self.reference is not None:
                 with torch.no_grad():
                     evidence = self.reference.evidence(patches)
                 encoded = torch.cat([encoded, evidence], dim=1)
-            local_features[mask] = self.local_projection(encoded)
+            local_features.flatten(0, 1).index_copy_(
+                0, indices, self.local_projection(encoded)
+            )
         local_features = local_features.sum(dim=1) / mask.sum(
             dim=1, keepdim=True
         ).clamp_min(1)

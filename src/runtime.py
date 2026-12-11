@@ -50,6 +50,9 @@ def seed_worker(worker_id):
 def move_batch(batch, device):
     # CPU consumers must see completed device-to-host copies immediately.
     non_blocking = torch.device(device).type == "cuda"
+    mask = batch.get("local_mask")
+    if non_blocking and mask is not None and mask.device.type == "cpu":
+        batch = {**batch, "local_indices": mask.flatten().nonzero().flatten()}
     return {
         key: (
             value.to(device, non_blocking=non_blocking)

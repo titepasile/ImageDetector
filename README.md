@@ -224,6 +224,12 @@ Standardmäßig laden zwei Worker die Bilder parallel. CUDA verwendet gepinnten
 Host-Speicher; `loader.workers=0` deaktiviert die Worker, `loader.pin_memory=false`
 das Pinning. `loader.prefetch_factor=2` gilt nur mit Workern. Worker werden je
 Epoche neu erzeugt, damit die epochabhängigen Crop-Seeds korrekt bleiben.
+Training und Inferenz erzeugen nur die benötigten Views: global für die Baseline,
+lokal für spektrales Vortraining und beide für den dualen Detektor. Geometrie,
+native Patch-Pixel und Crop-Seeds bleiben identisch. `--all-views` im Benchmark
+misst zum Vergleich die bisherige Vorbereitung beider Views. Weitere Messungen
+zu CPU-Vorbereitung, GPU-Synchronisationen und nativen CUDA-Optionen stehen im
+[Performance-Nachtrag](doc/performance_followup.md).
 
 ### Spektrale Referenzen vortrainieren
 

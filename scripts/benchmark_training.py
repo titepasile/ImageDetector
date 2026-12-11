@@ -22,6 +22,7 @@ import torch
 
 from scripts.train import absolute_paths
 from src.data.dataset import build_datasets
+from src.data.views import required_views
 from src.model.model import build_model
 from src.model.spectral import build_reference
 from src.runtime import get_device, move_batch, seed_everything, source_snapshot
@@ -124,7 +125,7 @@ def run_case(config, dataset, mode, warmup, steps):
             weight_decay=config.optimizer.weight_decay,
         )
     if mode == "resident":
-        # An upper bound, not dataset throughput: repeat one actual training batch.
+        # A compute reference, not dataset throughput: repeat one actual batch.
         iterator = itertools.repeat(move_batch(next(iterator), device))
 
     def consume(batches):
@@ -174,6 +175,11 @@ def main():
     parser.add_argument("--steps", type=int, default=80)
     parser.add_argument("--repeats", type=int, default=2)
     parser.add_argument("--pretrain", action="store_true")
+    parser.add_argument(
+        "--all-views",
+        action="store_true",
+        help="Compute both views even when unused, for cost comparisons",
+    )
     parser.add_argument("overrides", nargs="*")
     args = parser.parse_args()
     if (
@@ -223,7 +229,11 @@ def main():
         "cases": [],
     }
     start = time.perf_counter()
-    datasets, fingerprint = build_datasets(config, real_only=config.task == "pretrain")
+    datasets, fingerprint = build_datasets(
+        config,
+        real_only=config.task == "pretrain",
+        view_mode="both" if args.all_views else required_views(config),
+    )
     report.update(
         inventory_seconds=time.perf_counter() - start, data_fingerprint=fingerprint
     )

@@ -9,7 +9,7 @@ from PIL import Image
 import torch
 
 from .data.dataset import build_datasets, file_digest
-from .data.views import ImageViews, canonical_image, view_policy
+from .data.views import ImageViews, canonical_image, required_views, view_policy
 from .evaluation import evaluate
 from .model.model import build_model
 from .runtime import (
@@ -45,6 +45,7 @@ def predict_image(model, path, config, device):
         config.views.local_size,
         config.views.patches,
         config.seed,
+        view_mode=required_views(config),
         **view_policy(config.views),
     )
     batch = {
@@ -140,7 +141,11 @@ def run_prediction(config, directory, inference=False):
                     }
                 )
             split = config.eval_split or saved_config.data.test_split
-            datasets, fingerprint = build_datasets(saved_config, evaluation_split=split)
+            datasets, fingerprint = build_datasets(
+                saved_config,
+                evaluation_split=split,
+                view_mode=required_views(saved_config),
+            )
             if split not in datasets:
                 raise ValueError(f"Evaluation split {split!r} is not available")
             loader = make_loader(datasets[split], effective_config)
