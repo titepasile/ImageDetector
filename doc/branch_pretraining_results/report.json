@@ -1,0 +1,591 @@
+{
+  "aggregates": [
+    {
+      "final_local_encoder_probe_auroc": {
+        "mean": 0.8196467165092346,
+        "min": 0.5739141909511316,
+        "sd": 0.21820626213881936
+      },
+      "fused_macro_auroc": {
+        "mean": 0.8841797815299238,
+        "min": 0.7314110934152027,
+        "sd": 0.13659264383757516
+      },
+      "global_auroc": {
+        "mean": 0.7196280715022887,
+        "min": 0.7165244656629877,
+        "sd": 0.004401163816270127
+      },
+      "local_auroc": {
+        "mean": 0.8139876942954157,
+        "min": 0.5497616852985433,
+        "sd": 0.2336747216926835
+      },
+      "local_zero_unit_fraction": {
+        "mean": 0.4609375,
+        "min": 0.0390625,
+        "sd": 0.4071504443998557
+      },
+      "lr": 0.001,
+      "recipe": "scratch",
+      "seeds": [
+        17,
+        29,
+        43
+      ]
+    },
+    {
+      "final_local_encoder_probe_auroc": {
+        "mean": 0.6447369872294834,
+        "min": 0.5712580652785327,
+        "sd": 0.12000220985830529
+      },
+      "fused_macro_auroc": {
+        "mean": 0.7738133850059669,
+        "min": 0.7375776352466659,
+        "sd": 0.05557844900423707
+      },
+      "global_auroc": {
+        "mean": 0.7284404633415528,
+        "min": 0.7155278769114415,
+        "sd": 0.012053362623660182
+      },
+      "local_auroc": {
+        "mean": 0.645678822685984,
+        "min": 0.569447661364657,
+        "sd": 0.12299483578960564
+      },
+      "local_zero_unit_fraction": {
+        "mean": 0.5,
+        "min": 0.40625,
+        "sd": 0.09789034442298178
+      },
+      "lr": 0.001,
+      "recipe": "supervised",
+      "seeds": [
+        17,
+        29,
+        43
+      ]
+    },
+    {
+      "final_local_encoder_probe_auroc": {
+        "mean": 0.9842475951880125,
+        "min": 0.9838536865905635,
+        "sd": 0.0004289084032935862
+      },
+      "fused_macro_auroc": {
+        "mean": 0.9902135092020251,
+        "min": 0.9888246486175323,
+        "sd": 0.0014839501903073408
+      },
+      "global_auroc": {
+        "mean": 0.7182181413291526,
+        "min": 0.7134913694626299,
+        "sd": 0.0074484668876122866
+      },
+      "local_auroc": {
+        "mean": 0.9879821112975611,
+        "min": 0.9872783279367856,
+        "sd": 0.0010808387750318481
+      },
+      "local_zero_unit_fraction": {
+        "mean": 0.03125,
+        "min": 0.0078125,
+        "sd": 0.020669932117692115
+      },
+      "lr": 0.001,
+      "recipe": "masked",
+      "seeds": [
+        17,
+        29,
+        43
+      ]
+    },
+    {
+      "final_local_encoder_probe_auroc": {
+        "mean": 0.9842255363065555,
+        "min": 0.9831107749757747,
+        "sd": 0.001111623462071129
+      },
+      "fused_macro_auroc": {
+        "mean": 0.9880308639584566,
+        "min": 0.9862364406802887,
+        "sd": 0.0016954368016280233
+      },
+      "global_auroc": {
+        "mean": 0.7165270917203038,
+        "min": 0.7126326487201909,
+        "sd": 0.003604694859567486
+      },
+      "local_auroc": {
+        "mean": 0.9843153474667737,
+        "min": 0.9819566227852489,
+        "sd": 0.002043481176566645
+      },
+      "local_zero_unit_fraction": {
+        "mean": 0.020833333333333332,
+        "min": 0.0078125,
+        "sd": 0.016263015620829165
+      },
+      "lr": 0.001,
+      "recipe": "masked_spectral",
+      "seeds": [
+        17,
+        29,
+        43
+      ]
+    },
+    {
+      "final_local_encoder_probe_auroc": {
+        "mean": 0.9915741637976989,
+        "min": 0.9906588515200933,
+        "sd": 0.0008560414474049897
+      },
+      "fused_macro_auroc": {
+        "mean": 0.9956810023939403,
+        "min": 0.9953630119216642,
+        "sd": 0.0002918537576123026
+      },
+      "global_auroc": {
+        "mean": 0.717829747452068,
+        "min": 0.7050861478102621,
+        "sd": 0.011036610519447689
+      },
+      "local_auroc": {
+        "mean": 0.9937775571889631,
+        "min": 0.993249982274113,
+        "sd": 0.00045945505110443833
+      },
+      "local_zero_unit_fraction": {
+        "mean": 0.0,
+        "min": 0.0,
+        "sd": 0.0
+      },
+      "lr": 0.0003,
+      "recipe": "scratch",
+      "seeds": [
+        17,
+        29,
+        43
+      ]
+    },
+    {
+      "final_local_encoder_probe_auroc": {
+        "mean": 0.9917880561661138,
+        "min": 0.9899419378727359,
+        "sd": 0.0017679734828792736
+      },
+      "fused_macro_auroc": {
+        "mean": 0.995630826336645,
+        "min": 0.9947044771175865,
+        "sd": 0.0008086078926980094
+      },
+      "global_auroc": {
+        "mean": 0.7645239351994096,
+        "min": 0.7537137702567498,
+        "sd": 0.009501503306378377
+      },
+      "local_auroc": {
+        "mean": 0.9943749852284275,
+        "min": 0.9934808127122182,
+        "sd": 0.0008841088708887384
+      },
+      "local_zero_unit_fraction": {
+        "mean": 0.0,
+        "min": 0.0,
+        "sd": 0.0
+      },
+      "lr": 0.0003,
+      "recipe": "supervised",
+      "seeds": [
+        17,
+        29,
+        43
+      ]
+    },
+    {
+      "final_local_encoder_probe_auroc": {
+        "mean": 0.9785298805931738,
+        "min": 0.9725075433496411,
+        "sd": 0.0052238354257995835
+      },
+      "fused_macro_auroc": {
+        "mean": 0.9814302388736009,
+        "min": 0.977030027170319,
+        "sd": 0.004181612763601237
+      },
+      "global_auroc": {
+        "mean": 0.7511230334113272,
+        "min": 0.7283937195213223,
+        "sd": 0.021285866529978756
+      },
+      "local_auroc": {
+        "mean": 0.9816953300822745,
+        "min": 0.9784130210425973,
+        "sd": 0.0028764145857169006
+      },
+      "local_zero_unit_fraction": {
+        "mean": 0.0,
+        "min": 0.0,
+        "sd": 0.0
+      },
+      "lr": 0.0003,
+      "recipe": "masked",
+      "seeds": [
+        17,
+        29,
+        43
+      ]
+    },
+    {
+      "final_local_encoder_probe_auroc": {
+        "mean": 0.978548394297254,
+        "min": 0.9762756729928388,
+        "sd": 0.0019683055811031062
+      },
+      "fused_macro_auroc": {
+        "mean": 0.9817957801526398,
+        "min": 0.9792415118475484,
+        "sd": 0.0023127032731934836
+      },
+      "global_auroc": {
+        "mean": 0.7542645857788491,
+        "min": 0.7428241670802708,
+        "sd": 0.010841557092578275
+      },
+      "local_auroc": {
+        "mean": 0.9797228984319811,
+        "min": 0.9749749868040619,
+        "sd": 0.004430990204614632
+      },
+      "local_zero_unit_fraction": {
+        "mean": 0.0,
+        "min": 0.0,
+        "sd": 0.0
+      },
+      "lr": 0.0003,
+      "recipe": "masked_spectral",
+      "seeds": [
+        17,
+        29,
+        43
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "best_epoch": 28,
+      "final_local_encoder_probe_auroc": 0.9907376332395832,
+      "fused_macro_auroc": 0.9945324387529239,
+      "global_auroc": 0.7165244656629877,
+      "local_auroc": 0.9934540269275917,
+      "local_zero_unit_fraction": 0.0390625,
+      "lr": 0.001,
+      "recipe": "scratch",
+      "scratch_first_10_macro_auroc": 0.9692342761331117,
+      "seed": 17,
+      "training_and_validation_seconds": 2708.6440493520204
+    },
+    {
+      "best_epoch": 29,
+      "final_local_encoder_probe_auroc": 0.5797357661128312,
+      "fused_macro_auroc": 0.7460597891957369,
+      "global_auroc": 0.7393947988308792,
+      "local_auroc": 0.569447661364657,
+      "local_zero_unit_fraction": 0.6015625,
+      "lr": 0.001,
+      "recipe": "supervised",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 17,
+      "training_and_validation_seconds": 2617.876117708038
+    },
+    {
+      "best_epoch": 30,
+      "final_local_encoder_probe_auroc": 0.9847045291610534,
+      "fused_macro_auroc": 0.9888246486175323,
+      "global_auroc": 0.7268042983306153,
+      "local_auroc": 0.9872783279367856,
+      "local_zero_unit_fraction": 0.0390625,
+      "lr": 0.001,
+      "recipe": "masked",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 17,
+      "training_and_validation_seconds": 3109.1687373329987
+    },
+    {
+      "best_epoch": 29,
+      "final_local_encoder_probe_auroc": 0.9842318388441147,
+      "fused_macro_auroc": 0.9882501819684278,
+      "global_auroc": 0.7197466379901207,
+      "local_auroc": 0.9854387747866985,
+      "local_zero_unit_fraction": 0.0390625,
+      "lr": 0.001,
+      "recipe": "masked_spectral",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 17,
+      "training_and_validation_seconds": 3105.466805007978
+    },
+    {
+      "best_epoch": 26,
+      "final_local_encoder_probe_auroc": 0.9906588515200933,
+      "fused_macro_auroc": 0.9959366421358128,
+      "global_auroc": 0.7242868284843185,
+      "local_auroc": 0.993249982274113,
+      "local_zero_unit_fraction": 0.0,
+      "lr": 0.0003,
+      "recipe": "scratch",
+      "scratch_first_10_macro_auroc": 0.9878606095940629,
+      "seed": 17,
+      "training_and_validation_seconds": 2646.9978668790427
+    },
+    {
+      "best_epoch": 25,
+      "final_local_encoder_probe_auroc": 0.9919563864400904,
+      "fused_macro_auroc": 0.9961952657840784,
+      "global_auroc": 0.7683061142492497,
+      "local_auroc": 0.994395468475495,
+      "local_zero_unit_fraction": 0.0,
+      "lr": 0.0003,
+      "recipe": "supervised",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 17,
+      "training_and_validation_seconds": 2629.4060377169953
+    },
+    {
+      "best_epoch": 30,
+      "final_local_encoder_probe_auroc": 0.9818360867544295,
+      "fused_macro_auroc": 0.9853521135916807,
+      "global_auroc": 0.7705884206628694,
+      "local_auroc": 0.9828964886987623,
+      "local_zero_unit_fraction": 0.0,
+      "lr": 0.0003,
+      "recipe": "masked",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 17,
+      "training_and_validation_seconds": 3106.311280100017
+    },
+    {
+      "best_epoch": 26,
+      "final_local_encoder_probe_auroc": 0.9762756729928388,
+      "fused_macro_auroc": 0.9792415118475484,
+      "global_auroc": 0.7555828665516453,
+      "local_auroc": 0.9749749868040619,
+      "local_zero_unit_fraction": 0.0,
+      "lr": 0.0003,
+      "recipe": "masked_spectral",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 17,
+      "training_and_validation_seconds": 3107.578010456011
+    },
+    {
+      "best_epoch": 22,
+      "final_local_encoder_probe_auroc": 0.5739141909511316,
+      "fused_macro_auroc": 0.7314110934152027,
+      "global_auroc": 0.7246649807378696,
+      "local_auroc": 0.5497616852985433,
+      "local_zero_unit_fraction": 0.8515625,
+      "lr": 0.001,
+      "recipe": "scratch",
+      "scratch_first_10_macro_auroc": 0.7079555531978526,
+      "seed": 29,
+      "training_and_validation_seconds": 2638.291082716998
+    },
+    {
+      "best_epoch": 26,
+      "final_local_encoder_probe_auroc": 0.5712580652785327,
+      "fused_macro_auroc": 0.7375776352466659,
+      "global_auroc": 0.7303987142823378,
+      "local_auroc": 0.5800189863943971,
+      "local_zero_unit_fraction": 0.40625,
+      "lr": 0.001,
+      "recipe": "supervised",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 29,
+      "training_and_validation_seconds": 2612.541035485003
+    },
+    {
+      "best_epoch": 30,
+      "final_local_encoder_probe_auroc": 0.9841845698124208,
+      "fused_macro_auroc": 0.991777081528087,
+      "global_auroc": 0.7134913694626299,
+      "local_auroc": 0.9892265998597685,
+      "local_zero_unit_fraction": 0.046875,
+      "lr": 0.001,
+      "recipe": "masked",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 29,
+      "training_and_validation_seconds": 3095.6193313189724
+    },
+    {
+      "best_epoch": 29,
+      "final_local_encoder_probe_auroc": 0.9831107749757747,
+      "fused_macro_auroc": 0.9862364406802887,
+      "global_auroc": 0.7126326487201909,
+      "local_auroc": 0.9819566227852489,
+      "local_zero_unit_fraction": 0.015625,
+      "lr": 0.001,
+      "recipe": "masked_spectral",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 29,
+      "training_and_validation_seconds": 3100.4420115510293
+    },
+    {
+      "best_epoch": 26,
+      "final_local_encoder_probe_auroc": 0.9917086179322949,
+      "fused_macro_auroc": 0.9953630119216642,
+      "global_auroc": 0.7241162660616232,
+      "local_auroc": 0.993992893888902,
+      "local_zero_unit_fraction": 0.0,
+      "lr": 0.0003,
+      "recipe": "scratch",
+      "scratch_first_10_macro_auroc": 0.9899502587462917,
+      "seed": 29,
+      "training_and_validation_seconds": 2640.6135569400067
+    },
+    {
+      "best_epoch": 23,
+      "final_local_encoder_probe_auroc": 0.9899419378727359,
+      "fused_macro_auroc": 0.9947044771175865,
+      "global_auroc": 0.7715519210922297,
+      "local_auroc": 0.9934808127122182,
+      "local_zero_unit_fraction": 0.0,
+      "lr": 0.0003,
+      "recipe": "supervised",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 29,
+      "training_and_validation_seconds": 2693.099799790987
+    },
+    {
+      "best_epoch": 30,
+      "final_local_encoder_probe_auroc": 0.9725075433496411,
+      "fused_macro_auroc": 0.977030027170319,
+      "global_auroc": 0.7543869600497901,
+      "local_auroc": 0.9784130210425973,
+      "local_zero_unit_fraction": 0.0,
+      "lr": 0.0003,
+      "recipe": "masked",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 29,
+      "training_and_validation_seconds": 3143.572373025032
+    },
+    {
+      "best_epoch": 27,
+      "final_local_encoder_probe_auroc": 0.9796680138340701,
+      "fused_macro_auroc": 0.9823980947003698,
+      "global_auroc": 0.7643867237046316,
+      "local_auroc": 0.9804455894054344,
+      "local_zero_unit_fraction": 0.0,
+      "lr": 0.0003,
+      "recipe": "masked_spectral",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 29,
+      "training_and_validation_seconds": 3134.981065400949
+    },
+    {
+      "best_epoch": 27,
+      "final_local_encoder_probe_auroc": 0.8942883253369889,
+      "fused_macro_auroc": 0.926595812421645,
+      "global_auroc": 0.7176947681060087,
+      "local_auroc": 0.898747370660112,
+      "local_zero_unit_fraction": 0.4921875,
+      "lr": 0.001,
+      "recipe": "scratch",
+      "scratch_first_10_macro_auroc": 0.8200991255783018,
+      "seed": 43,
+      "training_and_validation_seconds": 2651.6583247510134
+    },
+    {
+      "best_epoch": 30,
+      "final_local_encoder_probe_auroc": 0.783217130297086,
+      "fused_macro_auroc": 0.8378027305754979,
+      "global_auroc": 0.7155278769114415,
+      "local_auroc": 0.7875698202988979,
+      "local_zero_unit_fraction": 0.4921875,
+      "lr": 0.001,
+      "recipe": "supervised",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 43,
+      "training_and_validation_seconds": 2632.164913231958
+    },
+    {
+      "best_epoch": 27,
+      "final_local_encoder_probe_auroc": 0.9838536865905635,
+      "fused_macro_auroc": 0.990038797460456,
+      "global_auroc": 0.7143587561942126,
+      "local_auroc": 0.9874414060961294,
+      "local_zero_unit_fraction": 0.0078125,
+      "lr": 0.001,
+      "recipe": "masked",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 43,
+      "training_and_validation_seconds": 3175.4727381939883
+    },
+    {
+      "best_epoch": 28,
+      "final_local_encoder_probe_auroc": 0.985333995099777,
+      "fused_macro_auroc": 0.9896059692266532,
+      "global_auroc": 0.7172019884505999,
+      "local_auroc": 0.985550644828374,
+      "local_zero_unit_fraction": 0.0078125,
+      "lr": 0.001,
+      "recipe": "masked_spectral",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 43,
+      "training_and_validation_seconds": 3177.1596989790123
+    },
+    {
+      "best_epoch": 30,
+      "final_local_encoder_probe_auroc": 0.9923550219407088,
+      "fused_macro_auroc": 0.9957433531243437,
+      "global_auroc": 0.7050861478102621,
+      "local_auroc": 0.9940897954038745,
+      "local_zero_unit_fraction": 0.0,
+      "lr": 0.0003,
+      "recipe": "scratch",
+      "scratch_first_10_macro_auroc": 0.9887067868695194,
+      "seed": 43,
+      "training_and_validation_seconds": 2669.8558735210245
+    },
+    {
+      "best_epoch": 26,
+      "final_local_encoder_probe_auroc": 0.9934658441855152,
+      "fused_macro_auroc": 0.9959927361082702,
+      "global_auroc": 0.7537137702567498,
+      "local_auroc": 0.9952486744975695,
+      "local_zero_unit_fraction": 0.0,
+      "lr": 0.0003,
+      "recipe": "supervised",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 43,
+      "training_and_validation_seconds": 2635.297835827965
+    },
+    {
+      "best_epoch": 30,
+      "final_local_encoder_probe_auroc": 0.9812460116754508,
+      "fused_macro_auroc": 0.9819085758588031,
+      "global_auroc": 0.7283937195213223,
+      "local_auroc": 0.9837764805054636,
+      "local_zero_unit_fraction": 0.0,
+      "lr": 0.0003,
+      "recipe": "masked",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 43,
+      "training_and_validation_seconds": 3146.0800988110277
+    },
+    {
+      "best_epoch": 30,
+      "final_local_encoder_probe_auroc": 0.9797014960648531,
+      "fused_macro_auroc": 0.9837477339100014,
+      "global_auroc": 0.7428241670802708,
+      "local_auroc": 0.9837481190864472,
+      "local_zero_unit_fraction": 0.0,
+      "lr": 0.0003,
+      "recipe": "masked_spectral",
+      "scratch_first_10_macro_auroc": null,
+      "seed": 43,
+      "training_and_validation_seconds": 3183.667545391989
+    }
+  ],
+  "scope": "Development-validation only; no new holdout claim"
+}

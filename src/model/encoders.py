@@ -40,6 +40,9 @@ class ResidualEncoder(nn.Module):
     def forward(self, x):
         return self.network.forward_features(x)
 
+    def forward_spatial(self, x):
+        return self.network.forward_spatial(x)
+
 
 class ImageNetEncoder(nn.Module):
     def __init__(self, pretrained=True, preserve_detail=False):

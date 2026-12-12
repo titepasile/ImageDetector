@@ -40,11 +40,14 @@ class ResNet(nn.Module):
             layers.append(ResBlock(out_channels, out_channels, stride=1))
         return nn.Sequential(*layers)
 
-    def forward_features(self, x):
+    def forward_spatial(self, x):
+        """Feature map shared by representation pretraining and pooled detection."""
         z = self.init_conv(x)
         z = self.res_blocks(z)
-        z = F.relu(self.bn(z))
-        z = self.avgpool(z)
+        return F.relu(self.bn(z))
+
+    def forward_features(self, x):
+        z = self.avgpool(self.forward_spatial(x))
         z = torch.flatten(z, 1)
         return z
 

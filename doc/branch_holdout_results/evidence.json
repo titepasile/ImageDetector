@@ -1,0 +1,13 @@
+{
+  "models": 24,
+  "completed_inference_passes": 48,
+  "verified_inference_artifacts": 192,
+  "original_checkpoints_unchanged": true,
+  "thresholds_frozen_before_test": true,
+  "calibration_fpr_range": [
+    0.01,
+    0.01
+  ],
+  "frozen_at": "2026-12-12T22:33:45.057683+00:00",
+  "completed_at": "2026-12-12T22:45:41.201759+00:00"
+}

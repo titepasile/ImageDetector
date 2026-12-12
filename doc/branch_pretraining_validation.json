@@ -1,0 +1,46 @@
+{
+  "prepared_date": "2026-12-12",
+  "full_experiment_launched": false,
+  "planned_runs": 24,
+  "recipes": [
+    "scratch",
+    "supervised",
+    "masked",
+    "masked_spectral"
+  ],
+  "learning_rates": [
+    0.001,
+    0.0003
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "development_images": {
+    "train": 17053,
+    "val_id": 2329
+  },
+  "plan_source_sha256": "3f58db9c73e00ecbcbe6e0ece1c799f882e0d3ce7b425aee8d62005a7d63f3e1",
+  "smoke_source_snapshot_sha256": "b093d1bf37afab5f856ef80b77c1c801c235267b90079762ccb57129f11db445",
+  "regression_tests": {
+    "passed": 48,
+    "failed": 0,
+    "log_sha256": "d26869f63545556e38c0050e333599f20eea526ea44fbf1604c261e1abed20ea"
+  },
+  "gpu_smoke": {
+    "device": "cuda",
+    "note": "Execution checks only: scores on these tiny subsets are not experiment findings.",
+    "passed": true,
+    "runs": 8,
+    "samples": 48
+  },
+  "checks": [
+    "identical detector initialization within seed",
+    "identical global warmup within seed and LR",
+    "encoder-only transfer and fresh downstream heads",
+    "exact resume across phase transition",
+    "development-only data guards"
+  ],
+  "note": "Smoke scores are execution checks, not model-quality findings."
+}

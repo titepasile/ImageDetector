@@ -1,0 +1,8 @@
+{
+  "calibration_passes": 24,
+  "completed_at": "2026-12-12T22:45:41.201759+00:00",
+  "models": 24,
+  "report_sha256": "59c35851cef78217ae7cc80f597ebedc76c12c5b6f06e4ad74ca64566043bfbc",
+  "test_passes": 24,
+  "training_checkpoints_unchanged": true
+}

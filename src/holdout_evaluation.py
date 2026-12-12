@@ -124,7 +124,9 @@ def matched_diagnostic(records, threshold):
     )
 
 
-def group_bootstrap(records_by_run, thresholds, repeats=1000, seed=71):
+def group_bootstrap(
+    records_by_run, thresholds, repeats=1000, seed=71, baseline_variant="baseline"
+):
     """Same resampled groups for every model/seed; seeds are not extra images.
 
     Stratify by class to avoid undefined AUROC resamples. Intervals condition on
@@ -182,11 +184,11 @@ def group_bootstrap(records_by_run, thresholds, repeats=1000, seed=71):
     }
     differences = {}
     for v in variants:
-        if v == "baseline" or "baseline" not in draws:
+        if v == baseline_variant or baseline_variant not in draws:
             continue
         differences[v] = {
             metric: np.quantile(
-                np.asarray(values) - np.asarray(draws["baseline"][metric]),
+                np.asarray(values) - np.asarray(draws[baseline_variant][metric]),
                 [0.025, 0.975],
             ).tolist()
             for metric, values in draws[v].items()
@@ -194,12 +196,15 @@ def group_bootstrap(records_by_run, thresholds, repeats=1000, seed=71):
     return dict(
         repeats=repeats,
         seed=seed,
+        baseline_variant=baseline_variant,
         seed_mean_ci95=intervals,
         paired_difference_vs_baseline_ci95=differences,
     )
 
 
-def build_report(root, data, variants, seeds, repeats=1000):
+def build_report(
+    root, data, variants, seeds, repeats=1000, baseline_variant="baseline"
+):
     root, data = Path(root), Path(data)
     protocol = json.loads((data / "protocol.json").read_text())
     cohorts = {
@@ -272,7 +277,9 @@ def build_report(root, data, variants, seeds, repeats=1000):
             }
         if repeats:
             print(f"Grouped bootstrap: {suite}, {repeats} resamples", flush=True)
-            aggregate[suite]["bootstrap"] = group_bootstrap(rows, thresholds, repeats)
+            aggregate[suite]["bootstrap"] = group_bootstrap(
+                rows, thresholds, repeats, baseline_variant=baseline_variant
+            )
     report = dict(
         protocol_sha256=file_digest(data / "protocol.json"),
         individual=results,

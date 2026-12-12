@@ -1,0 +1,23 @@
+defaults:
+  - config
+  - override model: dual_resolution
+  - override data: holdout_midjourney
+  - _self_
+
+epochs: 30
+selection:
+  patience: 0
+tracking:
+  experiment: branch-pretraining-lr
+branch:
+  # scratch | supervised | masked | masked_spectral
+  recipe: scratch
+  warmup_epochs: 20
+  joint_epochs: 10
+  mask_ratio: 0.5
+  mask_block: 16
+  spectral_weight: 0.1
+  decoder_channels: 32
+  diagnostic_batches: 8
+  probe_real: 384
+  probe_per_family: 64

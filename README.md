@@ -192,6 +192,19 @@ legt einen bekannten Ausgabeort fest; beim nächsten Lauf einen neuen Namen verw
 | `spectral=reconstruction` | Zusätzliche Fehlermerkmale eines separat vortrainierten Rekonstruktionsmodells. |
 | `spectral=flow` | Zusätzliche Fehlermerkmale eines separat vortrainierten Conditional-Flow-Matching-Modells. |
 
+Ein separater [Versuch zum Encoder-Vortraining und zur Lernrate](doc/branch_pretraining_experiment.md)
+vergleicht die bestehenden CNN-Arme mit unabhängigem Klassifikations-Warmup,
+maskierter Rekonstruktion und zusätzlichem Spektralverlust bei `0.001` und `0.0003`.
+Dabei werden die Encodergewichte übertragen und die temporären Köpfe verworfen.
+`python -m scripts.run_branch_experiment` bereitet nur den Plan vor;
+`--execute` startet die 24 Läufe. Dieser Versuch verwendet ausschließlich
+Entwicklungsdaten und wertet keine Holdout-Testdaten aus.
+Alle 24 Trainingsläufe und die anschließende separate Holdout-Auswertung sind
+abgeschlossen. Die [Ergebnisse mit ID-/OOD-Accuracy und AUROC](doc/branch_holdout_results.md)
+enthalten den Vergleich, die Abbildung und die Prüfnachweise;
+das [Auswertungsprotokoll](doc/branch_holdout_evaluation.md) beschreibt die
+vor dem Test eingefrorenen Schwellenwerte.
+
 Die Encoder verwenden explizite `nn.Module`-Klassen und den vorhandenen
 Residualblock. `views.geometry=shared_square` wählt zuerst einen nativen quadratischen
 Ausschnitt, aus dem beide Arme lesen. `views.border_trim=2` entfernt vorher zwei
