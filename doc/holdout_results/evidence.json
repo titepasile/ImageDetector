@@ -1,0 +1,137 @@
+{
+  "report_sha256": "2bc3e020bef58e13a634756cf2be004f1aa6fc2dfb4fe7ed4eb4064426bb6fb3",
+  "protocol_sha256": "acf456b4088d2b71c828539b253d5b092b181afbe5c39244065d8b18c32696f2",
+  "verified_completed_artifacts": 126,
+  "verified_manifests": 8,
+  "recomputed_suite_results": 48,
+  "selected_epochs": {
+    "baseline/seed-17": 10,
+    "baseline/seed-29": 10,
+    "baseline/seed-43": 10,
+    "dual/seed-17": 9,
+    "dual/seed-29": 10,
+    "dual/seed-43": 10,
+    "reconstruction/seed-17": 9,
+    "reconstruction/seed-29": 9,
+    "reconstruction/seed-43": 10,
+    "flow/seed-17": 10,
+    "flow/seed-29": 9,
+    "flow/seed-43": 10
+  },
+  "thresholds": {
+    "baseline/seed-17": 0.8628026843070985,
+    "baseline/seed-29": 0.9092011451721193,
+    "baseline/seed-43": 0.9192606210708619,
+    "dual/seed-17": 0.9295423030853273,
+    "dual/seed-29": 0.9617898464202882,
+    "dual/seed-43": 0.8250200152397157,
+    "reconstruction/seed-17": 0.9437080025672914,
+    "reconstruction/seed-29": 0.9186109304428102,
+    "reconstruction/seed-43": 0.8463842868804933,
+    "flow/seed-17": 0.8911768794059755,
+    "flow/seed-29": 0.8946750164031984,
+    "flow/seed-43": 0.9349434375762941
+  },
+  "metadata": {
+    "real_id": {
+      "native_resolution": {
+        "257to511": 995,
+        "129to255": 5
+      },
+      "codec_quality_subsampling": {
+        "JPEG/96/0": 1000
+      },
+      "route": {
+        "fused": 1000
+      }
+    },
+    "real_ood": {
+      "native_resolution": {
+        "257to511": 919,
+        "513to1023": 66,
+        "129to255": 10,
+        "512": 5
+      },
+      "codec_quality_subsampling": {
+        "JPEG/96/0": 690,
+        "JPEG/90/0": 301,
+        "JPEG/80/0": 7,
+        "JPEG/nonstandard_tables/-1": 2
+      },
+      "route": {
+        "fused": 1000
+      }
+    },
+    "generated_id": {
+      "native_resolution": {
+        "128": 167,
+        "256": 500,
+        "512": 333
+      },
+      "codec_quality_subsampling": {
+        "JPEG/96/0": 1000
+      },
+      "route": {
+        "fused": 1000
+      }
+    },
+    "generated_ood": {
+      "native_resolution": {
+        "1024": 1000
+      },
+      "codec_quality_subsampling": {
+        "JPEG/96/0": 1000
+      },
+      "route": {
+        "fused": 1000
+      }
+    }
+  },
+  "changes_and_costs": {
+    "baseline": {
+      "generator_shift_auroc": -0.12880266666666662,
+      "real_shift_auroc": 0.017721166666666566,
+      "detector_fit_minutes_mean": 5.37125
+    },
+    "dual": {
+      "generator_shift_auroc": -0.13756666666666673,
+      "real_shift_auroc": 0.02314633333333338,
+      "detector_fit_minutes_mean": 14.506033333333335
+    },
+    "reconstruction": {
+      "generator_shift_auroc": -0.10203283333333346,
+      "real_shift_auroc": -0.003993333333333293,
+      "detector_fit_minutes_mean": 20.069144444444444,
+      "reference_plus_detector_minutes_mean": 29.568866666666665
+    },
+    "flow": {
+      "generator_shift_auroc": -0.07106533333333331,
+      "real_shift_auroc": -0.006231000000000098,
+      "detector_fit_minutes_mean": 32.06205,
+      "reference_plus_detector_minutes_mean": 42.21573333333333
+    }
+  },
+  "fit_durations_minutes": {
+    "seed-17/dual": 14.706683333333334,
+    "seed-17/reference-flow": 10.534566666666667,
+    "seed-17/reconstruction": 20.097883333333332,
+    "seed-17/baseline": 6.4771833333333335,
+    "seed-17/flow": 32.07148333333333,
+    "seed-17/reference-reconstruction": 9.84225,
+    "seed-43/dual": 14.415433333333333,
+    "seed-43/reference-flow": 9.963366666666667,
+    "seed-43/reconstruction": 20.013566666666666,
+    "seed-43/baseline": 4.802766666666667,
+    "seed-43/flow": 31.995533333333334,
+    "seed-43/reference-reconstruction": 9.329233333333333,
+    "seed-29/dual": 14.395983333333334,
+    "seed-29/reference-flow": 9.963116666666666,
+    "seed-29/reconstruction": 20.095983333333333,
+    "seed-29/baseline": 4.8338,
+    "seed-29/flow": 32.11913333333333,
+    "seed-29/reference-reconstruction": 9.327683333333333
+  },
+  "best_epoch_10_count": 8,
+  "final_report_time_utc": "2026-12-11T22:01:49.533956+00:00",
+  "bootstrap_note": "Existing paired intervals condition on these fitted models and thresholds; they do not estimate training-seed or calibration uncertainty."
+}

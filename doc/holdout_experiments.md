@@ -213,8 +213,9 @@ Saved local evidence:
 - [Smoke report](../outputs/holdout-smoke/runs/report.json)
 - [Offline preparation log](../outputs/holdout-reproduction.log)
 
-Only the smoke experiment has been executed. Production training and final-test
-scoring remain ready to launch with the command above.
+The production matrix completed all 42 commands on 2026-12-11 at 23:01 CET.
+The [results analysis](holdout_results.md) covers holdout performance, seed
+variation, operating-point limitations, and the missing resolution-matching support.
 
 Earlier work inspected GenImage images for compatibility and shortcut diagnostics.
 This newly frozen experiment is therefore exploratory, not historically untouched
