@@ -1,0 +1,44 @@
+{
+  "training_probe_images": 768,
+  "validation_images": 2329,
+  "classifier": "StandardScaler + LogisticRegression(C=1, balanced classes, max_iter=2000); same fixed choice for all runs",
+  "notes": [
+    "Only the probe classifier is fitted; the detector and original checkpoints are unchanged.",
+    "Gradient values are means over eight fixed shuffled 16-image training batches, using center crops and training-mode BN/dropout."
+  ],
+  "runs": {
+    "17": {
+      "raw_linear_auroc": 0.958917696737649,
+      "normalized_linear_auroc": 0.9580770957906927,
+      "projected_linear_auroc": 0.952759723633728,
+      "gradients": {
+        "local_fused_norm": 1.05520473793149,
+        "local_aux_weighted_norm": 0.11826560227200389,
+        "global_fused_norm": 0.10291897365823388,
+        "local_gradient_cosine_fused_aux": 0.9223572537302971
+      }
+    },
+    "29": {
+      "raw_linear_auroc": 0.5318475101037555,
+      "normalized_linear_auroc": 0.5376001512609014,
+      "projected_linear_auroc": 0.5178968432165001,
+      "gradients": {
+        "local_fused_norm": 0.02541690052021295,
+        "local_aux_weighted_norm": 0.0039366263372357935,
+        "global_fused_norm": 0.387528695166111,
+        "local_gradient_cosine_fused_aux": 0.3851281702518463
+      }
+    },
+    "43": {
+      "raw_linear_auroc": 0.543231468570033,
+      "normalized_linear_auroc": 0.5423309935162645,
+      "projected_linear_auroc": 0.527839096216114,
+      "gradients": {
+        "local_fused_norm": 0.04085564729757607,
+        "local_aux_weighted_norm": 0.004873621626757085,
+        "global_fused_norm": 0.4416840150952339,
+        "local_gradient_cosine_fused_aux": 0.21019237651489675
+      }
+    }
+  }
+}

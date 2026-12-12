@@ -136,6 +136,10 @@ therefore does not give the plain and spectral detectors identical initial
 encoder weights. Learned spectral evidence, changed initialization and added
 features are not causally separated by this experiment.
 
+A subsequent [development-only instability investigation](holdout_instability.md)
+locates the weak runs' failure in local-branch learning and reports controlled
+short replays, including evidence of learning-rate sensitivity.
+
 ## Known-family performance also varies
 
 Mean detection rates at the separately calibrated thresholds:

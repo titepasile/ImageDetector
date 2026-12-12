@@ -1,0 +1,1294 @@
+{
+  "steps": 256,
+  "training_images_per_case": 4096,
+  "fixed_training_probe_images": 384,
+  "validation_images": 2329,
+  "notes": [
+    "Post-hoc development-only diagnostic, not a tuned or final experiment.",
+    "Initialization seed sets weights; randomness seed sets crops, ordering, and dropout.",
+    "256 steps are less than one original training epoch and cannot establish long-run recovery."
+  ],
+  "cases": {
+    "init17_random17": {
+      "initialization_seed": 17,
+      "randomness_seed": 17,
+      "learning_rate": 0.001,
+      "local_projection_activation": "ReLU",
+      "probes": {
+        "0": {
+          "no_positive_preactivation_fraction": 0.3125,
+          "zero_local_unit_fraction": 0.3125,
+          "local_feature_std": 0.04584929347038269,
+          "logits_auroc": 0.4994981553819444,
+          "global_logits_auroc": 0.49088541666666663,
+          "local_logits_auroc": 0.48649088541666663
+        },
+        "16": {
+          "no_positive_preactivation_fraction": 0.140625,
+          "zero_local_unit_fraction": 0.140625,
+          "local_feature_std": 0.11592789739370346,
+          "logits_auroc": 0.5259331597222223,
+          "global_logits_auroc": 0.5638020833333334,
+          "local_logits_auroc": 0.5233561197916666,
+          "recent_train_loss": 0.9171604849398136
+        },
+        "64": {
+          "no_positive_preactivation_fraction": 0.0078125,
+          "zero_local_unit_fraction": 0.0078125,
+          "local_feature_std": 0.16383175551891327,
+          "logits_auroc": 0.5216742621527778,
+          "global_logits_auroc": 0.5208875868055556,
+          "local_logits_auroc": 0.47705078125000006,
+          "recent_train_loss": 0.8887265883386135
+        },
+        "128": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.20309385657310486,
+          "logits_auroc": 0.6207953559027778,
+          "global_logits_auroc": 0.582248263888889,
+          "local_logits_auroc": 0.6785753038194444,
+          "recent_train_loss": 0.8534193523228168
+        },
+        "256": {
+          "no_positive_preactivation_fraction": 0.0078125,
+          "zero_local_unit_fraction": 0.0078125,
+          "local_feature_std": 0.1327161192893982,
+          "logits_auroc": 0.5787353515625,
+          "global_logits_auroc": 0.5686848958333333,
+          "local_logits_auroc": 0.5389811197916666,
+          "recent_train_loss": 0.8653896227478981
+        }
+      },
+      "gradients": [
+        {
+          "step": 1,
+          "global_encoder_norm": 0.8684778213500977,
+          "local_encoder_norm": 1.1351300477981567,
+          "local_projection_norm": 0.17191852629184723
+        },
+        {
+          "step": 2,
+          "global_encoder_norm": 1.1815674304962158,
+          "local_encoder_norm": 1.093914270401001,
+          "local_projection_norm": 0.1852015107870102
+        },
+        {
+          "step": 3,
+          "global_encoder_norm": 1.1118205785751343,
+          "local_encoder_norm": 1.0017025470733643,
+          "local_projection_norm": 0.18947316706180573
+        },
+        {
+          "step": 4,
+          "global_encoder_norm": 1.0717591047286987,
+          "local_encoder_norm": 1.8898183107376099,
+          "local_projection_norm": 0.21911057829856873
+        },
+        {
+          "step": 16,
+          "global_encoder_norm": 0.9957427978515625,
+          "local_encoder_norm": 2.8933520317077637,
+          "local_projection_norm": 0.247056245803833
+        },
+        {
+          "step": 32,
+          "global_encoder_norm": 0.6426438093185425,
+          "local_encoder_norm": 1.0749377012252808,
+          "local_projection_norm": 0.18337954580783844
+        },
+        {
+          "step": 48,
+          "global_encoder_norm": 0.761841893196106,
+          "local_encoder_norm": 2.7749900817871094,
+          "local_projection_norm": 0.18741583824157715
+        },
+        {
+          "step": 64,
+          "global_encoder_norm": 1.1598821878433228,
+          "local_encoder_norm": 1.8239011764526367,
+          "local_projection_norm": 0.1964077353477478
+        },
+        {
+          "step": 80,
+          "global_encoder_norm": 1.0749322175979614,
+          "local_encoder_norm": 0.8641486763954163,
+          "local_projection_norm": 0.2585490345954895
+        },
+        {
+          "step": 96,
+          "global_encoder_norm": 0.46645021438598633,
+          "local_encoder_norm": 0.9813902378082275,
+          "local_projection_norm": 0.13741274178028107
+        },
+        {
+          "step": 112,
+          "global_encoder_norm": 1.5086665153503418,
+          "local_encoder_norm": 1.2092889547348022,
+          "local_projection_norm": 0.14436738193035126
+        },
+        {
+          "step": 128,
+          "global_encoder_norm": 0.5012305974960327,
+          "local_encoder_norm": 2.4270617961883545,
+          "local_projection_norm": 0.18386965990066528
+        },
+        {
+          "step": 144,
+          "global_encoder_norm": 0.49141713976860046,
+          "local_encoder_norm": 1.5999226570129395,
+          "local_projection_norm": 0.16572262346744537
+        },
+        {
+          "step": 160,
+          "global_encoder_norm": 0.323833167552948,
+          "local_encoder_norm": 0.9200178980827332,
+          "local_projection_norm": 0.15636302530765533
+        },
+        {
+          "step": 176,
+          "global_encoder_norm": 0.2383095920085907,
+          "local_encoder_norm": 0.9887504577636719,
+          "local_projection_norm": 0.18642978370189667
+        },
+        {
+          "step": 192,
+          "global_encoder_norm": 0.15071731805801392,
+          "local_encoder_norm": 0.5843682289123535,
+          "local_projection_norm": 0.1336519569158554
+        },
+        {
+          "step": 208,
+          "global_encoder_norm": 0.23209251463413239,
+          "local_encoder_norm": 0.4607889950275421,
+          "local_projection_norm": 0.0938386619091034
+        },
+        {
+          "step": 224,
+          "global_encoder_norm": 0.4599830210208893,
+          "local_encoder_norm": 0.9401545524597168,
+          "local_projection_norm": 0.14295221865177155
+        },
+        {
+          "step": 240,
+          "global_encoder_norm": 0.4296966791152954,
+          "local_encoder_norm": 1.2501180171966553,
+          "local_projection_norm": 0.1244501918554306
+        },
+        {
+          "step": 256,
+          "global_encoder_norm": 0.4483034610748291,
+          "local_encoder_norm": 1.329034686088562,
+          "local_projection_norm": 0.238846555352211
+        }
+      ],
+      "validation": {
+        "no_positive_preactivation_fraction": 0.0,
+        "zero_local_unit_fraction": 0.0,
+        "local_feature_std": 0.1606665551662445,
+        "logits_auroc": 0.6063592603972174,
+        "global_logits_auroc": 0.6003592446408734,
+        "local_logits_auroc": 0.5217031819936502
+      },
+      "seconds": 31.668540318998566
+    },
+    "init17_random29": {
+      "initialization_seed": 17,
+      "randomness_seed": 29,
+      "learning_rate": 0.001,
+      "local_projection_activation": "ReLU",
+      "probes": {
+        "0": {
+          "no_positive_preactivation_fraction": 0.3125,
+          "zero_local_unit_fraction": 0.3125,
+          "local_feature_std": 0.04584929347038269,
+          "logits_auroc": 0.4994981553819444,
+          "global_logits_auroc": 0.49088541666666663,
+          "local_logits_auroc": 0.48649088541666663
+        },
+        "16": {
+          "no_positive_preactivation_fraction": 0.0234375,
+          "zero_local_unit_fraction": 0.0234375,
+          "local_feature_std": 0.18179580569267273,
+          "logits_auroc": 0.5232747395833334,
+          "global_logits_auroc": 0.5237087673611112,
+          "local_logits_auroc": 0.505126953125,
+          "recent_train_loss": 0.9040696285665035
+        },
+        "64": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.35850024223327637,
+          "logits_auroc": 0.5956759982638888,
+          "global_logits_auroc": 0.5633680555555556,
+          "local_logits_auroc": 0.5960828993055555,
+          "recent_train_loss": 0.8948161527514458
+        },
+        "128": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.2872168719768524,
+          "logits_auroc": 0.6055772569444444,
+          "global_logits_auroc": 0.5779351128472222,
+          "local_logits_auroc": 0.5629069010416666,
+          "recent_train_loss": 0.898423008620739
+        },
+        "256": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.2853509783744812,
+          "logits_auroc": 0.5997450086805556,
+          "global_logits_auroc": 0.5637749565972221,
+          "local_logits_auroc": 0.590304904513889,
+          "recent_train_loss": 0.8955964334309101
+        }
+      },
+      "gradients": [
+        {
+          "step": 1,
+          "global_encoder_norm": 0.8799223303794861,
+          "local_encoder_norm": 1.022360920906067,
+          "local_projection_norm": 0.16597971320152283
+        },
+        {
+          "step": 2,
+          "global_encoder_norm": 0.9821990132331848,
+          "local_encoder_norm": 1.5867353677749634,
+          "local_projection_norm": 0.21500203013420105
+        },
+        {
+          "step": 3,
+          "global_encoder_norm": 1.0904799699783325,
+          "local_encoder_norm": 1.1738170385360718,
+          "local_projection_norm": 0.16791221499443054
+        },
+        {
+          "step": 4,
+          "global_encoder_norm": 1.1661286354064941,
+          "local_encoder_norm": 1.3048533201217651,
+          "local_projection_norm": 0.23282533884048462
+        },
+        {
+          "step": 16,
+          "global_encoder_norm": 0.8375071883201599,
+          "local_encoder_norm": 1.0783700942993164,
+          "local_projection_norm": 0.21373535692691803
+        },
+        {
+          "step": 32,
+          "global_encoder_norm": 0.9701271653175354,
+          "local_encoder_norm": 0.6052744388580322,
+          "local_projection_norm": 0.18173469603061676
+        },
+        {
+          "step": 48,
+          "global_encoder_norm": 0.9218910336494446,
+          "local_encoder_norm": 0.6617134213447571,
+          "local_projection_norm": 0.1735803633928299
+        },
+        {
+          "step": 64,
+          "global_encoder_norm": 0.3404664993286133,
+          "local_encoder_norm": 0.9422460198402405,
+          "local_projection_norm": 0.15826213359832764
+        },
+        {
+          "step": 80,
+          "global_encoder_norm": 0.5542222857475281,
+          "local_encoder_norm": 0.8267726302146912,
+          "local_projection_norm": 0.303644597530365
+        },
+        {
+          "step": 96,
+          "global_encoder_norm": 0.6508485078811646,
+          "local_encoder_norm": 0.4928102195262909,
+          "local_projection_norm": 0.10045483708381653
+        },
+        {
+          "step": 112,
+          "global_encoder_norm": 0.5534284114837646,
+          "local_encoder_norm": 0.6475141644477844,
+          "local_projection_norm": 0.09421328455209732
+        },
+        {
+          "step": 128,
+          "global_encoder_norm": 0.24173840880393982,
+          "local_encoder_norm": 0.31673744320869446,
+          "local_projection_norm": 0.09626272320747375
+        },
+        {
+          "step": 144,
+          "global_encoder_norm": 0.5680643320083618,
+          "local_encoder_norm": 0.6956481337547302,
+          "local_projection_norm": 0.11588838696479797
+        },
+        {
+          "step": 160,
+          "global_encoder_norm": 0.2828027009963989,
+          "local_encoder_norm": 1.2639362812042236,
+          "local_projection_norm": 0.11342066526412964
+        },
+        {
+          "step": 176,
+          "global_encoder_norm": 0.2219419628381729,
+          "local_encoder_norm": 0.45694103837013245,
+          "local_projection_norm": 0.08058954775333405
+        },
+        {
+          "step": 192,
+          "global_encoder_norm": 0.18602652847766876,
+          "local_encoder_norm": 0.528779149055481,
+          "local_projection_norm": 0.06886095553636551
+        },
+        {
+          "step": 208,
+          "global_encoder_norm": 0.2311197817325592,
+          "local_encoder_norm": 0.2599320113658905,
+          "local_projection_norm": 0.05410810187458992
+        },
+        {
+          "step": 224,
+          "global_encoder_norm": 0.23239625990390778,
+          "local_encoder_norm": 0.5450986623764038,
+          "local_projection_norm": 0.08623876422643661
+        },
+        {
+          "step": 240,
+          "global_encoder_norm": 0.1682732105255127,
+          "local_encoder_norm": 0.27638089656829834,
+          "local_projection_norm": 0.09668605029582977
+        },
+        {
+          "step": 256,
+          "global_encoder_norm": 0.385119765996933,
+          "local_encoder_norm": 0.6346675157546997,
+          "local_projection_norm": 0.08430615812540054
+        }
+      ],
+      "validation": {
+        "no_positive_preactivation_fraction": 0.0,
+        "zero_local_unit_fraction": 0.0,
+        "local_feature_std": 0.2817811071872711,
+        "logits_auroc": 0.6143930262421907,
+        "global_logits_auroc": 0.5983412508961421,
+        "local_logits_auroc": 0.5513097460865181
+      },
+      "seconds": 32.346969693000574
+    },
+    "init29_random17": {
+      "initialization_seed": 29,
+      "randomness_seed": 17,
+      "learning_rate": 0.001,
+      "local_projection_activation": "ReLU",
+      "probes": {
+        "0": {
+          "no_positive_preactivation_fraction": 0.296875,
+          "zero_local_unit_fraction": 0.296875,
+          "local_feature_std": 0.04067619517445564,
+          "logits_auroc": 0.5018174913194444,
+          "global_logits_auroc": 0.48445638020833326,
+          "local_logits_auroc": 0.48079427083333337
+        },
+        "16": {
+          "no_positive_preactivation_fraction": 0.078125,
+          "zero_local_unit_fraction": 0.078125,
+          "local_feature_std": 0.1559268981218338,
+          "logits_auroc": 0.5418023003472223,
+          "global_logits_auroc": 0.5425618489583333,
+          "local_logits_auroc": 0.5237630208333334,
+          "recent_train_loss": 0.9106591790914536
+        },
+        "64": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.316720575094223,
+          "logits_auroc": 0.5662163628472222,
+          "global_logits_auroc": 0.5564507378472222,
+          "local_logits_auroc": 0.5540907118055556,
+          "recent_train_loss": 0.9195561297237873
+        },
+        "128": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.29561400413513184,
+          "logits_auroc": 0.579128689236111,
+          "global_logits_auroc": 0.5470106336805556,
+          "local_logits_auroc": 0.5567762586805555,
+          "recent_train_loss": 0.8901460357010365
+        },
+        "256": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.29473865032196045,
+          "logits_auroc": 0.6462673611111112,
+          "global_logits_auroc": 0.5987955729166666,
+          "local_logits_auroc": 0.5818956163194444,
+          "recent_train_loss": 0.8925048261880875
+        }
+      },
+      "gradients": [
+        {
+          "step": 1,
+          "global_encoder_norm": 1.1328939199447632,
+          "local_encoder_norm": 0.8669571876525879,
+          "local_projection_norm": 0.15599068999290466
+        },
+        {
+          "step": 2,
+          "global_encoder_norm": 1.0013179779052734,
+          "local_encoder_norm": 0.7678896188735962,
+          "local_projection_norm": 0.15644240379333496
+        },
+        {
+          "step": 3,
+          "global_encoder_norm": 1.0385721921920776,
+          "local_encoder_norm": 1.2720361948013306,
+          "local_projection_norm": 0.1767093688249588
+        },
+        {
+          "step": 4,
+          "global_encoder_norm": 1.2270032167434692,
+          "local_encoder_norm": 1.570580005645752,
+          "local_projection_norm": 0.2298436015844345
+        },
+        {
+          "step": 16,
+          "global_encoder_norm": 1.0986557006835938,
+          "local_encoder_norm": 0.45520010590553284,
+          "local_projection_norm": 0.17561961710453033
+        },
+        {
+          "step": 32,
+          "global_encoder_norm": 0.9026208519935608,
+          "local_encoder_norm": 0.3501778244972229,
+          "local_projection_norm": 0.15869499742984772
+        },
+        {
+          "step": 48,
+          "global_encoder_norm": 0.9506798386573792,
+          "local_encoder_norm": 0.3771914839744568,
+          "local_projection_norm": 0.11742013692855835
+        },
+        {
+          "step": 64,
+          "global_encoder_norm": 1.541158676147461,
+          "local_encoder_norm": 0.2759828269481659,
+          "local_projection_norm": 0.11832789331674576
+        },
+        {
+          "step": 80,
+          "global_encoder_norm": 0.4977205693721771,
+          "local_encoder_norm": 0.24786227941513062,
+          "local_projection_norm": 0.10717587172985077
+        },
+        {
+          "step": 96,
+          "global_encoder_norm": 0.1839960813522339,
+          "local_encoder_norm": 0.11572293937206268,
+          "local_projection_norm": 0.08104747533798218
+        },
+        {
+          "step": 112,
+          "global_encoder_norm": 0.4345038831233978,
+          "local_encoder_norm": 0.11231130361557007,
+          "local_projection_norm": 0.08085903525352478
+        },
+        {
+          "step": 128,
+          "global_encoder_norm": 0.6341105103492737,
+          "local_encoder_norm": 0.17219801247119904,
+          "local_projection_norm": 0.12320654094219208
+        },
+        {
+          "step": 144,
+          "global_encoder_norm": 0.46193763613700867,
+          "local_encoder_norm": 0.18710771203041077,
+          "local_projection_norm": 0.09764398634433746
+        },
+        {
+          "step": 160,
+          "global_encoder_norm": 0.44921478629112244,
+          "local_encoder_norm": 0.21190635859966278,
+          "local_projection_norm": 0.11977656930685043
+        },
+        {
+          "step": 176,
+          "global_encoder_norm": 0.5581582188606262,
+          "local_encoder_norm": 0.16275782883167267,
+          "local_projection_norm": 0.10463003069162369
+        },
+        {
+          "step": 192,
+          "global_encoder_norm": 0.9703822135925293,
+          "local_encoder_norm": 0.13733115792274475,
+          "local_projection_norm": 0.12784042954444885
+        },
+        {
+          "step": 208,
+          "global_encoder_norm": 0.40575724840164185,
+          "local_encoder_norm": 0.15978293120861053,
+          "local_projection_norm": 0.13157051801681519
+        },
+        {
+          "step": 224,
+          "global_encoder_norm": 0.2744033932685852,
+          "local_encoder_norm": 0.20445705950260162,
+          "local_projection_norm": 0.13372953236103058
+        },
+        {
+          "step": 240,
+          "global_encoder_norm": 0.30077752470970154,
+          "local_encoder_norm": 0.22132842242717743,
+          "local_projection_norm": 0.09287114441394806
+        },
+        {
+          "step": 256,
+          "global_encoder_norm": 0.2554021179676056,
+          "local_encoder_norm": 0.27740728855133057,
+          "local_projection_norm": 0.1433240920305252
+        }
+      ],
+      "validation": {
+        "no_positive_preactivation_fraction": 0.0,
+        "zero_local_unit_fraction": 0.0,
+        "local_feature_std": 0.29733285307884216,
+        "logits_auroc": 0.5767353643260618,
+        "global_logits_auroc": 0.5755851512215105,
+        "local_logits_auroc": 0.5344626692822197
+      },
+      "seconds": 32.432337804999406
+    },
+    "init29_random29": {
+      "initialization_seed": 29,
+      "randomness_seed": 29,
+      "learning_rate": 0.001,
+      "local_projection_activation": "ReLU",
+      "probes": {
+        "0": {
+          "no_positive_preactivation_fraction": 0.296875,
+          "zero_local_unit_fraction": 0.296875,
+          "local_feature_std": 0.04067619517445564,
+          "logits_auroc": 0.5018174913194444,
+          "global_logits_auroc": 0.48445638020833326,
+          "local_logits_auroc": 0.48079427083333337
+        },
+        "16": {
+          "no_positive_preactivation_fraction": 0.046875,
+          "zero_local_unit_fraction": 0.046875,
+          "local_feature_std": 0.15915724635124207,
+          "logits_auroc": 0.48350694444444453,
+          "global_logits_auroc": 0.48055013020833337,
+          "local_logits_auroc": 0.4717068142361111,
+          "recent_train_loss": 0.9081061966717243
+        },
+        "64": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.2988443970680237,
+          "logits_auroc": 0.5647515190972222,
+          "global_logits_auroc": 0.5448404947916667,
+          "local_logits_auroc": 0.574462890625,
+          "recent_train_loss": 0.9089909456670284
+        },
+        "128": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.2667010426521301,
+          "logits_auroc": 0.5419108072916666,
+          "global_logits_auroc": 0.5502387152777778,
+          "local_logits_auroc": 0.5338541666666666,
+          "recent_train_loss": 0.8843887560069561
+        },
+        "256": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.26435479521751404,
+          "logits_auroc": 0.5274793836805556,
+          "global_logits_auroc": 0.5116373697916666,
+          "local_logits_auroc": 0.5232476128472222,
+          "recent_train_loss": 0.905296940356493
+        }
+      },
+      "gradients": [
+        {
+          "step": 1,
+          "global_encoder_norm": 1.1161198616027832,
+          "local_encoder_norm": 1.0481553077697754,
+          "local_projection_norm": 0.19448263943195343
+        },
+        {
+          "step": 2,
+          "global_encoder_norm": 1.001255989074707,
+          "local_encoder_norm": 0.8772971034049988,
+          "local_projection_norm": 0.18293888866901398
+        },
+        {
+          "step": 3,
+          "global_encoder_norm": 0.8950826525688171,
+          "local_encoder_norm": 0.795728862285614,
+          "local_projection_norm": 0.13495609164237976
+        },
+        {
+          "step": 4,
+          "global_encoder_norm": 0.9396778345108032,
+          "local_encoder_norm": 1.4658317565917969,
+          "local_projection_norm": 0.1820811629295349
+        },
+        {
+          "step": 16,
+          "global_encoder_norm": 0.5755573511123657,
+          "local_encoder_norm": 0.5523994565010071,
+          "local_projection_norm": 0.15928915143013
+        },
+        {
+          "step": 32,
+          "global_encoder_norm": 0.6953631043434143,
+          "local_encoder_norm": 0.3413333296775818,
+          "local_projection_norm": 0.12878911197185516
+        },
+        {
+          "step": 48,
+          "global_encoder_norm": 0.6613882184028625,
+          "local_encoder_norm": 0.3929927945137024,
+          "local_projection_norm": 0.10467780381441116
+        },
+        {
+          "step": 64,
+          "global_encoder_norm": 0.37540334463119507,
+          "local_encoder_norm": 0.34000372886657715,
+          "local_projection_norm": 0.13411210477352142
+        },
+        {
+          "step": 80,
+          "global_encoder_norm": 0.18363302946090698,
+          "local_encoder_norm": 0.22129394114017487,
+          "local_projection_norm": 0.08512591570615768
+        },
+        {
+          "step": 96,
+          "global_encoder_norm": 0.34739577770233154,
+          "local_encoder_norm": 0.13554295897483826,
+          "local_projection_norm": 0.0632682740688324
+        },
+        {
+          "step": 112,
+          "global_encoder_norm": 0.3323192894458771,
+          "local_encoder_norm": 0.1772765815258026,
+          "local_projection_norm": 0.09231661260128021
+        },
+        {
+          "step": 128,
+          "global_encoder_norm": 1.4845060110092163,
+          "local_encoder_norm": 0.1891392469406128,
+          "local_projection_norm": 0.09542052447795868
+        },
+        {
+          "step": 144,
+          "global_encoder_norm": 0.6423261165618896,
+          "local_encoder_norm": 0.22571995854377747,
+          "local_projection_norm": 0.12070468068122864
+        },
+        {
+          "step": 160,
+          "global_encoder_norm": 0.1996433585882187,
+          "local_encoder_norm": 0.2931170165538788,
+          "local_projection_norm": 0.057077113538980484
+        },
+        {
+          "step": 176,
+          "global_encoder_norm": 0.2538481056690216,
+          "local_encoder_norm": 0.11477786302566528,
+          "local_projection_norm": 0.061729513108730316
+        },
+        {
+          "step": 192,
+          "global_encoder_norm": 0.311745822429657,
+          "local_encoder_norm": 0.08186551183462143,
+          "local_projection_norm": 0.06823881715536118
+        },
+        {
+          "step": 208,
+          "global_encoder_norm": 0.18865187466144562,
+          "local_encoder_norm": 0.11302223801612854,
+          "local_projection_norm": 0.04284373298287392
+        },
+        {
+          "step": 224,
+          "global_encoder_norm": 0.2131630927324295,
+          "local_encoder_norm": 0.05366971343755722,
+          "local_projection_norm": 0.036931827664375305
+        },
+        {
+          "step": 240,
+          "global_encoder_norm": 0.17754022777080536,
+          "local_encoder_norm": 0.1675807237625122,
+          "local_projection_norm": 0.07788091152906418
+        },
+        {
+          "step": 256,
+          "global_encoder_norm": 0.15465012192726135,
+          "local_encoder_norm": 0.06536949425935745,
+          "local_projection_norm": 0.06897323578596115
+        }
+      ],
+      "validation": {
+        "no_positive_preactivation_fraction": 0.0,
+        "zero_local_unit_fraction": 0.0,
+        "local_feature_std": 0.27085018157958984,
+        "logits_auroc": 0.5277748891147298,
+        "global_logits_auroc": 0.5206285993398092,
+        "local_logits_auroc": 0.5252503289136788
+      },
+      "seconds": 32.56735227300305
+    },
+    "init43_random43": {
+      "initialization_seed": 43,
+      "randomness_seed": 43,
+      "learning_rate": 0.001,
+      "local_projection_activation": "ReLU",
+      "probes": {
+        "0": {
+          "no_positive_preactivation_fraction": 0.3046875,
+          "zero_local_unit_fraction": 0.3046875,
+          "local_feature_std": 0.03847120702266693,
+          "logits_auroc": 0.5038248697916667,
+          "global_logits_auroc": 0.4845648871527778,
+          "local_logits_auroc": 0.4859483506944444
+        },
+        "16": {
+          "no_positive_preactivation_fraction": 0.1015625,
+          "zero_local_unit_fraction": 0.1015625,
+          "local_feature_std": 0.1365998387336731,
+          "logits_auroc": 0.508761935763889,
+          "global_logits_auroc": 0.4933132595486111,
+          "local_logits_auroc": 0.548095703125,
+          "recent_train_loss": 0.9369545392692089
+        },
+        "64": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.3120776414871216,
+          "logits_auroc": 0.5089246961805556,
+          "global_logits_auroc": 0.4725477430555556,
+          "local_logits_auroc": 0.5253634982638888,
+          "recent_train_loss": 0.8863224722445011
+        },
+        "128": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.31012070178985596,
+          "logits_auroc": 0.5089246961805555,
+          "global_logits_auroc": 0.5054253472222222,
+          "local_logits_auroc": 0.53173828125,
+          "recent_train_loss": 0.893354270607233
+        },
+        "256": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.3211245536804199,
+          "logits_auroc": 0.5390082465277777,
+          "global_logits_auroc": 0.5466579861111112,
+          "local_logits_auroc": 0.4986436631944444,
+          "recent_train_loss": 0.8857972174882889
+        }
+      },
+      "gradients": [
+        {
+          "step": 1,
+          "global_encoder_norm": 0.9571039080619812,
+          "local_encoder_norm": 1.2414515018463135,
+          "local_projection_norm": 0.18466009199619293
+        },
+        {
+          "step": 2,
+          "global_encoder_norm": 0.9832708239555359,
+          "local_encoder_norm": 0.880669891834259,
+          "local_projection_norm": 0.18824803829193115
+        },
+        {
+          "step": 3,
+          "global_encoder_norm": 1.0424777269363403,
+          "local_encoder_norm": 1.0202151536941528,
+          "local_projection_norm": 0.18963630497455597
+        },
+        {
+          "step": 4,
+          "global_encoder_norm": 0.9600653648376465,
+          "local_encoder_norm": 1.3276422023773193,
+          "local_projection_norm": 0.1809893250465393
+        },
+        {
+          "step": 16,
+          "global_encoder_norm": 0.6598994731903076,
+          "local_encoder_norm": 1.3533143997192383,
+          "local_projection_norm": 0.2551727592945099
+        },
+        {
+          "step": 32,
+          "global_encoder_norm": 0.8040048480033875,
+          "local_encoder_norm": 0.7830444574356079,
+          "local_projection_norm": 0.19492414593696594
+        },
+        {
+          "step": 48,
+          "global_encoder_norm": 0.5572031736373901,
+          "local_encoder_norm": 0.2733733654022217,
+          "local_projection_norm": 0.15027189254760742
+        },
+        {
+          "step": 64,
+          "global_encoder_norm": 0.5921751260757446,
+          "local_encoder_norm": 0.38053110241889954,
+          "local_projection_norm": 0.12279175966978073
+        },
+        {
+          "step": 80,
+          "global_encoder_norm": 0.5994514226913452,
+          "local_encoder_norm": 1.3273593187332153,
+          "local_projection_norm": 0.11609523743391037
+        },
+        {
+          "step": 96,
+          "global_encoder_norm": 0.4801292419433594,
+          "local_encoder_norm": 0.38337865471839905,
+          "local_projection_norm": 0.10035990923643112
+        },
+        {
+          "step": 112,
+          "global_encoder_norm": 0.6232478618621826,
+          "local_encoder_norm": 0.14321234822273254,
+          "local_projection_norm": 0.0894889235496521
+        },
+        {
+          "step": 128,
+          "global_encoder_norm": 1.7970956563949585,
+          "local_encoder_norm": 0.18270233273506165,
+          "local_projection_norm": 0.12192835658788681
+        },
+        {
+          "step": 144,
+          "global_encoder_norm": 1.9690279960632324,
+          "local_encoder_norm": 0.200423002243042,
+          "local_projection_norm": 0.08491533249616623
+        },
+        {
+          "step": 160,
+          "global_encoder_norm": 0.2612590491771698,
+          "local_encoder_norm": 0.19309525191783905,
+          "local_projection_norm": 0.08225499093532562
+        },
+        {
+          "step": 176,
+          "global_encoder_norm": 0.3679901659488678,
+          "local_encoder_norm": 0.47135987877845764,
+          "local_projection_norm": 0.12775789201259613
+        },
+        {
+          "step": 192,
+          "global_encoder_norm": 0.42070242762565613,
+          "local_encoder_norm": 0.27932801842689514,
+          "local_projection_norm": 0.14481477439403534
+        },
+        {
+          "step": 208,
+          "global_encoder_norm": 1.5005769729614258,
+          "local_encoder_norm": 0.25957807898521423,
+          "local_projection_norm": 0.09740027785301208
+        },
+        {
+          "step": 224,
+          "global_encoder_norm": 0.8644155859947205,
+          "local_encoder_norm": 0.4862593412399292,
+          "local_projection_norm": 0.10613749921321869
+        },
+        {
+          "step": 240,
+          "global_encoder_norm": 0.326010137796402,
+          "local_encoder_norm": 0.15922711789608002,
+          "local_projection_norm": 0.07119237631559372
+        },
+        {
+          "step": 256,
+          "global_encoder_norm": 0.7509978413581848,
+          "local_encoder_norm": 0.2725629508495331,
+          "local_projection_norm": 0.08999739587306976
+        }
+      ],
+      "validation": {
+        "no_positive_preactivation_fraction": 0.0,
+        "zero_local_unit_fraction": 0.0,
+        "local_feature_std": 0.32198840379714966,
+        "logits_auroc": 0.5622064396177511,
+        "global_logits_auroc": 0.5534029763733623,
+        "local_logits_auroc": 0.5136954141161085
+      },
+      "seconds": 32.5004606759976
+    },
+    "init29_random29_leaky": {
+      "initialization_seed": 29,
+      "randomness_seed": 29,
+      "learning_rate": 0.001,
+      "local_projection_activation": "LeakyReLU(0.1)",
+      "probes": {
+        "0": {
+          "no_positive_preactivation_fraction": 0.296875,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.044339679181575775,
+          "logits_auroc": 0.5021701388888888,
+          "global_logits_auroc": 0.48445638020833326,
+          "local_logits_auroc": 0.4784342447916667
+        },
+        "16": {
+          "no_positive_preactivation_fraction": 0.203125,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.1121954470872879,
+          "logits_auroc": 0.4825575086805556,
+          "global_logits_auroc": 0.48871527777777785,
+          "local_logits_auroc": 0.4692925347222222,
+          "recent_train_loss": 0.9017145559191704
+        },
+        "64": {
+          "no_positive_preactivation_fraction": 0.046875,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.2566381096839905,
+          "logits_auroc": 0.5266655815972222,
+          "global_logits_auroc": 0.5001356336805555,
+          "local_logits_auroc": 0.5578070746527779,
+          "recent_train_loss": 0.8824170902371407
+        },
+        "128": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.31323182582855225,
+          "logits_auroc": 0.591796875,
+          "global_logits_auroc": 0.5787217881944444,
+          "local_logits_auroc": 0.5287543402777778,
+          "recent_train_loss": 0.8869234621524811
+        },
+        "256": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.3076119124889374,
+          "logits_auroc": 0.5537651909722222,
+          "global_logits_auroc": 0.5462782118055556,
+          "local_logits_auroc": 0.5353461371527778,
+          "recent_train_loss": 0.9030009880661964
+        }
+      },
+      "gradients": [
+        {
+          "step": 1,
+          "global_encoder_norm": 1.0939549207687378,
+          "local_encoder_norm": 0.9998620748519897,
+          "local_projection_norm": 0.1943550556898117
+        },
+        {
+          "step": 2,
+          "global_encoder_norm": 1.0879675149917603,
+          "local_encoder_norm": 1.1313230991363525,
+          "local_projection_norm": 0.1846139281988144
+        },
+        {
+          "step": 3,
+          "global_encoder_norm": 0.8860418200492859,
+          "local_encoder_norm": 0.9171223640441895,
+          "local_projection_norm": 0.14162500202655792
+        },
+        {
+          "step": 4,
+          "global_encoder_norm": 0.9238103628158569,
+          "local_encoder_norm": 0.755936324596405,
+          "local_projection_norm": 0.2113148421049118
+        },
+        {
+          "step": 16,
+          "global_encoder_norm": 0.8571822047233582,
+          "local_encoder_norm": 0.7051965594291687,
+          "local_projection_norm": 0.13297027349472046
+        },
+        {
+          "step": 32,
+          "global_encoder_norm": 0.6665475964546204,
+          "local_encoder_norm": 0.5589146018028259,
+          "local_projection_norm": 0.1423632800579071
+        },
+        {
+          "step": 48,
+          "global_encoder_norm": 0.3884122669696808,
+          "local_encoder_norm": 1.0214533805847168,
+          "local_projection_norm": 0.13125716149806976
+        },
+        {
+          "step": 64,
+          "global_encoder_norm": 0.8226638436317444,
+          "local_encoder_norm": 1.4533435106277466,
+          "local_projection_norm": 0.10274985432624817
+        },
+        {
+          "step": 80,
+          "global_encoder_norm": 0.2588045001029968,
+          "local_encoder_norm": 0.8949384689331055,
+          "local_projection_norm": 0.13687735795974731
+        },
+        {
+          "step": 96,
+          "global_encoder_norm": 0.42803123593330383,
+          "local_encoder_norm": 1.786794662475586,
+          "local_projection_norm": 0.12300603091716766
+        },
+        {
+          "step": 112,
+          "global_encoder_norm": 0.2700645625591278,
+          "local_encoder_norm": 0.22257545590400696,
+          "local_projection_norm": 0.13330592215061188
+        },
+        {
+          "step": 128,
+          "global_encoder_norm": 0.2849285900592804,
+          "local_encoder_norm": 0.5536233186721802,
+          "local_projection_norm": 0.09660445898771286
+        },
+        {
+          "step": 144,
+          "global_encoder_norm": 0.7169037461280823,
+          "local_encoder_norm": 0.25853660702705383,
+          "local_projection_norm": 0.11148004233837128
+        },
+        {
+          "step": 160,
+          "global_encoder_norm": 0.1722828894853592,
+          "local_encoder_norm": 0.24894413352012634,
+          "local_projection_norm": 0.06451363116502762
+        },
+        {
+          "step": 176,
+          "global_encoder_norm": 0.2798057794570923,
+          "local_encoder_norm": 0.3178645670413971,
+          "local_projection_norm": 0.07775725424289703
+        },
+        {
+          "step": 192,
+          "global_encoder_norm": 0.2890894412994385,
+          "local_encoder_norm": 0.8061093688011169,
+          "local_projection_norm": 0.08473612368106842
+        },
+        {
+          "step": 208,
+          "global_encoder_norm": 0.44186872243881226,
+          "local_encoder_norm": 0.19381298124790192,
+          "local_projection_norm": 0.0822615921497345
+        },
+        {
+          "step": 224,
+          "global_encoder_norm": 0.29823487997055054,
+          "local_encoder_norm": 0.2538730800151825,
+          "local_projection_norm": 0.09627906233072281
+        },
+        {
+          "step": 240,
+          "global_encoder_norm": 0.38985106348991394,
+          "local_encoder_norm": 0.3843821585178375,
+          "local_projection_norm": 0.0977310910820961
+        },
+        {
+          "step": 256,
+          "global_encoder_norm": 0.2149711400270462,
+          "local_encoder_norm": 0.2895011007785797,
+          "local_projection_norm": 0.08231953531503677
+        }
+      ],
+      "validation": {
+        "no_positive_preactivation_fraction": 0.0,
+        "zero_local_unit_fraction": 0.0,
+        "local_feature_std": 0.30469810962677,
+        "logits_auroc": 0.5806496340589129,
+        "global_logits_auroc": 0.5838922896331135,
+        "local_logits_auroc": 0.5413190423294179
+      },
+      "seconds": 32.691120338000474
+    },
+    "init29_random29_lr3e4": {
+      "initialization_seed": 29,
+      "randomness_seed": 29,
+      "learning_rate": 0.0003,
+      "local_projection_activation": "ReLU",
+      "probes": {
+        "0": {
+          "no_positive_preactivation_fraction": 0.296875,
+          "zero_local_unit_fraction": 0.296875,
+          "local_feature_std": 0.04067619517445564,
+          "logits_auroc": 0.5018174913194444,
+          "global_logits_auroc": 0.48445638020833326,
+          "local_logits_auroc": 0.48079427083333337
+        },
+        "16": {
+          "no_positive_preactivation_fraction": 0.109375,
+          "zero_local_unit_fraction": 0.109375,
+          "local_feature_std": 0.10530103743076324,
+          "logits_auroc": 0.4957411024305556,
+          "global_logits_auroc": 0.4747992621527778,
+          "local_logits_auroc": 0.486328125,
+          "recent_train_loss": 0.8944149762392044
+        },
+        "64": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.27544403076171875,
+          "logits_auroc": 0.6115180121527778,
+          "global_logits_auroc": 0.5860731336805556,
+          "local_logits_auroc": 0.5887858072916666,
+          "recent_train_loss": 0.8700736351311207
+        },
+        "128": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.3331187069416046,
+          "logits_auroc": 0.7170138888888888,
+          "global_logits_auroc": 0.5688747829861112,
+          "local_logits_auroc": 0.7372504340277778,
+          "recent_train_loss": 0.8566704094409943
+        },
+        "256": {
+          "no_positive_preactivation_fraction": 0.0,
+          "zero_local_unit_fraction": 0.0,
+          "local_feature_std": 0.3104783892631531,
+          "logits_auroc": 0.7471516927083333,
+          "global_logits_auroc": 0.6262478298611112,
+          "local_logits_auroc": 0.7246907552083334,
+          "recent_train_loss": 0.847296942025423
+        }
+      },
+      "gradients": [
+        {
+          "step": 1,
+          "global_encoder_norm": 1.1161198616027832,
+          "local_encoder_norm": 1.0481553077697754,
+          "local_projection_norm": 0.19448263943195343
+        },
+        {
+          "step": 2,
+          "global_encoder_norm": 1.1271839141845703,
+          "local_encoder_norm": 1.417696475982666,
+          "local_projection_norm": 0.18802416324615479
+        },
+        {
+          "step": 3,
+          "global_encoder_norm": 1.0248554944992065,
+          "local_encoder_norm": 0.8754169344902039,
+          "local_projection_norm": 0.14227181673049927
+        },
+        {
+          "step": 4,
+          "global_encoder_norm": 0.9729644060134888,
+          "local_encoder_norm": 1.1024150848388672,
+          "local_projection_norm": 0.18886657059192657
+        },
+        {
+          "step": 16,
+          "global_encoder_norm": 0.8103911280632019,
+          "local_encoder_norm": 0.8092494010925293,
+          "local_projection_norm": 0.1694265902042389
+        },
+        {
+          "step": 32,
+          "global_encoder_norm": 0.9933474063873291,
+          "local_encoder_norm": 1.0015376806259155,
+          "local_projection_norm": 0.1815251260995865
+        },
+        {
+          "step": 48,
+          "global_encoder_norm": 1.7864960432052612,
+          "local_encoder_norm": 1.2872952222824097,
+          "local_projection_norm": 0.18067492544651031
+        },
+        {
+          "step": 64,
+          "global_encoder_norm": 1.3115835189819336,
+          "local_encoder_norm": 1.3465609550476074,
+          "local_projection_norm": 0.2126254141330719
+        },
+        {
+          "step": 80,
+          "global_encoder_norm": 0.9344059824943542,
+          "local_encoder_norm": 4.370209217071533,
+          "local_projection_norm": 0.28646135330200195
+        },
+        {
+          "step": 96,
+          "global_encoder_norm": 0.8553906679153442,
+          "local_encoder_norm": 1.3830533027648926,
+          "local_projection_norm": 0.19112053513526917
+        },
+        {
+          "step": 112,
+          "global_encoder_norm": 1.171033501625061,
+          "local_encoder_norm": 1.3944981098175049,
+          "local_projection_norm": 0.19593992829322815
+        },
+        {
+          "step": 128,
+          "global_encoder_norm": 1.0898667573928833,
+          "local_encoder_norm": 1.6035027503967285,
+          "local_projection_norm": 0.22600610554218292
+        },
+        {
+          "step": 144,
+          "global_encoder_norm": 1.0900013446807861,
+          "local_encoder_norm": 3.322463035583496,
+          "local_projection_norm": 0.26372411847114563
+        },
+        {
+          "step": 160,
+          "global_encoder_norm": 1.1169381141662598,
+          "local_encoder_norm": 2.8687877655029297,
+          "local_projection_norm": 0.24878846108913422
+        },
+        {
+          "step": 176,
+          "global_encoder_norm": 1.6727516651153564,
+          "local_encoder_norm": 2.7567367553710938,
+          "local_projection_norm": 0.18353912234306335
+        },
+        {
+          "step": 192,
+          "global_encoder_norm": 1.0820010900497437,
+          "local_encoder_norm": 3.455030679702759,
+          "local_projection_norm": 0.26127246022224426
+        },
+        {
+          "step": 208,
+          "global_encoder_norm": 1.7726573944091797,
+          "local_encoder_norm": 2.053060293197632,
+          "local_projection_norm": 0.23047660291194916
+        },
+        {
+          "step": 224,
+          "global_encoder_norm": 1.5713549852371216,
+          "local_encoder_norm": 1.1295713186264038,
+          "local_projection_norm": 0.2745967209339142
+        },
+        {
+          "step": 240,
+          "global_encoder_norm": 0.9590973854064941,
+          "local_encoder_norm": 1.6291576623916626,
+          "local_projection_norm": 0.2897167205810547
+        },
+        {
+          "step": 256,
+          "global_encoder_norm": 1.1647945642471313,
+          "local_encoder_norm": 2.0205140113830566,
+          "local_projection_norm": 0.28422462940216064
+        }
+      ],
+      "validation": {
+        "no_positive_preactivation_fraction": 0.0,
+        "zero_local_unit_fraction": 0.0,
+        "local_feature_std": 0.309909462928772,
+        "logits_auroc": 0.7145533470413525,
+        "global_logits_auroc": 0.6326837780561398,
+        "local_logits_auroc": 0.6779025155003033
+      },
+      "seconds": 32.7817948089978
+    }
+  }
+}
