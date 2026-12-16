@@ -1,0 +1,61 @@
+{
+  "baseline": "center",
+  "bootstrap": 1000,
+  "bootstrap_seed": 71,
+  "checkpoints": {
+    "17": {
+      "path": "outputs/branch-pretraining-lr/seed-17/lr-0.0003/scratch/best.pt",
+      "selected_epoch": 26,
+      "sha256": "da12213a7084fbb5be93a778289a659d6088c47319c23b276a0acbdf230209fd"
+    },
+    "29": {
+      "path": "outputs/branch-pretraining-lr/seed-29/lr-0.0003/scratch/best.pt",
+      "selected_epoch": 26,
+      "sha256": "ddc7afdfce6117b95b3a9d4c0d6cfd8cf1354c071a0a174f241571a712655252"
+    },
+    "43": {
+      "path": "outputs/branch-pretraining-lr/seed-43/lr-0.0003/scratch/best.pt",
+      "selected_epoch": 30,
+      "sha256": "48327b84a8243dc2b540c7a3b661b9a9e4a66cc4402f30dada18fa99d00aa8d5"
+    }
+  },
+  "code_sha256": "bd2500544823cc7603ed8312ce4e846c37778d5e2d650422e2e5dcfd8dd53399",
+  "device": "cpu",
+  "manifests": {
+    "assignments.jsonl": "17e687ca2c764273febb5372865e7e1bc82fd5c3dd11e57eb5f07729a46f2c3c",
+    "calibration.jsonl": "9c58685de698fdfa2960f6c16b6434accc8c6be3b654b7b05ac6b5a99bccd1b5",
+    "development.jsonl": "1d90006a8bfd9bab37777b397eae5ca14364280dff3fd42e7aaed757358a4caf",
+    "generated_id.jsonl": "9d6a1c808c4895c29ffdb04610d8587a22c9eafce59ef6cdb50e4fff27cecc88",
+    "generated_ood.jsonl": "4d0b93731e166345c3aa6a393ffb89d8fb10f044f5496a2b2e7933e0282c3356",
+    "real_id.jsonl": "9611a0ec5b34e702ad7fd79bbf18761fb5d1f97a4c5f6e5b0c2ca87ed472c6af",
+    "real_ood.jsonl": "48f2366d930e5f82943a2f5a3309ee53d86c1cea037037945fca97fe197a1517",
+    "test.jsonl": "7a28005ac23199d7f28d00989b8e8cb534c0437979528555bf5d45d1fcddd92f"
+  },
+  "methods": [
+    "center",
+    "max_entropy",
+    "min_entropy",
+    "random",
+    "center_max",
+    "center_random"
+  ],
+  "pooling": "Equal mean of projected local features, once per distinct patch. Single global view.",
+  "primary_metric": "fused AUROC",
+  "primary_suite": "both_ood",
+  "protocol_sha256": "acf456b4088d2b71c828539b253d5b092b181afbe5c39244065d8b18c32696f2",
+  "secondary": "Original center thresholds for all policies. Random single and center+random controls.",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "selection": "5x5 center-aligned grid in the shared square, 8px offsets. Grayscale Shannon entropy. Ties prefer center. Random location from validation sample-ID hash rule.",
+  "target_fpr": 0.01,
+  "views": {
+    "border_trim": 2,
+    "geometry": "shared_square",
+    "global_size": 128,
+    "local_size": 128,
+    "patches": 1
+  }
+}

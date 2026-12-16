@@ -1,0 +1,47 @@
+{
+  "manifest_sha256": "1d90006a8bfd9bab37777b397eae5ca14364280dff3fd42e7aaed757358a4caf",
+  "checkpoints": {
+    "17": {
+      "path": "outputs/branch-pretraining-lr/seed-17/lr-0.0003/scratch/best.pt",
+      "sha256": "da12213a7084fbb5be93a778289a659d6088c47319c23b276a0acbdf230209fd",
+      "epoch": 25
+    },
+    "29": {
+      "path": "outputs/branch-pretraining-lr/seed-29/lr-0.0003/scratch/best.pt",
+      "sha256": "ddc7afdfce6117b95b3a9d4c0d6cfd8cf1354c071a0a174f241571a712655252",
+      "epoch": 25
+    },
+    "43": {
+      "path": "outputs/branch-pretraining-lr/seed-43/lr-0.0003/scratch/best.pt",
+      "sha256": "48327b84a8243dc2b540c7a3b661b9a9e4a66cc4402f30dada18fa99d00aa8d5",
+      "epoch": 29
+    }
+  },
+  "policies": [
+    "center",
+    "random",
+    "max_entropy",
+    "min_entropy",
+    "max_texture",
+    "min_texture"
+  ],
+  "heads": [
+    "global",
+    "local",
+    "fused"
+  ],
+  "views": {
+    "global_size": 128,
+    "local_size": 128,
+    "patches": 1,
+    "geometry": "shared_square",
+    "border_trim": 2
+  },
+  "n": 2329,
+  "split": "val_id",
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}
