@@ -12,6 +12,11 @@ fixed. Grayscale Shannon entropy ranks candidates independently of the labels.
   pair of projected local features. Results cover all four overlapping
   Midjourney and COCO suites, with separate calibration and a comparison
   using the original thresholds.
+- [Patch count and diversity](multipatch/report.md) compares 21 ways to
+  pool local features. On COCO and Midjourney, eight patches selected
+  with an overlap penalty reached 0.96121 AUROC. Center plus the best
+  remaining patch and a third selected with the penalty reached 0.96073.
+  The paired interval for their difference includes zero.
 
 On COCO and Midjourney, the highest-entropy patch improved fused AUROC
 from 0.9443 to 0.9523. Center plus highest entropy reached 0.9571. The
@@ -20,12 +25,15 @@ and the comparison covers one held-out generator.
 
 ## Reproduction
 
-The reports include commands to copy the archived scripts to the ignored
+The first two reports include commands to copy archived scripts to ignored
 run directories and reproduce the corresponding results. Run them in the
 project environment with the original data, training runs and
 [branch holdout evaluation](../branch_holdout_evaluation.md) available.
 Use a clean output directory for a fresh run. The holdout runner verifies
 and reuses completed stages when their checksums match.
+
+The [multipatch instructions](multipatch/README.md) run the follow-up
+directly from its archived modules.
 
 Model binaries, image files and per-image predictions stay local. The
 [verification record](holdout/verified.json) covers the original run files,

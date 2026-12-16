@@ -1,0 +1,517 @@
+{
+  "calibration_sha256": "c9008aa20f2e3e5e54722f2ae9db11d1c79a9efb2e0cc39f88bcf7b43661a657",
+  "frozen_at": "2026-12-16T21:38:39.977965+00:00",
+  "plan_sha256": "a4dfe5684933455be71120d1118da156f08b952d45211c7161ae9aafc567ee20",
+  "thresholds": {
+    "17": {
+      "all": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7016578316688539
+      },
+      "center": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7353920936584474
+      },
+      "center_best": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6846941113471986
+      },
+      "center_best_random": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6192796230316163
+      },
+      "center_diverse_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6343550086021424
+      },
+      "center_diverse_3": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6772396564483644
+      },
+      "center_high": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6411122679710389
+      },
+      "center_top_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6368284225463868
+      },
+      "diverse_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6972113847732545
+      },
+      "diverse_3": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6262177824974061
+      },
+      "diverse_4": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7268696427345277
+      },
+      "diverse_8": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7024666070938111
+      },
+      "high": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7744086980819703
+      },
+      "random_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.8236995339393617
+      },
+      "random_3": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.8025819063186647
+      },
+      "random_4": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7946336865425111
+      },
+      "random_8": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7381425499916078
+      },
+      "top_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7426471710205079
+      },
+      "top_3": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6499317288398744
+      },
+      "top_4": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6401413679122926
+      },
+      "top_8": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6976259350776673
+      }
+    },
+    "29": {
+      "all": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.622084677219391
+      },
+      "center": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.704363524913788
+      },
+      "center_best": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.5675432085990907
+      },
+      "center_best_random": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.5597097277641297
+      },
+      "center_diverse_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.5445406436920167
+      },
+      "center_diverse_3": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.5254414677619935
+      },
+      "center_high": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6212027668952943
+      },
+      "center_top_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.5968864560127259
+      },
+      "diverse_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.5986931920051576
+      },
+      "diverse_3": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.5968864560127259
+      },
+      "diverse_4": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6382618546485902
+      },
+      "diverse_8": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.5891045331954957
+      },
+      "high": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6365628838539125
+      },
+      "random_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7090817093849183
+      },
+      "random_3": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7150136828422547
+      },
+      "random_4": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6580231189727784
+      },
+      "random_8": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6435574293136598
+      },
+      "top_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.5807711482048036
+      },
+      "top_3": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6059190630912782
+      },
+      "top_4": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6160569787025453
+      },
+      "top_8": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.47425144910812383
+      }
+    },
+    "43": {
+      "all": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.8395832777023317
+      },
+      "center": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.9393074512481691
+      },
+      "center_best": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.8126700520515443
+      },
+      "center_best_random": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.8632881641387941
+      },
+      "center_diverse_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.6975626945495607
+      },
+      "center_diverse_3": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.736947536468506
+      },
+      "center_high": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.8126700520515443
+      },
+      "center_top_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.8237083554267884
+      },
+      "diverse_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7867950797080995
+      },
+      "diverse_3": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7148516178131105
+      },
+      "diverse_4": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7761261463165284
+      },
+      "diverse_8": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7235502004623414
+      },
+      "high": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.8967998027801515
+      },
+      "random_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.9112673997879029
+      },
+      "random_3": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.8424136638641359
+      },
+      "random_4": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.8322500586509706
+      },
+      "random_8": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.8475700020790101
+      },
+      "top_2": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.8364649415016175
+      },
+      "top_3": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.8138826489448548
+      },
+      "top_4": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7934541106224061
+      },
+      "top_8": {
+        "calibrated_probabilities": false,
+        "calibration_fpr": 0.01,
+        "calibration_groups": 1000,
+        "positive_rule": "score >= threshold",
+        "target_fpr": 0.01,
+        "threshold": 0.7186782956123353
+      }
+    }
+  }
+}

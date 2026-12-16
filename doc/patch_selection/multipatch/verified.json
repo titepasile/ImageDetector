@@ -1,0 +1,28 @@
+{
+  "seed_method_suite_checks": 252,
+  "thresholds": 63,
+  "prior_result_max_difference": {
+    "auroc": 1.0000000000287557e-06,
+    "fpr": 0.0,
+    "tpr": 0.0
+  },
+  "unchanged_checkpoints": true,
+  "output_sha256": {
+    "calibration.jsonl": "c9008aa20f2e3e5e54722f2ae9db11d1c79a9efb2e0cc39f88bcf7b43661a657",
+    "test.jsonl": "5a5178dc51e68efd12e97a8e5891c0674d2be4ab9520210df9dcb9f11b0e70eb",
+    "plan.json": "a4dfe5684933455be71120d1118da156f08b952d45211c7161ae9aafc567ee20",
+    "thresholds-frozen.json": "839c1e396a0afe8536a4735a10ed1033a7efbd72dc67991c25a80c19dd653fae",
+    "metrics.json": "5ef3fd7a736574768637bdc7dcf6468c7c8648fe1312663f8d320a7abb0f7d45",
+    "calibration-complete.json": "82b496ca63e7a1d87f4eb39c3d8b40cf7a5bd125930815778444141efc26f728",
+    "test-complete.json": "0c83641ba128be3878c248854e493a9d17516925dfca585a5e78b4eb57a05f1f"
+  },
+  "archive_sha256": {
+    "evaluate.py": "2c0fb44a1d5502e9e269efeb7d99b5d99863213a8ae88fce0747dc6c893841da",
+    "analyze.py": "7e5e20d496f23cd7945e971483c17e1998df9e38712c26ad8435add1501bd360",
+    "verify.py": "182f3fe53f072c47295c396b34854f06d077b8a3c7ff668052e8a8ac9ebabdf5",
+    "test_multipatch.py": "357976a8e6c09a30000a17728213e7f1bc8706fe90128aa56aea67a4428c3c8a",
+    "render.py": "2a07bea9fca470e6cddc717c6c71ed3cfa65bb6d0d9e60afdb335dd273c74b95",
+    "report.md": "e3a012b06d3d3cd2aa1ceca3f1952998a88d05d4a30d4ad7e8a52d151914c7c0",
+    "results.png": "095f520a56b5ab0c05319d2a997a1a3e7ef843f0d0030c9ce1b2e6eb1ed6aa35"
+  }
+}
