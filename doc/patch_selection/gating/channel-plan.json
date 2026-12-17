@@ -1,0 +1,31 @@
+{
+  "base": "5d433da1a8ec6fe637f8f849454dcba8fa3415ad42ad3ebf52a88ac659162294",
+  "comparison": "Channel vs local-only scorer, both blended at 50%, same training settings as cross-attention",
+  "runs": {
+    "channel": [
+      "channel",
+      2026
+    ],
+    "channel_2027": [
+      "channel",
+      2027
+    ],
+    "channel_2028": [
+      "channel",
+      2028
+    ],
+    "local": [
+      "local",
+      2026
+    ],
+    "local_2027": [
+      "local",
+      2027
+    ],
+    "local_2028": [
+      "local",
+      2028
+    ]
+  },
+  "source": "7b0ceb7fb17156cc5d072c5c12981f124e47e3f6c675bd0ba276fde12e62c6b7"
+}

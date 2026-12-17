@@ -1,0 +1,52 @@
+{
+  "adaptive_initialization": "Best development PPO8, fresh stop gate",
+  "checkpoint": {
+    "path": "outputs/branch-pretraining-lr/seed-17/lr-0.0003/scratch/best.pt",
+    "selected_epoch": 26,
+    "sha256": "da12213a7084fbb5be93a778289a659d6088c47319c23b276a0acbdf230209fd"
+  },
+  "clip": 0.2,
+  "critic_weight": 0.5,
+  "development_cache": "2704ffeb8571758ca140ff80c0dce56d76b73a0688d69d438a209dbd28aa5f8b",
+  "entropy_weight": 0.002,
+  "episode_batch": 512,
+  "epochs": 8,
+  "gamma": 1.0,
+  "learning_rate": 0.002,
+  "max_patches": 8,
+  "minibatch": 512,
+  "policy_seed": 2026,
+  "ppo_epochs": 3,
+  "primary_comparator": "center_diverse_2",
+  "primary_policy": "adaptive",
+  "primary_suite": "both_ood",
+  "selection": "Minimize validation BCE plus cost per extra patch after each epoch",
+  "source_sha256": {
+    "cache.py": "f686d96e54ab05591c46525a980a28eb26c006f2e4942eab3b377d27551ac255",
+    "policy.py": "5a44ce8dafa45265b2db6ee6dfe85a7b58ca32931d70c14b8972e0f234462985",
+    "train.py": "abaa095e80a2a323f984acae344d045ed61face988f53b73fcb7902b5eaa3413"
+  },
+  "strategies": {
+    "adaptive": {
+      "budget": 8,
+      "cost": 0.005
+    },
+    "adaptive_high": {
+      "budget": 8,
+      "cost": 0.02
+    },
+    "adaptive_low": {
+      "budget": 8,
+      "cost": 0.001
+    },
+    "ppo3": {
+      "budget": 3,
+      "cost": null
+    },
+    "ppo8": {
+      "budget": 8,
+      "cost": null
+    }
+  },
+  "target_calibration_fpr": 0.01
+}

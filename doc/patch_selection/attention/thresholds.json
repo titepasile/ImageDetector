@@ -1,0 +1,152 @@
+{
+  "at": "2026-12-17T03:03:24.558287+00:00",
+  "calibration": "fa67e1fcd14b698121fbd7e7d0b8f2fab92b71e6a30b7518ccb81b45c887eb03",
+  "frozen": "4ebf0a7bb8d420eb6933d4cef64371816a134e0c7bd6ec2a46b669cbcf02b06a",
+  "source": "a0bf75c26326fbc96ff348ec12c0bd2bb7f301d68379498f91b3b8852a4806a1",
+  "thresholds": {
+    "17-attention": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6276019215583802
+    },
+    "17-content": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.630305588245392
+    },
+    "17-equal": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6343549489974977
+    },
+    "17-repeat1": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6280343532562257
+    },
+    "17-repeat2": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6371352672576905
+    },
+    "17-static": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6173489689826966
+    },
+    "29-attention": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.5841023921966554
+    },
+    "29-content": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.5031660199165345
+    },
+    "29-equal": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.5445402860641481
+    },
+    "29-repeat1": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.5610799789428712
+    },
+    "29-repeat2": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.5623431801795961
+    },
+    "29-static": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.5144320726394654
+    },
+    "43-attention": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6628966927528382
+    },
+    "43-content": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.671647608280182
+    },
+    "43-equal": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6975618600845338
+    },
+    "43-repeat1": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6823176741600038
+    },
+    "43-repeat2": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6711637973785402
+    },
+    "43-static": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6967557072639466
+    }
+  }
+}

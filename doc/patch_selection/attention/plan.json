@@ -1,0 +1,60 @@
+{
+  "batch": 256,
+  "bootstrap": 1000,
+  "bootstrap_seed": 732,
+  "calibration_fpr": 0.01,
+  "code": {
+    "features.py": "df9a18b979b75cd158ee35ab5886aafaf57a72cbf8fc82a092732aeaf4477c6d",
+    "train.py": "dfb2c1759d1c264ede24a2b619c1e76cdc1497bdf14a62ce54fbe26750df1a89"
+  },
+  "detectors": {
+    "17": {
+      "path": "outputs/branch-pretraining-lr/seed-17/lr-0.0003/scratch/best.pt",
+      "selected_epoch": 26,
+      "sha256": "da12213a7084fbb5be93a778289a659d6088c47319c23b276a0acbdf230209fd"
+    },
+    "29": {
+      "path": "outputs/branch-pretraining-lr/seed-29/lr-0.0003/scratch/best.pt",
+      "selected_epoch": 26,
+      "sha256": "ddc7afdfce6117b95b3a9d4c0d6cfd8cf1354c071a0a174f241571a712655252"
+    },
+    "43": {
+      "path": "outputs/branch-pretraining-lr/seed-43/lr-0.0003/scratch/best.pt",
+      "selected_epoch": 30,
+      "sha256": "48327b84a8243dc2b540c7a3b661b9a9e4a66cc4402f30dada18fa99d00aa8d5"
+    }
+  },
+  "development": "b962a73540ff195a8cca309e57d4fc0477247a0aa7d66cd5ab19d4dade3bd125",
+  "epochs": 15,
+  "learning_rate": {
+    "attention": 0.001,
+    "content": 0.001,
+    "static": 0.01
+  },
+  "objective": "BCE on fused margin. Minimum validation BCE, earliest tie.",
+  "primary": "Mean paired AUROC change, attention (2026) minus equal over three detectors on both_ood",
+  "runs": {
+    "attention": [
+      "attention",
+      2026
+    ],
+    "content": [
+      "content",
+      2026
+    ],
+    "repeat1": [
+      "attention",
+      2027
+    ],
+    "repeat2": [
+      "attention",
+      2028
+    ],
+    "static": [
+      "static",
+      2026
+    ]
+  },
+  "selection": "center_diverse_2",
+  "weight_decay": 0.01
+}

@@ -1,0 +1,45 @@
+{
+  "bootstrap": 1000,
+  "bootstrap_seed": 732,
+  "calibration_fpr": 0.01,
+  "comparisons": [
+    "equal",
+    "content_50",
+    "local_50",
+    "local_100"
+  ],
+  "grid_percent": [
+    0,
+    10,
+    20,
+    25,
+    30,
+    40,
+    50,
+    60,
+    70,
+    75,
+    80,
+    90,
+    100
+  ],
+  "heads": [
+    "local",
+    "local_2027",
+    "local_2028"
+  ],
+  "models": {
+    "channels.json": "384af2fd7ecff355f84811976b33005a4b2506f57c5500aa935f8b4011b71b72",
+    "frozen.json": "f0339be70bbd7228f8128a687bef4dc5bfcfd3642eb1c2b9df3a4a456ba1814b"
+  },
+  "pooling": "9dff21ace5e027b45fa744d75913f303702dc0c8bdc2dd35a9eb140197b82448",
+  "primary": "Selected local scorer vs equal on both_ood, standardized partial AUROC through 5% FPR and generated scores below 0.01.",
+  "scoring": "505334a64d042d19a874b81fca9310812af3fd5ea91d72d31b6a1a89cac05fb7",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "selection": "Smallest fraction retaining 80% of local's mean validation partial AUROC gain (0\u20135% FPR) over equal. Use zero if nonpositive. Apply unchanged to both repeats.",
+  "source_scores": "250c8cb9d29d8cb385bed1ee026a0fc3167e0939c1ed959e712d96ccfdd4791a"
+}

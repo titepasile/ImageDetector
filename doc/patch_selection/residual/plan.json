@@ -1,0 +1,30 @@
+{
+  "bootstrap": 1000,
+  "bootstrap_seed": 732,
+  "calibration_fpr": 0.01,
+  "grid_percent": [
+    0,
+    10,
+    20,
+    25,
+    30,
+    40,
+    50,
+    60,
+    70,
+    75,
+    80,
+    90,
+    100
+  ],
+  "main": "Validation-selected full attention on both_ood. Compare partial AUROC against equal and counts below 0.01 on generated images against original attention.",
+  "references": "Equal mean, half blend, original attention. Use full-attention choice for initialization repeats.",
+  "scoring_code": "9dff21ace5e027b45fa744d75913f303702dc0c8bdc2dd35a9eb140197b82448",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "selection": "Smallest fraction retaining 80% of the mean validation standardized partial AUROC gain through 5% FPR for each head. Use zero if gain is nonpositive.",
+  "source": "4ebf0a7bb8d420eb6933d4cef64371816a134e0c7bd6ec2a46b669cbcf02b06a"
+}

@@ -1,0 +1,2191 @@
+{
+  "checkpoints": {
+    "17": {
+      "path": "outputs/branch-pretraining-lr/seed-17/lr-0.0003/scratch/best.pt",
+      "selected_epoch": 26,
+      "sha256": "da12213a7084fbb5be93a778289a659d6088c47319c23b276a0acbdf230209fd"
+    },
+    "29": {
+      "path": "outputs/branch-pretraining-lr/seed-29/lr-0.0003/scratch/best.pt",
+      "selected_epoch": 26,
+      "sha256": "ddc7afdfce6117b95b3a9d4c0d6cfd8cf1354c071a0a174f241571a712655252"
+    },
+    "43": {
+      "path": "outputs/branch-pretraining-lr/seed-43/lr-0.0003/scratch/best.pt",
+      "selected_epoch": 30,
+      "sha256": "48327b84a8243dc2b540c7a3b661b9a9e4a66cc4402f30dada18fa99d00aa8d5"
+    }
+  },
+  "cutoffs": {
+    "17-adaptive": 0.6954503655433656,
+    "17-bce3": 0.6731334328651429,
+    "17-center": 0.7353920936584474,
+    "17-equal": 0.6343549489974977,
+    "17-local_60": 0.638334095478058,
+    "17-ppo3": 0.6561568379402162,
+    "17-threshold3": 0.7336549162864686,
+    "29-center": 0.704363524913788,
+    "29-equal": 0.5445402860641481,
+    "29-local_60": 0.510396957397461,
+    "43-center": 0.9393074512481691,
+    "43-equal": 0.6975618600845338,
+    "43-local_60": 0.69965797662735
+  },
+  "plan": {
+    "bootstrap": 1000,
+    "bootstrap_seed": 732,
+    "shuffle_seed": 1712,
+    "shuffles": 100
+  },
+  "source_sha256": "1071697889f6526bd65dc039faf3af28df38351cc7e8c178d8a73c11133e9551",
+  "suites": {
+    "both_ood": {
+      "adaptive": {
+        "by_seed": {
+          "17": {
+            "intact": {
+              "auroc": 0.9469239999999999,
+              "balanced_accuracy": 0.795,
+              "fpr": 0.029,
+              "logloss": 0.5172408025118468,
+              "partial_auc": 0.7423487179487179,
+              "tpr": 0.619
+            },
+            "mean_global": {
+              "auroc": 0.945547,
+              "balanced_accuracy": 0.7795,
+              "fpr": 0.032,
+              "logloss": 0.521208140199115,
+              "partial_auc": 0.7428,
+              "tpr": 0.591
+            },
+            "mean_local": {
+              "auroc": 0.6212179999999999,
+              "balanced_accuracy": 0.5025000000000001,
+              "fpr": 0.005,
+              "logloss": 1.3820294860131699,
+              "partial_auc": 0.5210153846153847,
+              "tpr": 0.01
+            },
+            "shuffle_global": {
+              "auroc": 0.9377077850000001,
+              "balanced_accuracy": 0.7765899999999999,
+              "fpr": 0.03329,
+              "logloss": 0.5582656351172549,
+              "partial_auc": 0.7248666153846153,
+              "tpr": 0.5864699999999999
+            },
+            "shuffle_local": {
+              "auroc": 0.52863792,
+              "balanced_accuracy": 0.51647,
+              "fpr": 0.29301,
+              "logloss": 2.297593600250764,
+              "partial_auc": 0.5064982051282051,
+              "tpr": 0.32594999999999996
+            },
+            "zero_global": {
+              "auroc": 0.94574,
+              "balanced_accuracy": 0.7875000000000001,
+              "fpr": 0.033,
+              "logloss": 0.5132048431530684,
+              "partial_auc": 0.7456615384615385,
+              "tpr": 0.608
+            },
+            "zero_local": {
+              "auroc": 0.600697,
+              "balanced_accuracy": 0.5539999999999999,
+              "fpr": 0.236,
+              "logloss": 0.7768337197693936,
+              "partial_auc": 0.5095282051282052,
+              "tpr": 0.344
+            }
+          }
+        },
+        "means": {
+          "intact": {
+            "auroc": 0.9469239999999999,
+            "balanced_accuracy": 0.795,
+            "fpr": 0.029,
+            "logloss": 0.5172408025118468,
+            "partial_auc": 0.7423487179487179,
+            "tpr": 0.619
+          },
+          "mean_global": {
+            "auroc": 0.945547,
+            "balanced_accuracy": 0.7795,
+            "fpr": 0.032,
+            "logloss": 0.521208140199115,
+            "partial_auc": 0.7428,
+            "tpr": 0.591
+          },
+          "mean_local": {
+            "auroc": 0.6212179999999999,
+            "balanced_accuracy": 0.5025000000000001,
+            "fpr": 0.005,
+            "logloss": 1.3820294860131699,
+            "partial_auc": 0.5210153846153847,
+            "tpr": 0.01
+          },
+          "shuffle_global": {
+            "auroc": 0.9377077850000001,
+            "balanced_accuracy": 0.7765899999999999,
+            "fpr": 0.03329,
+            "logloss": 0.5582656351172549,
+            "partial_auc": 0.7248666153846153,
+            "tpr": 0.5864699999999999
+          },
+          "shuffle_local": {
+            "auroc": 0.52863792,
+            "balanced_accuracy": 0.51647,
+            "fpr": 0.29301,
+            "logloss": 2.297593600250764,
+            "partial_auc": 0.5064982051282051,
+            "tpr": 0.32594999999999996
+          },
+          "zero_global": {
+            "auroc": 0.94574,
+            "balanced_accuracy": 0.7875000000000001,
+            "fpr": 0.033,
+            "logloss": 0.5132048431530684,
+            "partial_auc": 0.7456615384615385,
+            "tpr": 0.608
+          },
+          "zero_local": {
+            "auroc": 0.600697,
+            "balanced_accuracy": 0.5539999999999999,
+            "fpr": 0.236,
+            "logloss": 0.7768337197693936,
+            "partial_auc": 0.5095282051282052,
+            "tpr": 0.344
+          }
+        }
+      },
+      "bce3": {
+        "by_seed": {
+          "17": {
+            "intact": {
+              "auroc": 0.9453870000000001,
+              "balanced_accuracy": 0.8005,
+              "fpr": 0.033,
+              "logloss": 0.5260879471977021,
+              "partial_auc": 0.7406666666666667,
+              "tpr": 0.634
+            },
+            "mean_global": {
+              "auroc": 0.944404,
+              "balanced_accuracy": 0.794,
+              "fpr": 0.032,
+              "logloss": 0.5278562241955178,
+              "partial_auc": 0.7436717948717949,
+              "tpr": 0.62
+            },
+            "mean_local": {
+              "auroc": 0.6209579999999999,
+              "balanced_accuracy": 0.5035000000000001,
+              "fpr": 0.005,
+              "logloss": 1.3800332250578886,
+              "partial_auc": 0.5209333333333334,
+              "tpr": 0.012
+            },
+            "shuffle_global": {
+              "auroc": 0.9363998249999999,
+              "balanced_accuracy": 0.7833649999999999,
+              "fpr": 0.034620000000000005,
+              "logloss": 0.5646443830583775,
+              "partial_auc": 0.7243238461538462,
+              "tpr": 0.60135
+            },
+            "shuffle_local": {
+              "auroc": 0.528617655,
+              "balanced_accuracy": 0.5160800000000001,
+              "fpr": 0.30201999999999996,
+              "logloss": 2.2945189408027513,
+              "partial_auc": 0.5066396410256411,
+              "tpr": 0.3341799999999999
+            },
+            "zero_global": {
+              "auroc": 0.94446,
+              "balanced_accuracy": 0.7985,
+              "fpr": 0.032,
+              "logloss": 0.5209968472810811,
+              "partial_auc": 0.7460307692307693,
+              "tpr": 0.629
+            },
+            "zero_local": {
+              "auroc": 0.600697,
+              "balanced_accuracy": 0.5569999999999999,
+              "fpr": 0.262,
+              "logloss": 0.7768337197693936,
+              "partial_auc": 0.5095282051282052,
+              "tpr": 0.376
+            }
+          }
+        },
+        "means": {
+          "intact": {
+            "auroc": 0.9453870000000001,
+            "balanced_accuracy": 0.8005,
+            "fpr": 0.033,
+            "logloss": 0.5260879471977021,
+            "partial_auc": 0.7406666666666667,
+            "tpr": 0.634
+          },
+          "mean_global": {
+            "auroc": 0.944404,
+            "balanced_accuracy": 0.794,
+            "fpr": 0.032,
+            "logloss": 0.5278562241955178,
+            "partial_auc": 0.7436717948717949,
+            "tpr": 0.62
+          },
+          "mean_local": {
+            "auroc": 0.6209579999999999,
+            "balanced_accuracy": 0.5035000000000001,
+            "fpr": 0.005,
+            "logloss": 1.3800332250578886,
+            "partial_auc": 0.5209333333333334,
+            "tpr": 0.012
+          },
+          "shuffle_global": {
+            "auroc": 0.9363998249999999,
+            "balanced_accuracy": 0.7833649999999999,
+            "fpr": 0.034620000000000005,
+            "logloss": 0.5646443830583775,
+            "partial_auc": 0.7243238461538462,
+            "tpr": 0.60135
+          },
+          "shuffle_local": {
+            "auroc": 0.528617655,
+            "balanced_accuracy": 0.5160800000000001,
+            "fpr": 0.30201999999999996,
+            "logloss": 2.2945189408027513,
+            "partial_auc": 0.5066396410256411,
+            "tpr": 0.3341799999999999
+          },
+          "zero_global": {
+            "auroc": 0.94446,
+            "balanced_accuracy": 0.7985,
+            "fpr": 0.032,
+            "logloss": 0.5209968472810811,
+            "partial_auc": 0.7460307692307693,
+            "tpr": 0.629
+          },
+          "zero_local": {
+            "auroc": 0.600697,
+            "balanced_accuracy": 0.5569999999999999,
+            "fpr": 0.262,
+            "logloss": 0.7768337197693936,
+            "partial_auc": 0.5095282051282052,
+            "tpr": 0.376
+          }
+        }
+      },
+      "center": {
+        "by_seed": {
+          "17": {
+            "intact": {
+              "auroc": 0.93337,
+              "balanced_accuracy": 0.7815,
+              "fpr": 0.032,
+              "logloss": 0.5656137610864233,
+              "partial_auc": 0.7210974358974359,
+              "tpr": 0.595
+            },
+            "mean_global": {
+              "auroc": 0.930607,
+              "balanced_accuracy": 0.7645000000000001,
+              "fpr": 0.035,
+              "logloss": 0.5773337848858997,
+              "partial_auc": 0.702451282051282,
+              "tpr": 0.564
+            },
+            "mean_local": {
+              "auroc": 0.620931,
+              "balanced_accuracy": 0.503,
+              "fpr": 0.004,
+              "logloss": 1.3522546913628506,
+              "partial_auc": 0.5206871794871795,
+              "tpr": 0.01
+            },
+            "shuffle_global": {
+              "auroc": 0.9215972150000001,
+              "balanced_accuracy": 0.757715,
+              "fpr": 0.040319999999999995,
+              "logloss": 0.615637087053805,
+              "partial_auc": 0.6845597948717949,
+              "tpr": 0.5557500000000001
+            },
+            "shuffle_local": {
+              "auroc": 0.5279074449999999,
+              "balanced_accuracy": 0.516305,
+              "fpr": 0.28176,
+              "logloss": 2.2710328682685335,
+              "partial_auc": 0.5062469743589744,
+              "tpr": 0.31437000000000004
+            },
+            "zero_global": {
+              "auroc": 0.930879,
+              "balanced_accuracy": 0.7765,
+              "fpr": 0.036,
+              "logloss": 0.5688360478737847,
+              "partial_auc": 0.7067179487179487,
+              "tpr": 0.589
+            },
+            "zero_local": {
+              "auroc": 0.600697,
+              "balanced_accuracy": 0.5545,
+              "fpr": 0.188,
+              "logloss": 0.7768337197693936,
+              "partial_auc": 0.5095282051282052,
+              "tpr": 0.297
+            }
+          },
+          "29": {
+            "intact": {
+              "auroc": 0.945824,
+              "balanced_accuracy": 0.7795,
+              "fpr": 0.028,
+              "logloss": 0.5296336137309912,
+              "partial_auc": 0.7282564102564103,
+              "tpr": 0.587
+            },
+            "mean_global": {
+              "auroc": 0.949984,
+              "balanced_accuracy": 0.7695000000000001,
+              "fpr": 0.025,
+              "logloss": 0.505086981800135,
+              "partial_auc": 0.7349743589743589,
+              "tpr": 0.564
+            },
+            "mean_local": {
+              "auroc": 0.618822,
+              "balanced_accuracy": 0.5085000000000001,
+              "fpr": 0.015,
+              "logloss": 1.341324336432977,
+              "partial_auc": 0.5108,
+              "tpr": 0.032
+            },
+            "shuffle_global": {
+              "auroc": 0.9356069499999999,
+              "balanced_accuracy": 0.759685,
+              "fpr": 0.032560000000000006,
+              "logloss": 0.5706860389921751,
+              "partial_auc": 0.7040326153846155,
+              "tpr": 0.55193
+            },
+            "shuffle_local": {
+              "auroc": 0.53104503,
+              "balanced_accuracy": 0.51751,
+              "fpr": 0.27351,
+              "logloss": 2.2147666913817954,
+              "partial_auc": 0.5056018974358975,
+              "tpr": 0.30853
+            },
+            "zero_global": {
+              "auroc": 0.9492799999999999,
+              "balanced_accuracy": 0.7819999999999999,
+              "fpr": 0.026,
+              "logloss": 0.4849040286100684,
+              "partial_auc": 0.7365538461538461,
+              "tpr": 0.59
+            },
+            "zero_local": {
+              "auroc": 0.6191059999999999,
+              "balanced_accuracy": 0.5559999999999999,
+              "fpr": 0.155,
+              "logloss": 0.7978194076955878,
+              "partial_auc": 0.5087076923076923,
+              "tpr": 0.267
+            }
+          },
+          "43": {
+            "intact": {
+              "auroc": 0.953719,
+              "balanced_accuracy": 0.7085,
+              "fpr": 0.02,
+              "logloss": 0.45088411737734796,
+              "partial_auc": 0.7225538461538462,
+              "tpr": 0.437
+            },
+            "mean_global": {
+              "auroc": 0.9535950000000002,
+              "balanced_accuracy": 0.6905000000000001,
+              "fpr": 0.021,
+              "logloss": 0.4208163048989985,
+              "partial_auc": 0.7196410256410256,
+              "tpr": 0.402
+            },
+            "mean_local": {
+              "auroc": 0.605959,
+              "balanced_accuracy": 0.5065,
+              "fpr": 0.006,
+              "logloss": 1.323092202319647,
+              "partial_auc": 0.5121128205128205,
+              "tpr": 0.019
+            },
+            "shuffle_global": {
+              "auroc": 0.9389722500000001,
+              "balanced_accuracy": 0.6933000000000001,
+              "fpr": 0.025150000000000002,
+              "logloss": 0.5134961937623224,
+              "partial_auc": 0.6860370256410258,
+              "tpr": 0.41175000000000006
+            },
+            "shuffle_local": {
+              "auroc": 0.5319498550000001,
+              "balanced_accuracy": 0.5177599999999999,
+              "fpr": 0.19918,
+              "logloss": 2.445573373621224,
+              "partial_auc": 0.5089963589743589,
+              "tpr": 0.2347
+            },
+            "zero_global": {
+              "auroc": 0.953444,
+              "balanced_accuracy": 0.6950000000000001,
+              "fpr": 0.021,
+              "logloss": 0.4020765591677996,
+              "partial_auc": 0.7201948717948717,
+              "tpr": 0.411
+            },
+            "zero_local": {
+              "auroc": 0.603388,
+              "balanced_accuracy": 0.5245000000000001,
+              "fpr": 0.065,
+              "logloss": 0.9088468271070591,
+              "partial_auc": 0.5111692307692308,
+              "tpr": 0.114
+            }
+          }
+        },
+        "means": {
+          "intact": {
+            "auroc": 0.9443043333333333,
+            "balanced_accuracy": 0.7565,
+            "fpr": 0.02666666666666667,
+            "logloss": 0.5153771640649208,
+            "partial_auc": 0.7239692307692308,
+            "tpr": 0.5396666666666666
+          },
+          "mean_global": {
+            "auroc": 0.9447286666666667,
+            "balanced_accuracy": 0.7415000000000002,
+            "fpr": 0.027,
+            "logloss": 0.5010790238616777,
+            "partial_auc": 0.7190222222222222,
+            "tpr": 0.5099999999999999
+          },
+          "mean_local": {
+            "auroc": 0.6152373333333333,
+            "balanced_accuracy": 0.506,
+            "fpr": 0.008333333333333333,
+            "logloss": 1.3388904100384915,
+            "partial_auc": 0.5145333333333334,
+            "tpr": 0.02033333333333333
+          },
+          "shuffle_global": {
+            "auroc": 0.932058805,
+            "balanced_accuracy": 0.7369,
+            "fpr": 0.032676666666666666,
+            "logloss": 0.5666064399361008,
+            "partial_auc": 0.6915431452991454,
+            "tpr": 0.5064766666666668
+          },
+          "shuffle_local": {
+            "auroc": 0.5303007766666666,
+            "balanced_accuracy": 0.5171916666666667,
+            "fpr": 0.25148333333333334,
+            "logloss": 2.310457644423851,
+            "partial_auc": 0.5069484102564102,
+            "tpr": 0.28586666666666666
+          },
+          "zero_global": {
+            "auroc": 0.9445343333333334,
+            "balanced_accuracy": 0.7511666666666666,
+            "fpr": 0.02766666666666667,
+            "logloss": 0.4852722118838842,
+            "partial_auc": 0.7211555555555554,
+            "tpr": 0.5299999999999999
+          },
+          "zero_local": {
+            "auroc": 0.6077303333333334,
+            "balanced_accuracy": 0.545,
+            "fpr": 0.13599999999999998,
+            "logloss": 0.8278333181906801,
+            "partial_auc": 0.5098017094017094,
+            "tpr": 0.226
+          }
+        }
+      },
+      "equal": {
+        "by_seed": {
+          "17": {
+            "intact": {
+              "auroc": 0.9531139999999999,
+              "balanced_accuracy": 0.814,
+              "fpr": 0.034,
+              "logloss": 0.4711822661288824,
+              "partial_auc": 0.7578871794871795,
+              "tpr": 0.662
+            },
+            "mean_global": {
+              "auroc": 0.951951,
+              "balanced_accuracy": 0.8085000000000001,
+              "fpr": 0.031,
+              "logloss": 0.47617280251628225,
+              "partial_auc": 0.7570256410256411,
+              "tpr": 0.648
+            },
+            "mean_local": {
+              "auroc": 0.621644,
+              "balanced_accuracy": 0.5065,
+              "fpr": 0.008,
+              "logloss": 1.3299764553940465,
+              "partial_auc": 0.5213230769230769,
+              "tpr": 0.021
+            },
+            "shuffle_global": {
+              "auroc": 0.9435572100000001,
+              "balanced_accuracy": 0.7960699999999999,
+              "fpr": 0.036399999999999995,
+              "logloss": 0.5142863874165883,
+              "partial_auc": 0.7354994871794872,
+              "tpr": 0.62854
+            },
+            "shuffle_local": {
+              "auroc": 0.5292885549999999,
+              "balanced_accuracy": 0.5158,
+              "fpr": 0.31634,
+              "logloss": 2.238039338237529,
+              "partial_auc": 0.5067528205128206,
+              "tpr": 0.3479399999999999
+            },
+            "zero_global": {
+              "auroc": 0.952097,
+              "balanced_accuracy": 0.8125000000000001,
+              "fpr": 0.031,
+              "logloss": 0.4689146093333788,
+              "partial_auc": 0.7598564102564103,
+              "tpr": 0.656
+            },
+            "zero_local": {
+              "auroc": 0.600697,
+              "balanced_accuracy": 0.5555,
+              "fpr": 0.32,
+              "logloss": 0.7768337197693936,
+              "partial_auc": 0.5095282051282052,
+              "tpr": 0.431
+            }
+          },
+          "29": {
+            "intact": {
+              "auroc": 0.960496,
+              "balanced_accuracy": 0.8265,
+              "fpr": 0.033,
+              "logloss": 0.4480289808884179,
+              "partial_auc": 0.7678666666666667,
+              "tpr": 0.686
+            },
+            "mean_global": {
+              "auroc": 0.965207,
+              "balanced_accuracy": 0.8315,
+              "fpr": 0.031,
+              "logloss": 0.421746698982893,
+              "partial_auc": 0.7806358974358975,
+              "tpr": 0.694
+            },
+            "mean_local": {
+              "auroc": 0.6200460000000001,
+              "balanced_accuracy": 0.5095,
+              "fpr": 0.03,
+              "logloss": 1.3119407301096244,
+              "partial_auc": 0.5108717948717949,
+              "tpr": 0.049
+            },
+            "shuffle_global": {
+              "auroc": 0.9533424799999999,
+              "balanced_accuracy": 0.8134950000000001,
+              "fpr": 0.03381,
+              "logloss": 0.48331209933415414,
+              "partial_auc": 0.7518255384615383,
+              "tpr": 0.6607999999999999
+            },
+            "shuffle_local": {
+              "auroc": 0.5322544749999999,
+              "balanced_accuracy": 0.51542,
+              "fpr": 0.33176000000000017,
+              "logloss": 2.171965428948561,
+              "partial_auc": 0.5062864102564102,
+              "tpr": 0.3626
+            },
+            "zero_global": {
+              "auroc": 0.9645589999999999,
+              "balanced_accuracy": 0.837,
+              "fpr": 0.032,
+              "logloss": 0.40279540831542787,
+              "partial_auc": 0.7818461538461539,
+              "tpr": 0.706
+            },
+            "zero_local": {
+              "auroc": 0.6191059999999999,
+              "balanced_accuracy": 0.596,
+              "fpr": 0.266,
+              "logloss": 0.7978194076955878,
+              "partial_auc": 0.5087076923076923,
+              "tpr": 0.458
+            }
+          },
+          "43": {
+            "intact": {
+              "auroc": 0.968578,
+              "balanced_accuracy": 0.8155,
+              "fpr": 0.03,
+              "logloss": 0.3505307567883908,
+              "partial_auc": 0.7647384615384616,
+              "tpr": 0.661
+            },
+            "mean_global": {
+              "auroc": 0.969566,
+              "balanced_accuracy": 0.831,
+              "fpr": 0.03,
+              "logloss": 0.3256047375511854,
+              "partial_auc": 0.7815384615384615,
+              "tpr": 0.692
+            },
+            "mean_local": {
+              "auroc": 0.6074539999999999,
+              "balanced_accuracy": 0.5115,
+              "fpr": 0.026,
+              "logloss": 1.2931682955754267,
+              "partial_auc": 0.5122974358974359,
+              "tpr": 0.049
+            },
+            "shuffle_global": {
+              "auroc": 0.95822551,
+              "balanced_accuracy": 0.8114850000000001,
+              "fpr": 0.03352,
+              "logloss": 0.40703915062192,
+              "partial_auc": 0.7404676923076923,
+              "tpr": 0.65649
+            },
+            "shuffle_local": {
+              "auroc": 0.534113225,
+              "balanced_accuracy": 0.5152100000000001,
+              "fpr": 0.32992,
+              "logloss": 2.382120505080364,
+              "partial_auc": 0.5097039487179486,
+              "tpr": 0.36034000000000005
+            },
+            "zero_global": {
+              "auroc": 0.969536,
+              "balanced_accuracy": 0.8315,
+              "fpr": 0.03,
+              "logloss": 0.3104277717349299,
+              "partial_auc": 0.7825128205128205,
+              "tpr": 0.693
+            },
+            "zero_local": {
+              "auroc": 0.603388,
+              "balanced_accuracy": 0.5705,
+              "fpr": 0.229,
+              "logloss": 0.9088468271070591,
+              "partial_auc": 0.5111692307692308,
+              "tpr": 0.37
+            }
+          }
+        },
+        "means": {
+          "intact": {
+            "auroc": 0.9607293333333332,
+            "balanced_accuracy": 0.8186666666666667,
+            "fpr": 0.03233333333333333,
+            "logloss": 0.42324733460189706,
+            "partial_auc": 0.7634974358974359,
+            "tpr": 0.6696666666666667
+          },
+          "mean_global": {
+            "auroc": 0.9622413333333334,
+            "balanced_accuracy": 0.8236666666666667,
+            "fpr": 0.030666666666666665,
+            "logloss": 0.4078414130167869,
+            "partial_auc": 0.7730666666666667,
+            "tpr": 0.6779999999999999
+          },
+          "mean_local": {
+            "auroc": 0.6163813333333333,
+            "balanced_accuracy": 0.5091666666666667,
+            "fpr": 0.021333333333333333,
+            "logloss": 1.3116951603596991,
+            "partial_auc": 0.5148307692307693,
+            "tpr": 0.03966666666666667
+          },
+          "shuffle_global": {
+            "auroc": 0.9517084000000001,
+            "balanced_accuracy": 0.8070166666666667,
+            "fpr": 0.034576666666666665,
+            "logloss": 0.46821254579088745,
+            "partial_auc": 0.7425975726495726,
+            "tpr": 0.64861
+          },
+          "shuffle_local": {
+            "auroc": 0.5318854183333332,
+            "balanced_accuracy": 0.5154766666666667,
+            "fpr": 0.3260066666666667,
+            "logloss": 2.264041757422151,
+            "partial_auc": 0.5075810598290599,
+            "tpr": 0.35696
+          },
+          "zero_global": {
+            "auroc": 0.9620639999999999,
+            "balanced_accuracy": 0.8270000000000001,
+            "fpr": 0.031,
+            "logloss": 0.39404592979457886,
+            "partial_auc": 0.7747384615384615,
+            "tpr": 0.685
+          },
+          "zero_local": {
+            "auroc": 0.6077303333333334,
+            "balanced_accuracy": 0.574,
+            "fpr": 0.27166666666666667,
+            "logloss": 0.8278333181906801,
+            "partial_auc": 0.5098017094017094,
+            "tpr": 0.41966666666666663
+          }
+        }
+      },
+      "local_60": {
+        "by_seed": {
+          "17": {
+            "intact": {
+              "auroc": 0.9562359999999999,
+              "balanced_accuracy": 0.8205000000000001,
+              "fpr": 0.031,
+              "logloss": 0.4770201425602865,
+              "partial_auc": 0.7709641025641025,
+              "tpr": 0.672
+            },
+            "mean_global": {
+              "auroc": 0.9550799999999999,
+              "balanced_accuracy": 0.821,
+              "fpr": 0.028,
+              "logloss": 0.484271806813093,
+              "partial_auc": 0.7691076923076923,
+              "tpr": 0.67
+            },
+            "mean_local": {
+              "auroc": 0.621082,
+              "balanced_accuracy": 0.5035000000000001,
+              "fpr": 0.005,
+              "logloss": 1.4017696476079602,
+              "partial_auc": 0.5213641025641026,
+              "tpr": 0.012
+            },
+            "shuffle_global": {
+              "auroc": 0.9474773550000001,
+              "balanced_accuracy": 0.8065500000000001,
+              "fpr": 0.033010000000000005,
+              "logloss": 0.5200141299912976,
+              "partial_auc": 0.7482711794871794,
+              "tpr": 0.6461100000000001
+            },
+            "shuffle_local": {
+              "auroc": 0.5293948999999999,
+              "balanced_accuracy": 0.5145050000000001,
+              "fpr": 0.3252199999999999,
+              "logloss": 2.3387191425755725,
+              "partial_auc": 0.506719435897436,
+              "tpr": 0.3542300000000001
+            },
+            "zero_global": {
+              "auroc": 0.9551729999999998,
+              "balanced_accuracy": 0.8240000000000001,
+              "fpr": 0.028,
+              "logloss": 0.4778467808417076,
+              "partial_auc": 0.7711897435897436,
+              "tpr": 0.676
+            },
+            "zero_local": {
+              "auroc": 0.600697,
+              "balanced_accuracy": 0.559,
+              "fpr": 0.311,
+              "logloss": 0.7768337197693936,
+              "partial_auc": 0.5095282051282052,
+              "tpr": 0.429
+            }
+          },
+          "29": {
+            "intact": {
+              "auroc": 0.961981,
+              "balanced_accuracy": 0.8520000000000001,
+              "fpr": 0.037,
+              "logloss": 0.4478364922645812,
+              "partial_auc": 0.7802564102564102,
+              "tpr": 0.741
+            },
+            "mean_global": {
+              "auroc": 0.9666560000000001,
+              "balanced_accuracy": 0.8575,
+              "fpr": 0.033,
+              "logloss": 0.4295170651493614,
+              "partial_auc": 0.792225641025641,
+              "tpr": 0.748
+            },
+            "mean_local": {
+              "auroc": 0.6199539999999999,
+              "balanced_accuracy": 0.512,
+              "fpr": 0.03,
+              "logloss": 1.3420231073699809,
+              "partial_auc": 0.5109948717948718,
+              "tpr": 0.054
+            },
+            "shuffle_global": {
+              "auroc": 0.9552396549999999,
+              "balanced_accuracy": 0.840355,
+              "fpr": 0.035250000000000004,
+              "logloss": 0.48391469143365917,
+              "partial_auc": 0.7668289743589743,
+              "tpr": 0.7159599999999999
+            },
+            "shuffle_local": {
+              "auroc": 0.5329174,
+              "balanced_accuracy": 0.5121600000000001,
+              "fpr": 0.3633699999999999,
+              "logloss": 2.2901897108952,
+              "partial_auc": 0.5063420512820512,
+              "tpr": 0.38769000000000003
+            },
+            "zero_global": {
+              "auroc": 0.9660650000000001,
+              "balanced_accuracy": 0.8624999999999999,
+              "fpr": 0.034,
+              "logloss": 0.412944247359816,
+              "partial_auc": 0.7933948717948718,
+              "tpr": 0.759
+            },
+            "zero_local": {
+              "auroc": 0.6191059999999999,
+              "balanced_accuracy": 0.5985,
+              "fpr": 0.293,
+              "logloss": 0.7978194076955878,
+              "partial_auc": 0.5087076923076923,
+              "tpr": 0.49
+            }
+          },
+          "43": {
+            "intact": {
+              "auroc": 0.968409,
+              "balanced_accuracy": 0.8175,
+              "fpr": 0.027,
+              "logloss": 0.39580350691262683,
+              "partial_auc": 0.777928205128205,
+              "tpr": 0.662
+            },
+            "mean_global": {
+              "auroc": 0.968479,
+              "balanced_accuracy": 0.831,
+              "fpr": 0.028,
+              "logloss": 0.3766855796728517,
+              "partial_auc": 0.7868102564102564,
+              "tpr": 0.69
+            },
+            "mean_local": {
+              "auroc": 0.60833,
+              "balanced_accuracy": 0.5085,
+              "fpr": 0.022,
+              "logloss": 1.3792382492589863,
+              "partial_auc": 0.5125025641025641,
+              "tpr": 0.039
+            },
+            "shuffle_global": {
+              "auroc": 0.957516945,
+              "balanced_accuracy": 0.8117350000000001,
+              "fpr": 0.030080000000000006,
+              "logloss": 0.45314441092572166,
+              "partial_auc": 0.7532609743589745,
+              "tpr": 0.6535499999999999
+            },
+            "shuffle_local": {
+              "auroc": 0.53467069,
+              "balanced_accuracy": 0.5141000000000001,
+              "fpr": 0.32798,
+              "logloss": 2.4976710830753874,
+              "partial_auc": 0.5096190256410257,
+              "tpr": 0.35618
+            },
+            "zero_global": {
+              "auroc": 0.968482,
+              "balanced_accuracy": 0.833,
+              "fpr": 0.028,
+              "logloss": 0.35992917072411285,
+              "partial_auc": 0.787825641025641,
+              "tpr": 0.694
+            },
+            "zero_local": {
+              "auroc": 0.603388,
+              "balanced_accuracy": 0.569,
+              "fpr": 0.229,
+              "logloss": 0.9088468271070591,
+              "partial_auc": 0.5111692307692308,
+              "tpr": 0.367
+            }
+          }
+        },
+        "means": {
+          "intact": {
+            "auroc": 0.9622086666666666,
+            "balanced_accuracy": 0.8300000000000001,
+            "fpr": 0.03166666666666667,
+            "logloss": 0.4402200472458315,
+            "partial_auc": 0.7763829059829059,
+            "tpr": 0.6916666666666668
+          },
+          "mean_global": {
+            "auroc": 0.963405,
+            "balanced_accuracy": 0.8365,
+            "fpr": 0.029666666666666664,
+            "logloss": 0.43015815054510204,
+            "partial_auc": 0.7827145299145298,
+            "tpr": 0.7026666666666667
+          },
+          "mean_local": {
+            "auroc": 0.6164553333333332,
+            "balanced_accuracy": 0.508,
+            "fpr": 0.019,
+            "logloss": 1.3743436680789758,
+            "partial_auc": 0.5149538461538462,
+            "tpr": 0.035
+          },
+          "shuffle_global": {
+            "auroc": 0.9534113183333334,
+            "balanced_accuracy": 0.8195466666666666,
+            "fpr": 0.03278000000000001,
+            "logloss": 0.4856910774502261,
+            "partial_auc": 0.7561203760683761,
+            "tpr": 0.6718733333333334
+          },
+          "shuffle_local": {
+            "auroc": 0.5323276633333333,
+            "balanced_accuracy": 0.5135883333333334,
+            "fpr": 0.3388566666666666,
+            "logloss": 2.3755266455153863,
+            "partial_auc": 0.507560170940171,
+            "tpr": 0.3660333333333334
+          },
+          "zero_global": {
+            "auroc": 0.9632399999999999,
+            "balanced_accuracy": 0.8398333333333333,
+            "fpr": 0.03,
+            "logloss": 0.41690673297521214,
+            "partial_auc": 0.7841367521367522,
+            "tpr": 0.7096666666666667
+          },
+          "zero_local": {
+            "auroc": 0.6077303333333334,
+            "balanced_accuracy": 0.5755,
+            "fpr": 0.2776666666666667,
+            "logloss": 0.8278333181906801,
+            "partial_auc": 0.5098017094017094,
+            "tpr": 0.4286666666666667
+          }
+        },
+        "vs_intact": {
+          "mean_global": {
+            "auroc": {
+              "ci95": [
+                -0.0018064249999999846,
+                0.004155100000000045
+              ],
+              "delta": 0.0011963333333333548
+            },
+            "fpr": {
+              "ci95": [
+                -0.0066666666666666645,
+                0.0020000000000000005
+              ],
+              "delta": -0.0020000000000000052
+            },
+            "partial_auc": {
+              "ci95": [
+                -0.01257931623931626,
+                0.02488777777777784
+              ],
+              "delta": 0.006331623931623898
+            },
+            "tpr": {
+              "ci95": [
+                -0.002666666666666669,
+                0.025666666666666654
+              ],
+              "delta": 0.010999999999999899
+            }
+          },
+          "mean_local": {
+            "auroc": {
+              "ci95": [
+                -0.36679408333333335,
+                -0.3249104333333333
+              ],
+              "delta": -0.34575333333333336
+            },
+            "fpr": {
+              "ci95": [
+                -0.024333333333333332,
+                -0.0013250000000000065
+              ],
+              "delta": -0.01266666666666667
+            },
+            "partial_auc": {
+              "ci95": [
+                -0.30777923076923075,
+                -0.21442230769230777
+              ],
+              "delta": -0.26142905982905973
+            },
+            "tpr": {
+              "ci95": [
+                -0.6803333333333333,
+                -0.6303333333333333
+              ],
+              "delta": -0.6566666666666667
+            }
+          },
+          "zero_global": {
+            "auroc": {
+              "ci95": [
+                -0.0018855833333333294,
+                0.003978949999999983
+              ],
+              "delta": 0.001031333333333273
+            },
+            "fpr": {
+              "ci95": [
+                -0.006000000000000001,
+                0.0023333333333333344
+              ],
+              "delta": -0.0016666666666666705
+            },
+            "partial_auc": {
+              "ci95": [
+                -0.010107606837606822,
+                0.025766752136752124
+              ],
+              "delta": 0.007753846153846222
+            },
+            "tpr": {
+              "ci95": [
+                0.004658333333333303,
+                0.031999999999999994
+              ],
+              "delta": 0.017999999999999905
+            }
+          },
+          "zero_local": {
+            "auroc": {
+              "ci95": [
+                -0.3755943916666667,
+                -0.333371125
+              ],
+              "delta": -0.35447833333333323
+            },
+            "fpr": {
+              "ci95": [
+                0.2253333333333333,
+                0.269
+              ],
+              "delta": 0.246
+            },
+            "partial_auc": {
+              "ci95": [
+                -0.31349777777777776,
+                -0.21875683760683762
+              ],
+              "delta": -0.2665811965811965
+            },
+            "tpr": {
+              "ci95": [
+                -0.2930083333333334,
+                -0.23099166666666668
+              ],
+              "delta": -0.26300000000000007
+            }
+          }
+        }
+      },
+      "ppo3": {
+        "by_seed": {
+          "17": {
+            "intact": {
+              "auroc": 0.954534,
+              "balanced_accuracy": 0.8115,
+              "fpr": 0.03,
+              "logloss": 0.4801680930424282,
+              "partial_auc": 0.7596307692307693,
+              "tpr": 0.653
+            },
+            "mean_global": {
+              "auroc": 0.9537550000000001,
+              "balanced_accuracy": 0.7995,
+              "fpr": 0.032,
+              "logloss": 0.4817732976682615,
+              "partial_auc": 0.7562871794871795,
+              "tpr": 0.631
+            },
+            "mean_local": {
+              "auroc": 0.62066,
+              "balanced_accuracy": 0.5035000000000001,
+              "fpr": 0.007,
+              "logloss": 1.3634101399756633,
+              "partial_auc": 0.5205948717948717,
+              "tpr": 0.014
+            },
+            "shuffle_global": {
+              "auroc": 0.9456739499999999,
+              "balanced_accuracy": 0.78968,
+              "fpr": 0.03336000000000001,
+              "logloss": 0.5194601705006983,
+              "partial_auc": 0.735407487179487,
+              "tpr": 0.6127199999999999
+            },
+            "shuffle_local": {
+              "auroc": 0.529632895,
+              "balanced_accuracy": 0.51667,
+              "fpr": 0.30643,
+              "logloss": 2.2616181265536177,
+              "partial_auc": 0.5065076923076923,
+              "tpr": 0.3397699999999999
+            },
+            "zero_global": {
+              "auroc": 0.953983,
+              "balanced_accuracy": 0.8029999999999999,
+              "fpr": 0.032,
+              "logloss": 0.47427327743576375,
+              "partial_auc": 0.7593333333333333,
+              "tpr": 0.638
+            },
+            "zero_local": {
+              "auroc": 0.600697,
+              "balanced_accuracy": 0.559,
+              "fpr": 0.284,
+              "logloss": 0.7768337197693936,
+              "partial_auc": 0.5095282051282052,
+              "tpr": 0.402
+            }
+          }
+        },
+        "means": {
+          "intact": {
+            "auroc": 0.954534,
+            "balanced_accuracy": 0.8115,
+            "fpr": 0.03,
+            "logloss": 0.4801680930424282,
+            "partial_auc": 0.7596307692307693,
+            "tpr": 0.653
+          },
+          "mean_global": {
+            "auroc": 0.9537550000000001,
+            "balanced_accuracy": 0.7995,
+            "fpr": 0.032,
+            "logloss": 0.4817732976682615,
+            "partial_auc": 0.7562871794871795,
+            "tpr": 0.631
+          },
+          "mean_local": {
+            "auroc": 0.62066,
+            "balanced_accuracy": 0.5035000000000001,
+            "fpr": 0.007,
+            "logloss": 1.3634101399756633,
+            "partial_auc": 0.5205948717948717,
+            "tpr": 0.014
+          },
+          "shuffle_global": {
+            "auroc": 0.9456739499999999,
+            "balanced_accuracy": 0.78968,
+            "fpr": 0.03336000000000001,
+            "logloss": 0.5194601705006983,
+            "partial_auc": 0.735407487179487,
+            "tpr": 0.6127199999999999
+          },
+          "shuffle_local": {
+            "auroc": 0.529632895,
+            "balanced_accuracy": 0.51667,
+            "fpr": 0.30643,
+            "logloss": 2.2616181265536177,
+            "partial_auc": 0.5065076923076923,
+            "tpr": 0.3397699999999999
+          },
+          "zero_global": {
+            "auroc": 0.953983,
+            "balanced_accuracy": 0.8029999999999999,
+            "fpr": 0.032,
+            "logloss": 0.47427327743576375,
+            "partial_auc": 0.7593333333333333,
+            "tpr": 0.638
+          },
+          "zero_local": {
+            "auroc": 0.600697,
+            "balanced_accuracy": 0.559,
+            "fpr": 0.284,
+            "logloss": 0.7768337197693936,
+            "partial_auc": 0.5095282051282052,
+            "tpr": 0.402
+          }
+        }
+      },
+      "threshold3": {
+        "by_seed": {
+          "17": {
+            "intact": {
+              "auroc": 0.9449489999999999,
+              "balanced_accuracy": 0.785,
+              "fpr": 0.03,
+              "logloss": 0.527199067029743,
+              "partial_auc": 0.7408102564102564,
+              "tpr": 0.6
+            },
+            "mean_global": {
+              "auroc": 0.9434880000000001,
+              "balanced_accuracy": 0.7805,
+              "fpr": 0.03,
+              "logloss": 0.5288267326254591,
+              "partial_auc": 0.7406358974358975,
+              "tpr": 0.591
+            },
+            "mean_local": {
+              "auroc": 0.6210905,
+              "balanced_accuracy": 0.5025,
+              "fpr": 0.004,
+              "logloss": 1.3623223212581697,
+              "partial_auc": 0.5209435897435898,
+              "tpr": 0.009
+            },
+            "shuffle_global": {
+              "auroc": 0.9355135099999999,
+              "balanced_accuracy": 0.7748149999999999,
+              "fpr": 0.03228,
+              "logloss": 0.564340666619224,
+              "partial_auc": 0.7226181538461539,
+              "tpr": 0.5819100000000001
+            },
+            "shuffle_local": {
+              "auroc": 0.52798683,
+              "balanced_accuracy": 0.5155000000000001,
+              "fpr": 0.29174999999999995,
+              "logloss": 2.3112908785085167,
+              "partial_auc": 0.5066831282051282,
+              "tpr": 0.32275000000000004
+            },
+            "zero_global": {
+              "auroc": 0.9435090000000002,
+              "balanced_accuracy": 0.7905,
+              "fpr": 0.03,
+              "logloss": 0.5226127257520183,
+              "partial_auc": 0.7421641025641026,
+              "tpr": 0.611
+            },
+            "zero_local": {
+              "auroc": 0.600697,
+              "balanced_accuracy": 0.5555,
+              "fpr": 0.189,
+              "logloss": 0.7768337197693936,
+              "partial_auc": 0.5095282051282052,
+              "tpr": 0.3
+            }
+          }
+        },
+        "means": {
+          "intact": {
+            "auroc": 0.9449489999999999,
+            "balanced_accuracy": 0.785,
+            "fpr": 0.03,
+            "logloss": 0.527199067029743,
+            "partial_auc": 0.7408102564102564,
+            "tpr": 0.6
+          },
+          "mean_global": {
+            "auroc": 0.9434880000000001,
+            "balanced_accuracy": 0.7805,
+            "fpr": 0.03,
+            "logloss": 0.5288267326254591,
+            "partial_auc": 0.7406358974358975,
+            "tpr": 0.591
+          },
+          "mean_local": {
+            "auroc": 0.6210905,
+            "balanced_accuracy": 0.5025,
+            "fpr": 0.004,
+            "logloss": 1.3623223212581697,
+            "partial_auc": 0.5209435897435898,
+            "tpr": 0.009
+          },
+          "shuffle_global": {
+            "auroc": 0.9355135099999999,
+            "balanced_accuracy": 0.7748149999999999,
+            "fpr": 0.03228,
+            "logloss": 0.564340666619224,
+            "partial_auc": 0.7226181538461539,
+            "tpr": 0.5819100000000001
+          },
+          "shuffle_local": {
+            "auroc": 0.52798683,
+            "balanced_accuracy": 0.5155000000000001,
+            "fpr": 0.29174999999999995,
+            "logloss": 2.3112908785085167,
+            "partial_auc": 0.5066831282051282,
+            "tpr": 0.32275000000000004
+          },
+          "zero_global": {
+            "auroc": 0.9435090000000002,
+            "balanced_accuracy": 0.7905,
+            "fpr": 0.03,
+            "logloss": 0.5226127257520183,
+            "partial_auc": 0.7421641025641026,
+            "tpr": 0.611
+          },
+          "zero_local": {
+            "auroc": 0.600697,
+            "balanced_accuracy": 0.5555,
+            "fpr": 0.189,
+            "logloss": 0.7768337197693936,
+            "partial_auc": 0.5095282051282052,
+            "tpr": 0.3
+          }
+        }
+      }
+    },
+    "generator_ood": {
+      "local_60": {
+        "by_seed": {
+          "17": {
+            "intact": {
+              "auroc": 0.962361,
+              "balanced_accuracy": 0.8270000000000001,
+              "fpr": 0.018,
+              "logloss": 0.4586914521931395,
+              "partial_auc": 0.8222564102564103,
+              "tpr": 0.672
+            },
+            "mean_global": {
+              "auroc": 0.963401,
+              "balanced_accuracy": 0.8285,
+              "fpr": 0.022,
+              "logloss": 0.45168839351718904,
+              "partial_auc": 0.8197128205128206,
+              "tpr": 0.679
+            },
+            "mean_local": {
+              "auroc": 0.552796,
+              "balanced_accuracy": 0.504,
+              "fpr": 0.005,
+              "logloss": 1.4266269227029702,
+              "partial_auc": 0.5106461538461539,
+              "tpr": 0.013
+            },
+            "shuffle_global": {
+              "auroc": 0.9560784149999999,
+              "balanced_accuracy": 0.819315,
+              "fpr": 0.02377,
+              "logloss": 0.48417002683010824,
+              "partial_auc": 0.7988878461538462,
+              "tpr": 0.6624000000000001
+            },
+            "shuffle_local": {
+              "auroc": 0.5139204950000001,
+              "balanced_accuracy": 0.506065,
+              "fpr": 0.3371700000000001,
+              "logloss": 2.3873284068306893,
+              "partial_auc": 0.503406923076923,
+              "tpr": 0.3493
+            },
+            "zero_global": {
+              "auroc": 0.9633790000000001,
+              "balanced_accuracy": 0.8270000000000001,
+              "fpr": 0.022,
+              "logloss": 0.4609640265264831,
+              "partial_auc": 0.8198871794871795,
+              "tpr": 0.676
+            },
+            "zero_local": {
+              "auroc": 0.544371,
+              "balanced_accuracy": 0.5295000000000001,
+              "fpr": 0.37,
+              "logloss": 0.8329503047801482,
+              "partial_auc": 0.5087384615384616,
+              "tpr": 0.429
+            }
+          },
+          "29": {
+            "intact": {
+              "auroc": 0.968159,
+              "balanced_accuracy": 0.8590000000000001,
+              "fpr": 0.023,
+              "logloss": 0.42750917220521434,
+              "partial_auc": 0.8379794871794872,
+              "tpr": 0.741
+            },
+            "mean_global": {
+              "auroc": 0.9746959999999999,
+              "balanced_accuracy": 0.8670000000000001,
+              "fpr": 0.023,
+              "logloss": 0.40286900582060264,
+              "partial_auc": 0.8442153846153847,
+              "tpr": 0.757
+            },
+            "mean_local": {
+              "auroc": 0.578079,
+              "balanced_accuracy": 0.5095,
+              "fpr": 0.03,
+              "logloss": 1.3889015803595,
+              "partial_auc": 0.5084205128205128,
+              "tpr": 0.049
+            },
+            "shuffle_global": {
+              "auroc": 0.96292308,
+              "balanced_accuracy": 0.847605,
+              "fpr": 0.026919999999999996,
+              "logloss": 0.45685820593137366,
+              "partial_auc": 0.8138101025641025,
+              "tpr": 0.72213
+            },
+            "shuffle_local": {
+              "auroc": 0.52288521,
+              "balanced_accuracy": 0.5075600000000001,
+              "fpr": 0.36766999999999994,
+              "logloss": 2.3443265844498535,
+              "partial_auc": 0.5050059487179488,
+              "tpr": 0.38279000000000013
+            },
+            "zero_global": {
+              "auroc": 0.974018,
+              "balanced_accuracy": 0.867,
+              "fpr": 0.025,
+              "logloss": 0.39586950634989565,
+              "partial_auc": 0.8431384615384615,
+              "tpr": 0.759
+            },
+            "zero_local": {
+              "auroc": 0.583708,
+              "balanced_accuracy": 0.5725,
+              "fpr": 0.345,
+              "logloss": 0.8380791496230094,
+              "partial_auc": 0.506,
+              "tpr": 0.49
+            }
+          },
+          "43": {
+            "intact": {
+              "auroc": 0.974594,
+              "balanced_accuracy": 0.823,
+              "fpr": 0.016,
+              "logloss": 0.37244039927331896,
+              "partial_auc": 0.8514051282051283,
+              "tpr": 0.662
+            },
+            "mean_global": {
+              "auroc": 0.9774280000000001,
+              "balanced_accuracy": 0.8445,
+              "fpr": 0.015,
+              "logloss": 0.33691464849945685,
+              "partial_auc": 0.871476923076923,
+              "tpr": 0.704
+            },
+            "mean_local": {
+              "auroc": 0.547767,
+              "balanced_accuracy": 0.511,
+              "fpr": 0.016,
+              "logloss": 1.4003902367158412,
+              "partial_auc": 0.5137128205128205,
+              "tpr": 0.038
+            },
+            "shuffle_global": {
+              "auroc": 0.9663210599999998,
+              "balanced_accuracy": 0.8264399999999997,
+              "fpr": 0.018639999999999997,
+              "logloss": 0.4047711131972864,
+              "partial_auc": 0.8271274871794874,
+              "tpr": 0.67152
+            },
+            "shuffle_local": {
+              "auroc": 0.5168239849999999,
+              "balanced_accuracy": 0.5036999999999999,
+              "fpr": 0.34273000000000003,
+              "logloss": 2.5354983852029664,
+              "partial_auc": 0.5076632820512821,
+              "tpr": 0.35013
+            },
+            "zero_global": {
+              "auroc": 0.977414,
+              "balanced_accuracy": 0.84,
+              "fpr": 0.014,
+              "logloss": 0.33509086426948986,
+              "partial_auc": 0.872728205128205,
+              "tpr": 0.694
+            },
+            "zero_local": {
+              "auroc": 0.548672,
+              "balanced_accuracy": 0.5455,
+              "fpr": 0.276,
+              "logloss": 0.9702922983674467,
+              "partial_auc": 0.5158564102564103,
+              "tpr": 0.367
+            }
+          }
+        },
+        "means": {
+          "intact": {
+            "auroc": 0.9683713333333334,
+            "balanced_accuracy": 0.8363333333333335,
+            "fpr": 0.019,
+            "logloss": 0.4195470078905576,
+            "partial_auc": 0.8372136752136753,
+            "tpr": 0.6916666666666668
+          },
+          "mean_global": {
+            "auroc": 0.9718416666666667,
+            "balanced_accuracy": 0.8466666666666667,
+            "fpr": 0.02,
+            "logloss": 0.3971573492790828,
+            "partial_auc": 0.8451350427350427,
+            "tpr": 0.7133333333333333
+          },
+          "mean_local": {
+            "auroc": 0.5595473333333333,
+            "balanced_accuracy": 0.5081666666666668,
+            "fpr": 0.016999999999999998,
+            "logloss": 1.4053062465927706,
+            "partial_auc": 0.5109264957264957,
+            "tpr": 0.03333333333333333
+          },
+          "shuffle_global": {
+            "auroc": 0.9617741849999999,
+            "balanced_accuracy": 0.83112,
+            "fpr": 0.023110000000000002,
+            "logloss": 0.4485997819862561,
+            "partial_auc": 0.8132751452991455,
+            "tpr": 0.6853500000000001
+          },
+          "shuffle_local": {
+            "auroc": 0.5178765633333334,
+            "balanced_accuracy": 0.505775,
+            "fpr": 0.34919000000000006,
+            "logloss": 2.4223844588278367,
+            "partial_auc": 0.5053587179487179,
+            "tpr": 0.36074000000000006
+          },
+          "zero_global": {
+            "auroc": 0.9716036666666668,
+            "balanced_accuracy": 0.8446666666666666,
+            "fpr": 0.02033333333333333,
+            "logloss": 0.3973081323819562,
+            "partial_auc": 0.8452512820512821,
+            "tpr": 0.7096666666666667
+          },
+          "zero_local": {
+            "auroc": 0.558917,
+            "balanced_accuracy": 0.5491666666666667,
+            "fpr": 0.3303333333333333,
+            "logloss": 0.8804405842568682,
+            "partial_auc": 0.5101982905982906,
+            "tpr": 0.4286666666666667
+          }
+        }
+      }
+    },
+    "id": {
+      "local_60": {
+        "by_seed": {
+          "17": {
+            "intact": {
+              "auroc": 0.995657,
+              "balanced_accuracy": 0.971,
+              "fpr": 0.018,
+              "logloss": 0.07896693779227945,
+              "partial_auc": 0.964451282051282,
+              "tpr": 0.96
+            },
+            "mean_global": {
+              "auroc": 0.993147,
+              "balanced_accuracy": 0.9645,
+              "fpr": 0.023,
+              "logloss": 0.10054190030460017,
+              "partial_auc": 0.9430871794871796,
+              "tpr": 0.952
+            },
+            "mean_local": {
+              "auroc": 0.7165699999999999,
+              "balanced_accuracy": 0.5935,
+              "fpr": 0.049,
+              "logloss": 0.7505748260606713,
+              "partial_auc": 0.5702051282051281,
+              "tpr": 0.236
+            },
+            "shuffle_global": {
+              "auroc": 0.9889081100000001,
+              "balanced_accuracy": 0.9499949999999999,
+              "fpr": 0.029740000000000003,
+              "logloss": 0.12961794709332808,
+              "partial_auc": 0.9120313846153846,
+              "tpr": 0.92973
+            },
+            "shuffle_local": {
+              "auroc": 0.5590473599999999,
+              "balanced_accuracy": 0.5130950000000001,
+              "fpr": 0.46661,
+              "logloss": 2.7958425727805416,
+              "partial_auc": 0.5021348205128205,
+              "tpr": 0.49279999999999996
+            },
+            "zero_global": {
+              "auroc": 0.993044,
+              "balanced_accuracy": 0.9594999999999999,
+              "fpr": 0.022,
+              "logloss": 0.10788709277221385,
+              "partial_auc": 0.9420307692307692,
+              "tpr": 0.941
+            },
+            "zero_local": {
+              "auroc": 0.710856,
+              "balanced_accuracy": 0.6485000000000001,
+              "fpr": 0.37,
+              "logloss": 0.707563689807235,
+              "partial_auc": 0.5804307692307692,
+              "tpr": 0.667
+            }
+          },
+          "29": {
+            "intact": {
+              "auroc": 0.996321,
+              "balanced_accuracy": 0.9785,
+              "fpr": 0.023,
+              "logloss": 0.07080183314798111,
+              "partial_auc": 0.9707897435897437,
+              "tpr": 0.98
+            },
+            "mean_global": {
+              "auroc": 0.995459,
+              "balanced_accuracy": 0.9745,
+              "fpr": 0.027,
+              "logloss": 0.08039739575615781,
+              "partial_auc": 0.9586461538461538,
+              "tpr": 0.976
+            },
+            "mean_local": {
+              "auroc": 0.7079449999999999,
+              "balanced_accuracy": 0.5885,
+              "fpr": 0.087,
+              "logloss": 0.7631674350644676,
+              "partial_auc": 0.5692410256410256,
+              "tpr": 0.264
+            },
+            "shuffle_global": {
+              "auroc": 0.98922323,
+              "balanced_accuracy": 0.95845,
+              "fpr": 0.041179999999999994,
+              "logloss": 0.12507346445900835,
+              "partial_auc": 0.9107099487179486,
+              "tpr": 0.9580799999999998
+            },
+            "shuffle_local": {
+              "auroc": 0.5644856050000001,
+              "balanced_accuracy": 0.5142800000000001,
+              "fpr": 0.48532000000000003,
+              "logloss": 2.7944067634667533,
+              "partial_auc": 0.503050923076923,
+              "tpr": 0.51388
+            },
+            "zero_global": {
+              "auroc": 0.995198,
+              "balanced_accuracy": 0.9725,
+              "fpr": 0.025,
+              "logloss": 0.08753754600680977,
+              "partial_auc": 0.9569641025641026,
+              "tpr": 0.97
+            },
+            "zero_local": {
+              "auroc": 0.70368,
+              "balanced_accuracy": 0.6475000000000001,
+              "fpr": 0.345,
+              "logloss": 0.701587315681324,
+              "partial_auc": 0.5676205128205128,
+              "tpr": 0.64
+            }
+          },
+          "43": {
+            "intact": {
+              "auroc": 0.996375,
+              "balanced_accuracy": 0.9744999999999999,
+              "fpr": 0.016,
+              "logloss": 0.0652557682222525,
+              "partial_auc": 0.969025641025641,
+              "tpr": 0.965
+            },
+            "mean_global": {
+              "auroc": 0.996176,
+              "balanced_accuracy": 0.973,
+              "fpr": 0.015,
+              "logloss": 0.06564539204096326,
+              "partial_auc": 0.9635179487179488,
+              "tpr": 0.961
+            },
+            "mean_local": {
+              "auroc": 0.710091,
+              "balanced_accuracy": 0.6065,
+              "fpr": 0.059,
+              "logloss": 0.7197241537912057,
+              "partial_auc": 0.5754974358974358,
+              "tpr": 0.272
+            },
+            "shuffle_global": {
+              "auroc": 0.990277875,
+              "balanced_accuracy": 0.9546050000000001,
+              "fpr": 0.030060000000000003,
+              "logloss": 0.11561835511440277,
+              "partial_auc": 0.9145722564102566,
+              "tpr": 0.9392699999999998
+            },
+            "shuffle_local": {
+              "auroc": 0.5685522700000001,
+              "balanced_accuracy": 0.516535,
+              "fpr": 0.46777,
+              "logloss": 3.031480132189624,
+              "partial_auc": 0.5032453056980056,
+              "tpr": 0.5008400000000001
+            },
+            "zero_global": {
+              "auroc": 0.9961249999999999,
+              "balanced_accuracy": 0.9654999999999999,
+              "fpr": 0.014,
+              "logloss": 0.0712981341320052,
+              "partial_auc": 0.963323076923077,
+              "tpr": 0.945
+            },
+            "zero_local": {
+              "auroc": 0.7029225,
+              "balanced_accuracy": 0.6449999999999999,
+              "fpr": 0.276,
+              "logloss": 0.7643471728182819,
+              "partial_auc": 0.5800461538461539,
+              "tpr": 0.566
+            }
+          }
+        },
+        "means": {
+          "intact": {
+            "auroc": 0.9961176666666667,
+            "balanced_accuracy": 0.9746666666666667,
+            "fpr": 0.019,
+            "logloss": 0.07167484638750436,
+            "partial_auc": 0.9680888888888889,
+            "tpr": 0.9683333333333333
+          },
+          "mean_global": {
+            "auroc": 0.9949273333333334,
+            "balanced_accuracy": 0.9706666666666667,
+            "fpr": 0.021666666666666667,
+            "logloss": 0.08219489603390707,
+            "partial_auc": 0.9550837606837609,
+            "tpr": 0.963
+          },
+          "mean_local": {
+            "auroc": 0.7115353333333333,
+            "balanced_accuracy": 0.5961666666666666,
+            "fpr": 0.065,
+            "logloss": 0.7444888049721149,
+            "partial_auc": 0.5716478632478632,
+            "tpr": 0.25733333333333336
+          },
+          "shuffle_global": {
+            "auroc": 0.9894697383333333,
+            "balanced_accuracy": 0.9543500000000001,
+            "fpr": 0.03366,
+            "logloss": 0.12343658888891307,
+            "partial_auc": 0.9124378632478632,
+            "tpr": 0.9423599999999999
+          },
+          "shuffle_local": {
+            "auroc": 0.5640284116666666,
+            "balanced_accuracy": 0.5146366666666667,
+            "fpr": 0.4732333333333334,
+            "logloss": 2.873909822812306,
+            "partial_auc": 0.5028103497625831,
+            "tpr": 0.5025066666666667
+          },
+          "zero_global": {
+            "auroc": 0.9947889999999999,
+            "balanced_accuracy": 0.9658333333333333,
+            "fpr": 0.02033333333333333,
+            "logloss": 0.08890759097034294,
+            "partial_auc": 0.9541059829059829,
+            "tpr": 0.952
+          },
+          "zero_local": {
+            "auroc": 0.7058195,
+            "balanced_accuracy": 0.6470000000000001,
+            "fpr": 0.3303333333333333,
+            "logloss": 0.7244993927689469,
+            "partial_auc": 0.5760324786324786,
+            "tpr": 0.6243333333333333
+          }
+        },
+        "vs_intact": {
+          "mean_global": {
+            "auroc": {
+              "ci95": [
+                -0.0021597166666667065,
+                -0.00019958333333337433
+              ],
+              "delta": -0.0011903333333332933
+            },
+            "fpr": {
+              "ci95": [
+                -0.0009999999999999992,
+                0.006666666666666668
+              ],
+              "delta": 0.002666666666666668
+            },
+            "partial_auc": {
+              "ci95": [
+                -0.021342222222222137,
+                -0.005067863247863216
+              ],
+              "delta": -0.013005128205128003
+            },
+            "tpr": {
+              "ci95": [
+                -0.01200000000000001,
+                0.001666666666666668
+              ],
+              "delta": -0.005333333333333301
+            }
+          },
+          "mean_local": {
+            "auroc": {
+              "ci95": [
+                -0.3025371,
+                -0.2631066916666667
+              ],
+              "delta": -0.2845823333333334
+            },
+            "fpr": {
+              "ci95": [
+                0.032325,
+                0.05900833333333333
+              ],
+              "delta": 0.046
+            },
+            "partial_auc": {
+              "ci95": [
+                -0.4132381196581197,
+                -0.3744732478632478
+              ],
+              "delta": -0.3964410256410257
+            },
+            "tpr": {
+              "ci95": [
+                -0.734,
+                -0.6876583333333333
+              ],
+              "delta": -0.7109999999999999
+            }
+          },
+          "zero_global": {
+            "auroc": {
+              "ci95": [
+                -0.002324716666666678,
+                -0.0002925916666666815
+              ],
+              "delta": -0.0013286666666667557
+            },
+            "fpr": {
+              "ci95": [
+                -0.002333333333333334,
+                0.005333333333333333
+              ],
+              "delta": 0.0013333333333333322
+            },
+            "partial_auc": {
+              "ci95": [
+                -0.02204196581196581,
+                -0.0057740170940170825
+              ],
+              "delta": -0.013982905982905969
+            },
+            "tpr": {
+              "ci95": [
+                -0.024666666666666615,
+                -0.008325000000000015
+              ],
+              "delta": -0.01633333333333331
+            }
+          },
+          "zero_local": {
+            "auroc": {
+              "ci95": [
+                -0.30931166666666665,
+                -0.2701817
+              ],
+              "delta": -0.29029816666666663
+            },
+            "fpr": {
+              "ci95": [
+                0.2876666666666667,
+                0.3340166666666667
+              ],
+              "delta": 0.3113333333333333
+            },
+            "partial_auc": {
+              "ci95": [
+                -0.4093717094017094,
+                -0.3712919658119657
+              ],
+              "delta": -0.39205641025641025
+            },
+            "tpr": {
+              "ci95": [
+                -0.3676666666666666,
+                -0.3199916666666666
+              ],
+              "delta": -0.344
+            }
+          }
+        }
+      }
+    },
+    "real_ood": {
+      "local_60": {
+        "by_seed": {
+          "17": {
+            "intact": {
+              "auroc": 0.993234,
+              "balanced_accuracy": 0.9645,
+              "fpr": 0.031,
+              "logloss": 0.09729562815942645,
+              "partial_auc": 0.9412923076923077,
+              "tpr": 0.96
+            },
+            "mean_global": {
+              "auroc": 0.9898619999999999,
+              "balanced_accuracy": 0.9565,
+              "fpr": 0.033,
+              "logloss": 0.12043628380839437,
+              "partial_auc": 0.9149333333333334,
+              "tpr": 0.946
+            },
+            "mean_local": {
+              "auroc": 0.771347,
+              "balanced_accuracy": 0.608,
+              "fpr": 0.022,
+              "logloss": 0.7122571443125582,
+              "partial_auc": 0.5979282051282051,
+              "tpr": 0.238
+            },
+            "shuffle_global": {
+              "auroc": 0.984477205,
+              "balanced_accuracy": 0.9409949999999999,
+              "fpr": 0.04057999999999999,
+              "logloss": 0.15505169487444204,
+              "partial_auc": 0.8753327692307693,
+              "tpr": 0.9225700000000002
+            },
+            "shuffle_local": {
+              "auroc": 0.5699249399999999,
+              "balanced_accuracy": 0.5184449999999999,
+              "fpr": 0.4629100000000001,
+              "logloss": 2.739572943237643,
+              "partial_auc": 0.502882205128205,
+              "tpr": 0.49980000000000013
+            },
+            "zero_global": {
+              "auroc": 0.9897940000000001,
+              "balanced_accuracy": 0.9564999999999999,
+              "fpr": 0.028,
+              "logloss": 0.12476984708743837,
+              "partial_auc": 0.9148102564102565,
+              "tpr": 0.941
+            },
+            "zero_local": {
+              "auroc": 0.750342,
+              "balanced_accuracy": 0.678,
+              "fpr": 0.311,
+              "logloss": 0.6514471047964806,
+              "partial_auc": 0.5795384615384616,
+              "tpr": 0.667
+            }
+          },
+          "29": {
+            "intact": {
+              "auroc": 0.993308,
+              "balanced_accuracy": 0.9715,
+              "fpr": 0.037,
+              "logloss": 0.09112915320734805,
+              "partial_auc": 0.9403076923076923,
+              "tpr": 0.98
+            },
+            "mean_global": {
+              "auroc": 0.991997,
+              "balanced_accuracy": 0.9695,
+              "fpr": 0.036,
+              "logloss": 0.09953809754256115,
+              "partial_auc": 0.9259076923076922,
+              "tpr": 0.975
+            },
+            "mean_local": {
+              "auroc": 0.743737,
+              "balanced_accuracy": 0.6014999999999999,
+              "fpr": 0.068,
+              "logloss": 0.7262082751653759,
+              "partial_auc": 0.5734871794871795,
+              "tpr": 0.271
+            },
+            "shuffle_global": {
+              "auroc": 0.985415275,
+              "balanced_accuracy": 0.95242,
+              "fpr": 0.0506,
+              "logloss": 0.1457789180811771,
+              "partial_auc": 0.8777863589743592,
+              "tpr": 0.9554400000000001
+            },
+            "shuffle_local": {
+              "auroc": 0.5712938949999999,
+              "balanced_accuracy": 0.51645,
+              "fpr": 0.48673,
+              "logloss": 2.7455988241750755,
+              "partial_auc": 0.5034612991452991,
+              "tpr": 0.51963
+            },
+            "zero_global": {
+              "auroc": 0.9919290000000001,
+              "balanced_accuracy": 0.968,
+              "fpr": 0.034,
+              "logloss": 0.10461228701673013,
+              "partial_auc": 0.9261538461538461,
+              "tpr": 0.97
+            },
+            "zero_local": {
+              "auroc": 0.7338280000000001,
+              "balanced_accuracy": 0.6735000000000001,
+              "fpr": 0.293,
+              "logloss": 0.6613275737539024,
+              "partial_auc": 0.572,
+              "tpr": 0.64
+            }
+          },
+          "43": {
+            "intact": {
+              "auroc": 0.9937140000000001,
+              "balanced_accuracy": 0.969,
+              "fpr": 0.027,
+              "logloss": 0.0886188758615604,
+              "partial_auc": 0.9408923076923077,
+              "tpr": 0.965
+            },
+            "mean_global": {
+              "auroc": 0.990908,
+              "balanced_accuracy": 0.9645,
+              "fpr": 0.029,
+              "logloss": 0.0945415010737261,
+              "partial_auc": 0.9105538461538462,
+              "tpr": 0.958
+            },
+            "mean_local": {
+              "auroc": 0.758622,
+              "balanced_accuracy": 0.614,
+              "fpr": 0.054,
+              "logloss": 0.6859989087570412,
+              "partial_auc": 0.575025641025641,
+              "tpr": 0.282
+            },
+            "shuffle_global": {
+              "auroc": 0.98439315,
+              "balanced_accuracy": 0.9449,
+              "fpr": 0.04117999999999999,
+              "logloss": 0.15089189991162688,
+              "partial_auc": 0.8599146666666665,
+              "tpr": 0.9309800000000001
+            },
+            "shuffle_local": {
+              "auroc": 0.5824482099999999,
+              "balanced_accuracy": 0.52115,
+              "fpr": 0.46491000000000005,
+              "logloss": 2.988374050318839,
+              "partial_auc": 0.5037212844932845,
+              "tpr": 0.50721
+            },
+            "zero_global": {
+              "auroc": 0.991116,
+              "balanced_accuracy": 0.9584999999999999,
+              "fpr": 0.028,
+              "logloss": 0.09613644058662814,
+              "partial_auc": 0.9128307692307691,
+              "tpr": 0.945
+            },
+            "zero_local": {
+              "auroc": 0.7451360000000001,
+              "balanced_accuracy": 0.6684999999999999,
+              "fpr": 0.229,
+              "logloss": 0.7029017015578943,
+              "partial_auc": 0.5699076923076923,
+              "tpr": 0.566
+            }
+          }
+        },
+        "means": {
+          "intact": {
+            "auroc": 0.9934186666666668,
+            "balanced_accuracy": 0.9683333333333333,
+            "fpr": 0.03166666666666667,
+            "logloss": 0.0923478857427783,
+            "partial_auc": 0.9408307692307692,
+            "tpr": 0.9683333333333333
+          },
+          "mean_global": {
+            "auroc": 0.9909223333333333,
+            "balanced_accuracy": 0.9635000000000001,
+            "fpr": 0.03266666666666667,
+            "logloss": 0.10483862747489388,
+            "partial_auc": 0.917131623931624,
+            "tpr": 0.9596666666666666
+          },
+          "mean_local": {
+            "auroc": 0.757902,
+            "balanced_accuracy": 0.6078333333333332,
+            "fpr": 0.047999999999999994,
+            "logloss": 0.7081547760783251,
+            "partial_auc": 0.5821470085470085,
+            "tpr": 0.26366666666666666
+          },
+          "shuffle_global": {
+            "auroc": 0.9847618766666667,
+            "balanced_accuracy": 0.9461050000000001,
+            "fpr": 0.04411999999999999,
+            "logloss": 0.15057417095574868,
+            "partial_auc": 0.8710112649572651,
+            "tpr": 0.9363300000000002
+          },
+          "shuffle_local": {
+            "auroc": 0.5745556816666666,
+            "balanced_accuracy": 0.5186816666666666,
+            "fpr": 0.47151666666666675,
+            "logloss": 2.824515272577186,
+            "partial_auc": 0.5033549295889296,
+            "tpr": 0.5088800000000001
+          },
+          "zero_global": {
+            "auroc": 0.9909463333333334,
+            "balanced_accuracy": 0.961,
+            "fpr": 0.03,
+            "logloss": 0.10850619156359888,
+            "partial_auc": 0.917931623931624,
+            "tpr": 0.952
+          },
+          "zero_local": {
+            "auroc": 0.743102,
+            "balanced_accuracy": 0.6733333333333333,
+            "fpr": 0.2776666666666667,
+            "logloss": 0.6718921267027591,
+            "partial_auc": 0.5738153846153846,
+            "tpr": 0.6243333333333333
+          }
+        }
+      }
+    }
+  }
+}

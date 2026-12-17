@@ -1,0 +1,98 @@
+{
+  "calibration_sha256": "6eaf8dd86462e289bdfaafe4d317044ee033d360a142ca637889008607642965",
+  "checkpoint": "da12213a7084fbb5be93a778289a659d6088c47319c23b276a0acbdf230209fd",
+  "code": "a3c4ba02a8d2bdb4e939b0b5618649b27334d9fc0ef2435c4db4566a3552e6b5",
+  "frozen_at": "2026-12-16T23:11:55.618029+00:00",
+  "policy_manifest": "9d23393e2c523d8f039db1b9f16169c954dd78e793b97a4551238b2096c91203",
+  "rule_sha256": "36ce8081e14f541917a67e81d748874663163b21508b9122e67d18350208c802",
+  "thresholds": {
+    "adaptive": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6954503655433656
+    },
+    "adaptive_high": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6785816550254823
+    },
+    "adaptive_low": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6911359429359437
+    },
+    "center": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.7353921532630922
+    },
+    "center_best": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6846941113471986
+    },
+    "center_diverse_2": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6343549489974977
+    },
+    "center_top_2": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6368284225463868
+    },
+    "confidence": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6899277567863465
+    },
+    "diverse_8": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.7024666070938111
+    },
+    "ppo3": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6561568379402162
+    },
+    "ppo8": {
+      "calibrated_probabilities": false,
+      "calibration_fpr": 0.01,
+      "calibration_groups": 1000,
+      "positive_rule": "score >= threshold",
+      "target_fpr": 0.01,
+      "threshold": 0.6951047182083131
+    }
+  }
+}

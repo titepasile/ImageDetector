@@ -1,0 +1,109 @@
+{
+  "batch": 1,
+  "device": "cpu",
+  "methods": {
+    "adaptive": {
+      "action_matches": 96,
+      "max_score_error": 8.642673492431641e-07,
+      "mean_crops": 1.9583333333333333,
+      "mean_ms": 19.97316244785452,
+      "median_ms": 15.350286000284541,
+      "n": 96,
+      "p90_ms": 44.25871100011136
+    },
+    "adaptive_high": {
+      "action_matches": 96,
+      "max_score_error": 6.556510925292969e-07,
+      "mean_crops": 1.375,
+      "mean_ms": 16.79818242704793,
+      "median_ms": 14.808095499574847,
+      "n": 96,
+      "p90_ms": 18.379606000053172
+    },
+    "adaptive_low": {
+      "action_matches": 96,
+      "max_score_error": 7.748603820800781e-07,
+      "mean_crops": 3.8333333333333335,
+      "mean_ms": 31.307661041732143,
+      "median_ms": 17.014781000398216,
+      "n": 96,
+      "p90_ms": 57.859364000250935
+    },
+    "center": {
+      "action_matches": 96,
+      "max_score_error": 6.556510925292969e-07,
+      "mean_crops": 1.0,
+      "mean_ms": 10.069982354252716,
+      "median_ms": 10.258816500027024,
+      "n": 96,
+      "p90_ms": 12.226823499986494
+    },
+    "center_best": {
+      "action_matches": 96,
+      "max_score_error": 9.834766387939453e-07,
+      "mean_crops": 2.0,
+      "mean_ms": 16.21177251043567,
+      "median_ms": 16.55277349982498,
+      "n": 96,
+      "p90_ms": 19.16707150030561
+    },
+    "center_diverse_2": {
+      "action_matches": 96,
+      "max_score_error": 8.940696716308594e-07,
+      "mean_crops": 3.0,
+      "mean_ms": 21.3167577396689,
+      "median_ms": 21.181314999921597,
+      "n": 96,
+      "p90_ms": 24.852217999978166
+    },
+    "center_top_2": {
+      "action_matches": 96,
+      "max_score_error": 1.3709068298339844e-06,
+      "mean_crops": 3.0,
+      "mean_ms": 21.208929958371908,
+      "median_ms": 21.303828999407415,
+      "n": 96,
+      "p90_ms": 24.45141899988812
+    },
+    "confidence": {
+      "action_matches": 96,
+      "max_score_error": 8.642673492431641e-07,
+      "mean_crops": 2.53125,
+      "mean_ms": 19.77333739586129,
+      "median_ms": 12.466548499105556,
+      "n": 96,
+      "p90_ms": 46.93166149991157
+    },
+    "diverse_8": {
+      "action_matches": 96,
+      "max_score_error": 8.940696716308594e-07,
+      "mean_crops": 8.0,
+      "mean_ms": 56.474224114689754,
+      "median_ms": 56.36793299981946,
+      "n": 96,
+      "p90_ms": 61.81344949982304
+    },
+    "ppo3": {
+      "action_matches": 96,
+      "max_score_error": 8.940696716308594e-07,
+      "mean_crops": 3.0,
+      "mean_ms": 25.56544980207794,
+      "median_ms": 25.42090350016224,
+      "n": 96,
+      "p90_ms": 28.432465998776024
+    },
+    "ppo8": {
+      "action_matches": 96,
+      "max_score_error": 7.152557373046875e-07,
+      "mean_crops": 8.0,
+      "mean_ms": 55.42869579162849,
+      "median_ms": 55.110968499320734,
+      "n": 96,
+      "p90_ms": 60.11244300043472
+    }
+  },
+  "scope": "96 validation images with 25 valid locations, randomized method order. Includes JPEG read, views, candidate statistics as needed, policy, local encodings on demand and fusion.",
+  "seed": 412,
+  "threads": 2,
+  "warmups": 4
+}

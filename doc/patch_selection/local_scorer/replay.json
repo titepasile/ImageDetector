@@ -1,0 +1,52 @@
+{
+  "batch": 1,
+  "calibration_nearest": {
+    "17": {
+      "changed": 0,
+      "max_error": 1.0728836059570312e-06,
+      "n": 10
+    },
+    "29": {
+      "changed": 0,
+      "max_error": 1.3709068298339844e-06,
+      "n": 10
+    },
+    "43": {
+      "changed": 0,
+      "max_error": 3.516674041748047e-06,
+      "n": 10
+    }
+  },
+  "candidates": "3f7ee2456366715d91eda9901b2d7f1f50016c05e46c8da5db0e05e9d7d04fb0",
+  "per_cohort": 50,
+  "rng": 412,
+  "sample": {
+    "changed": 0,
+    "images": 200,
+    "max_error": 2.4437904357910156e-06,
+    "median_ms": 26.32878850272391,
+    "p90_ms": 36.347951200150426,
+    "predictions": 600,
+    "timed": 588
+  },
+  "scored": "9ee8374920b7acae319eec153d2dd836627c568e26b9abe27b690d8c513fb168",
+  "test_nearest": {
+    "17": {
+      "changed": 0,
+      "max_error": 2.4437904357910156e-06,
+      "n": 10
+    },
+    "29": {
+      "changed": 0,
+      "max_error": 3.516674041748047e-06,
+      "n": 10
+    },
+    "43": {
+      "changed": 0,
+      "max_error": 3.039836883544922e-06,
+      "n": 10
+    }
+  },
+  "threads": 2,
+  "warmup_images": 4
+}

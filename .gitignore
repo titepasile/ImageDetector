@@ -12,3 +12,4 @@ outputs/
 multirun/
 mlruns/
 mlflow.db
+/presentation/

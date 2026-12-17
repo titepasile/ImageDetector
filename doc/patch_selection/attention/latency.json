@@ -1,0 +1,26 @@
+{
+  "batch": 1,
+  "holdout": "48 COCO and 48 Midjourney per detector",
+  "rng": 412,
+  "scores": "95d24a7e33bbd36b4e38d9e9678a2874c3e6461943595e7930408f70fe43eb28",
+  "summary": {
+    "attention": {
+      "max_score_error": 6.4373016357421875e-06,
+      "max_weight_error": 3.814697265625e-06,
+      "mean_ms": 34.064028579993845,
+      "median_ms": 33.888734000356635,
+      "n": 288,
+      "p90_ms": 41.76263480039779
+    },
+    "equal": {
+      "max_score_error": 2.1457672119140625e-06,
+      "max_weight_error": 0.0,
+      "mean_ms": 33.36724663890638,
+      "median_ms": 33.437791500546155,
+      "n": 288,
+      "p90_ms": 41.592518298421055
+    }
+  },
+  "threads": 2,
+  "warmups": 4
+}

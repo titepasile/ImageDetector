@@ -1,0 +1,86 @@
+{
+  "bundles": {
+    "17": {
+      "cpu_calibration": {
+        "changed_before": 0,
+        "false_positives": 10,
+        "groups": 1000,
+        "max_error": 1.0728836059570312e-06,
+        "study_threshold": 0.6383343935012818,
+        "threshold": 0.638334095478058
+      },
+      "meta": {
+        "calibration_fpr": 0.01,
+        "detector_sha256": "da12213a7084fbb5be93a778289a659d6088c47319c23b276a0acbdf230209fd",
+        "learned_fraction": 0.6,
+        "scorer_sha256": "c63f8802fda5684c1519e5da3b534af54b05520b245a26ce96ed28c3c77e7fde",
+        "seed": 17,
+        "selection": "center_diverse_2",
+        "threshold": 0.638334095478058,
+        "views": {
+          "border_trim": 2,
+          "geometry": "shared_square",
+          "global_size": 128,
+          "local_size": 128,
+          "patches": 1
+        }
+      },
+      "sha256": "1f61a09726024ef9ac71d3843c4cf43df48495edededbfa4d1812031d1b67a8d"
+    },
+    "29": {
+      "cpu_calibration": {
+        "changed_before": 0,
+        "false_positives": 10,
+        "groups": 1000,
+        "max_error": 2.1457672119140625e-06,
+        "study_threshold": 0.5103970170021058,
+        "threshold": 0.510396957397461
+      },
+      "meta": {
+        "calibration_fpr": 0.01,
+        "detector_sha256": "ddc7afdfce6117b95b3a9d4c0d6cfd8cf1354c071a0a174f241571a712655252",
+        "learned_fraction": 0.6,
+        "scorer_sha256": "e0cdb936cb38123967bf031c2fa8907349a5db2f6947035e146b607549d535ac",
+        "seed": 29,
+        "selection": "center_diverse_2",
+        "threshold": 0.510396957397461,
+        "views": {
+          "border_trim": 2,
+          "geometry": "shared_square",
+          "global_size": 128,
+          "local_size": 128,
+          "patches": 1
+        }
+      },
+      "sha256": "e40040e4a5c9e4673b27e80278d048f79559bc3beea91a953c6d82e5a33558e7"
+    },
+    "43": {
+      "cpu_calibration": {
+        "changed_before": 1,
+        "false_positives": 10,
+        "groups": 1000,
+        "max_error": 3.516674041748047e-06,
+        "study_threshold": 0.6996575593948365,
+        "threshold": 0.69965797662735
+      },
+      "meta": {
+        "calibration_fpr": 0.01,
+        "detector_sha256": "48327b84a8243dc2b540c7a3b661b9a9e4a66cc4402f30dada18fa99d00aa8d5",
+        "learned_fraction": 0.6,
+        "scorer_sha256": "dfbe38bd5ca6706621be07b051a48bf4088078b9cc668a3ad4ec1a2da0123538",
+        "seed": 43,
+        "selection": "center_diverse_2",
+        "threshold": 0.69965797662735,
+        "views": {
+          "border_trim": 2,
+          "geometry": "shared_square",
+          "global_size": 128,
+          "local_size": 128,
+          "patches": 1
+        }
+      },
+      "sha256": "a85acdbe9915b2dd026946ebdfe2cc3f603c3f18e26f4192407f1783fa094ba4"
+    }
+  },
+  "thresholds": "63e0c3551f2215d6c6c59419f1b2bc9b6d18b1ed88c76b270871bd4b73c0ef12"
+}

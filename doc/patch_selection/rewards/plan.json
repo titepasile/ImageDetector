@@ -1,0 +1,59 @@
+{
+  "alpha": 2.0,
+  "bootstrap": 1000,
+  "bootstrap_seed": 731,
+  "cache": "2704ffeb8571758ca140ff80c0dce56d76b73a0688d69d438a209dbd28aa5f8b",
+  "calibration": "1% separately per policy",
+  "cost": 0.005,
+  "detector": {
+    "path": "outputs/branch-pretraining-lr/seed-17/lr-0.0003/scratch/best.pt",
+    "selected_epoch": 26,
+    "sha256": "da12213a7084fbb5be93a778289a659d6088c47319c23b276a0acbdf230209fd"
+  },
+  "epochs": 8,
+  "initialization": "3e0ce4a4ff41febdc1526af4a7e1279127449b08229e8ccb699d0b7675ad84d3",
+  "n_train": 15740,
+  "n_val": 2329,
+  "policies": {
+    "bce3": {
+      "beta": 0.0,
+      "budget": 3,
+      "mode": "bce"
+    },
+    "bce8": {
+      "beta": 0.0,
+      "budget": 8,
+      "mode": "bce"
+    },
+    "rank8": {
+      "beta": 0.0,
+      "budget": 8,
+      "mode": "rank"
+    },
+    "rising8": {
+      "beta": 0.5,
+      "budget": 8,
+      "mode": "threshold"
+    },
+    "threshold3": {
+      "beta": 0.0,
+      "budget": 3,
+      "mode": "threshold"
+    },
+    "threshold8": {
+      "beta": 0.0,
+      "budget": 8,
+      "mode": "threshold"
+    }
+  },
+  "primary": "threshold3 vs bce3, standardized partial AUROC through 5% FPR, both_ood",
+  "reference": "Training center margins by class, midrank ties",
+  "seed": 2026,
+  "selection": "Maximize standardized validation partial AUROC through 5% FPR minus 0.005 per extra patch. Earliest tie wins.",
+  "source": {
+    "policy.py": "5a44ce8dafa45265b2db6ee6dfe85a7b58ca32931d70c14b8972e0f234462985",
+    "train.py": "9b713b730022e7f2f83e958175b10e44af4464eecb48ef3b9164a9dd9ab4bf65"
+  },
+  "tau": 1.6960333585739136,
+  "temperature": 0.5
+}

@@ -1,0 +1,89 @@
+{
+  "agreement": "alpha = median training spread / (median training spread + current spread)",
+  "base": "4ebf0a7bb8d420eb6933d4cef64371816a134e0c7bd6ec2a46b669cbcf02b06a",
+  "batch": 256,
+  "bootstrap": 1000,
+  "bootstrap_seed": 732,
+  "calibration_fpr": 0.01,
+  "comparisons": [
+    "agreement vs half",
+    "spread vs half",
+    "global vs half",
+    "joint vs half",
+    "cross_half vs half",
+    "cross_half vs query_half"
+  ],
+  "epochs": 15,
+  "learning_rate": "0.01 for constant and spread, 0.001 for networks",
+  "optimizer": "AdamW, weight decay 0.01, gradient norm cap 1",
+  "primary_metric": "Mean standardized partial AUROC to 5% FPR on both_ood",
+  "runs": {
+    "constant": [
+      "constant",
+      2026
+    ],
+    "cross": [
+      "cross",
+      2026
+    ],
+    "cross_2027": [
+      "cross",
+      2027
+    ],
+    "cross_2028": [
+      "cross",
+      2028
+    ],
+    "global": [
+      "global",
+      2026
+    ],
+    "global_2027": [
+      "global",
+      2027
+    ],
+    "global_2028": [
+      "global",
+      2028
+    ],
+    "joint": [
+      "joint",
+      2026
+    ],
+    "joint_2027": [
+      "joint",
+      2027
+    ],
+    "joint_2028": [
+      "joint",
+      2028
+    ],
+    "query": [
+      "query",
+      2026
+    ],
+    "query_2027": [
+      "query",
+      2027
+    ],
+    "query_2028": [
+      "query",
+      2028
+    ],
+    "spread": [
+      "spread",
+      2026
+    ]
+  },
+  "safety_metric": "Number of generated scores below 0.01",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "selection": "Minimum validation binary cross entropy, earliest tie. Queries trained without blending.",
+  "source": {
+    "modules.py": "ce8ce71220c4ea81aaa69ed22d1bbd9dadaca4ac22e5634762dc6ff99a96760a",
+    "train.py": "31615a882eea752349821304368278c15e92ae27dc9293a38ffcb8b00306f8db"
+  }
+}
